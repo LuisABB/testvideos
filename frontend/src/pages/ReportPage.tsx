@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { request } from "../api";
+import PromptBox from "../components/PromptBox";
 import Timeline from "../components/Timeline";
 import { formatTime, outcomeLabel, safetyVerdict } from "../lib/format";
 import {
@@ -128,6 +129,7 @@ export default function ReportPage() {
 
       <section className="card">
         <h2>Cómo corregirlo</h2>
+        <PromptBox text={report.prompt_mejora || ""} />
         {fixes.length === 0 && <p>No hay una corrección concreta en este informe.</p>}
         <ul className="list">
           {fixes.map((item) => (

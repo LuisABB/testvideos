@@ -76,6 +76,12 @@ def _public_analysis(row: dict | None) -> dict | None:
         return None
     report = row.get("report")
     summary = None
+    if report and not report.get("prompt_mejora"):
+        from app.prompt_mejora import attach_prompt
+
+        report = attach_prompt(report)
+        row["report"] = report
+        update_analysis(row["id"], report_json=json.dumps(report, ensure_ascii=False))
     if report:
         summary = {
             "category": report["category"],

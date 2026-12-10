@@ -453,7 +453,7 @@ def build_report(
         findings.extend(module["findings"])
     findings.sort(key=lambda item: (item["start_s"], item["end_s"], item["id"]))
     checklist = _checklist(modules, commercial["ocr_status"])
-    return {
+    report = {
         "analysis_id": analysis_id,
         "video_id": video["id"],
         "filename": video["filename"],
@@ -492,6 +492,13 @@ def build_report(
         "limitations": limitations,
         "parent_video_id": video.get("parent_id"),
     }
+    return _with_prompt(report)
+
+
+def _with_prompt(report: dict) -> dict:
+    from app.prompt_mejora import attach_prompt
+
+    return attach_prompt(report)
 
 
 def to_markdown(report: dict) -> str:
@@ -577,6 +584,9 @@ def to_markdown(report: dict) -> str:
     lines += ["", "## Limitaciones", ""]
     for item in report["limitations"]:
         lines.append(f"- {item}")
+    prompt = report.get("prompt_mejora")
+    if prompt:
+        lines += ["", "## Prompt para rehacer el video", "", prompt.rstrip(), ""]
     lines.append("")
     return "\n".join(lines)
 

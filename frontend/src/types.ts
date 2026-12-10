@@ -196,6 +196,7 @@ export interface Report {
     audio: ModuleBlock;
   };
   findings: Finding[];
+  prompt_mejora?: string;
   checklist: ChecklistItem[];
   comprobaciones_pendientes?: { id: string; estado: string; texto: string }[];
   policies: PolicyRule[];
