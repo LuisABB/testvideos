@@ -1,0 +1,221 @@
+{
+  "version_experimental": "2.1.0-exp",
+  "detector_produccion": "2.0.0",
+  "nota": "Siete publicaciones penalizadas. Cinco tienen MP4 local (nombre = ID TikTok, hash cruzado con el inventario anterior). Dos quedan sin video fuente. La carpeta FALSE no es la evidencia; el vínculo es el hash y el ID.",
+  "conteos": {
+    "avisos": 7,
+    "con_mp4_local": 5,
+    "sin_video_fuente": 2,
+    "true_en_disco": 13
+  },
+  "casos": [
+    {
+      "motivo": "Contenido con fotografías / Still Frame Content",
+      "penalizacion_puntos": -4,
+      "efectos": [
+        "reducción de visibilidad",
+        "retirada del producto vinculado al video",
+        "sin posibilidad actual de apelación"
+      ],
+      "procedencia": "indicado por el usuario",
+      "fecha_cdmx": "2025-10-12",
+      "producto": "CURREN 8445",
+      "id_tiktok": "7696010953292303637",
+      "descripcion_aviso": "Presentador y producto en imágenes fijas sobre fondo que no cambia",
+      "probable_hasta_verificar": false,
+      "mp4_local": "7696010953292303637.mp4",
+      "ruta_relativa": "FALSE/False/7696010953292303637.mp4",
+      "hash_archivo": "32fad1cb191e96aa56d8a1f54d62905448e88a849d83954653e5129a9c5e956c",
+      "nombre_anterior": "247a11efd42dbe9af5241b624e6638ad.mp4",
+      "vid_contenedor": "vid:v1c044g50000db6rhifog65msmmb2r40",
+      "vid_md5": "d923ea071ed6527f013b7ce4fe972d36",
+      "estado": "disponible",
+      "nivel_evidencia": "afirmado_por_usuario",
+      "confianza_etiqueta": "afirmado_por_usuario"
+    },
+    {
+      "motivo": "Contenido con fotografías / Still Frame Content",
+      "penalizacion_puntos": -4,
+      "efectos": [
+        "reducción de visibilidad",
+        "retirada del producto vinculado al video",
+        "sin posibilidad actual de apelación"
+      ],
+      "procedencia": "indicado por el usuario",
+      "fecha_cdmx": "2025-10-08",
+      "producto": "CURREN 9079",
+      "id_tiktok": "7694527491192540436",
+      "descripcion_aviso": "Presentador y producto en imágenes fijas sobre fondo que no cambia",
+      "probable_hasta_verificar": false,
+      "mp4_local": "7694527491192540436.mp4",
+      "ruta_relativa": "FALSE/False/7694527491192540436.mp4",
+      "hash_archivo": "77c58e89152019150fece8b32404c758ecf898100de872eeeb2b6061896e3fd7",
+      "nombre_anterior": "75a3d967dc3ecf4c14dd754631ef641b.mp4",
+      "vid_contenedor": "vid:v1c044g50000db4767fog65hnq50nlog",
+      "vid_md5": "a4080115235bd8494d4f9b83b6fd17cb",
+      "estado": "disponible",
+      "nivel_evidencia": "afirmado_por_usuario",
+      "confianza_etiqueta": "afirmado_por_usuario"
+    },
+    {
+      "motivo": "Contenido con fotografías / Still Frame Content",
+      "penalizacion_puntos": -4,
+      "efectos": [
+        "reducción de visibilidad",
+        "retirada del producto vinculado al video",
+        "sin posibilidad actual de apelación"
+      ],
+      "procedencia": "indicado por el usuario",
+      "fecha_cdmx": "2025-10-08",
+      "producto": "Sin descripción",
+      "id_tiktok": "7694173201353510165",
+      "descripcion_aviso": "Presentador y producto en imágenes fijas sobre fondo que no cambia",
+      "probable_hasta_verificar": true,
+      "mp4_local": null,
+      "ruta_relativa": null,
+      "hash_archivo": null,
+      "nombre_anterior": null,
+      "vid_contenedor": null,
+      "vid_md5": null,
+      "estado": "sin_video_fuente",
+      "nivel_evidencia": "sin_video_fuente",
+      "confianza_etiqueta": "afirmado_por_usuario",
+      "nota": "Hay un aviso de penalización indicado por el usuario, pero no hay un MP4 local con ese ID ni un hash que lo vincule."
+    },
+    {
+      "motivo": "Contenido con fotografías / Still Frame Content",
+      "penalizacion_puntos": -4,
+      "efectos": [
+        "reducción de visibilidad",
+        "retirada del producto vinculado al video",
+        "sin posibilidad actual de apelación"
+      ],
+      "procedencia": "indicado por el usuario",
+      "fecha_cdmx": "2025-10-06",
+      "producto": "Sin descripción",
+      "id_tiktok": "7693796420020620564",
+      "descripcion_aviso": "Fotografías del producto a pantalla completa",
+      "probable_hasta_verificar": true,
+      "mp4_local": null,
+      "ruta_relativa": null,
+      "hash_archivo": null,
+      "nombre_anterior": null,
+      "vid_contenedor": null,
+      "vid_md5": null,
+      "estado": "sin_video_fuente",
+      "nivel_evidencia": "sin_video_fuente",
+      "confianza_etiqueta": "afirmado_por_usuario",
+      "nota": "Hay un aviso de penalización indicado por el usuario, pero no hay un MP4 local con ese ID ni un hash que lo vincule."
+    },
+    {
+      "motivo": "Contenido con fotografías / Still Frame Content",
+      "penalizacion_puntos": -4,
+      "efectos": [
+        "reducción de visibilidad",
+        "retirada del producto vinculado al video",
+        "sin posibilidad actual de apelación"
+      ],
+      "procedencia": "indicado por el usuario",
+      "fecha_cdmx": "2025-09-24",
+      "producto": "CURREN 8427",
+      "id_tiktok": "7688988842359049492",
+      "descripcion_aviso": "Imágenes estáticas",
+      "probable_hasta_verificar": false,
+      "mp4_local": "7688988842359049492.mp4",
+      "ruta_relativa": "FALSE/False/7688988842359049492.mp4",
+      "hash_archivo": "007798d0e491cd30e218464bfc09a83241bf61d9834642ddad929200a6e73663",
+      "nombre_anterior": "c93a4d5d192db4eb6a15a165cbc73c42.mp4",
+      "vid_contenedor": "vid:v1c044g50000daqcd8nog65oulslcucg",
+      "vid_md5": "098d4a243b54491398d1fe11c1d06773",
+      "estado": "disponible",
+      "nivel_evidencia": "afirmado_por_usuario",
+      "confianza_etiqueta": "afirmado_por_usuario"
+    },
+    {
+      "motivo": "Contenido con fotografías / Still Frame Content",
+      "penalizacion_puntos": -4,
+      "efectos": [
+        "reducción de visibilidad",
+        "retirada del producto vinculado al video",
+        "sin posibilidad actual de apelación"
+      ],
+      "procedencia": "indicado por el usuario",
+      "fecha_cdmx": "2025-09-19",
+      "producto": "CURREN 9068",
+      "id_tiktok": "7687468644309208341",
+      "descripcion_aviso": "Presentador y producto en imágenes fijas sobre fondo que no cambia",
+      "probable_hasta_verificar": false,
+      "mp4_local": "7687468644309208341.mp4",
+      "ruta_relativa": "FALSE/False/7687468644309208341.mp4",
+      "hash_archivo": "d98257a1c323ac40b71f85045573ed865210792492484e1de67e3c7c36697ea6",
+      "nombre_anterior": "3031474ffcb8e761b3508e76f27411b7.mp4",
+      "vid_contenedor": "vid:v14044g50000danltavog65mjgn1flm0",
+      "vid_md5": "ca5ee0d3613591709bef9b6f8062825b",
+      "estado": "disponible",
+      "nivel_evidencia": "afirmado_por_usuario",
+      "confianza_etiqueta": "afirmado_por_usuario"
+    },
+    {
+      "motivo": "Contenido con fotografías / Still Frame Content",
+      "penalizacion_puntos": -4,
+      "efectos": [
+        "reducción de visibilidad",
+        "retirada del producto vinculado al video",
+        "sin posibilidad actual de apelación"
+      ],
+      "procedencia": "indicado por el usuario",
+      "fecha_cdmx": "2025-09-11",
+      "producto": "CURREN 8106",
+      "id_tiktok": "7684497442854718740",
+      "descripcion_aviso": "Imágenes estáticas; apelación rechazada",
+      "probable_hasta_verificar": false,
+      "informe_local": "f67f80dbd3d7",
+      "mp4_local": "7684497442854718740.mp4",
+      "ruta_relativa": "FALSE/False/7684497442854718740.mp4",
+      "hash_archivo": "7d682e55902ee2f31fc7cf83d358b0bb911313dd85a5e681934f01ec25a1e786",
+      "nombre_anterior": "3c1930145fea878691cfb314e0231450.mp4",
+      "vid_contenedor": "vid:v14044g50000daid0r7og65mdtglovt0",
+      "vid_md5": "04a2c3b50841f58973aeeb328a268726",
+      "estado": "disponible",
+      "nivel_evidencia": "evidencia_parcial_documental",
+      "confianza_etiqueta": "evidencia_parcial_documental"
+    }
+  ],
+  "alias": [
+    {
+      "id_tiktok": "7696010953292303637",
+      "archivo_actual": "7696010953292303637.mp4",
+      "nombre_anterior": "247a11efd42dbe9af5241b624e6638ad.mp4",
+      "hash_archivo": "32fad1cb191e96aa56d8a1f54d62905448e88a849d83954653e5129a9c5e956c",
+      "vid_contenedor": "vid:v1c044g50000db6rhifog65msmmb2r40"
+    },
+    {
+      "id_tiktok": "7694527491192540436",
+      "archivo_actual": "7694527491192540436.mp4",
+      "nombre_anterior": "75a3d967dc3ecf4c14dd754631ef641b.mp4",
+      "hash_archivo": "77c58e89152019150fece8b32404c758ecf898100de872eeeb2b6061896e3fd7",
+      "vid_contenedor": "vid:v1c044g50000db4767fog65hnq50nlog"
+    },
+    {
+      "id_tiktok": "7688988842359049492",
+      "archivo_actual": "7688988842359049492.mp4",
+      "nombre_anterior": "c93a4d5d192db4eb6a15a165cbc73c42.mp4",
+      "hash_archivo": "007798d0e491cd30e218464bfc09a83241bf61d9834642ddad929200a6e73663",
+      "vid_contenedor": "vid:v1c044g50000daqcd8nog65oulslcucg"
+    },
+    {
+      "id_tiktok": "7687468644309208341",
+      "archivo_actual": "7687468644309208341.mp4",
+      "nombre_anterior": "3031474ffcb8e761b3508e76f27411b7.mp4",
+      "hash_archivo": "d98257a1c323ac40b71f85045573ed865210792492484e1de67e3c7c36697ea6",
+      "vid_contenedor": "vid:v14044g50000danltavog65mjgn1flm0"
+    },
+    {
+      "id_tiktok": "7684497442854718740",
+      "archivo_actual": "7684497442854718740.mp4",
+      "nombre_anterior": "3c1930145fea878691cfb314e0231450.mp4",
+      "hash_archivo": "7d682e55902ee2f31fc7cf83d358b0bb911313dd85a5e681934f01ec25a1e786",
+      "vid_contenedor": "vid:v14044g50000daid0r7og65mdtglovt0"
+    }
+  ]
+}

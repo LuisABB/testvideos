@@ -1,0 +1,409 @@
+{
+  "version_experimental": "2.1.0-exp",
+  "n_penalizados_analizados": 5,
+  "n_aprobados_analizados": 13,
+  "tasas_booleanas": {
+    "persona_se_mueve": {
+      "penalizados_disponibles": {
+        "n": 0,
+        "tasa": null,
+        "media_bool": null
+      },
+      "aprobados": {
+        "n": 0,
+        "tasa": null,
+        "media_bool": null
+      }
+    },
+    "producto_se_mueve": {
+      "penalizados_disponibles": {
+        "n": 5,
+        "tasa": 1.0,
+        "positivos": 5
+      },
+      "aprobados": {
+        "n": 13,
+        "tasa": 1.0,
+        "positivos": 13
+      }
+    },
+    "movimiento_real": {
+      "penalizados_disponibles": {
+        "n": 5,
+        "tasa": 1.0,
+        "positivos": 5
+      },
+      "aprobados": {
+        "n": 13,
+        "tasa": 1.0,
+        "positivos": 13
+      }
+    },
+    "fondo_estatico": {
+      "penalizados_disponibles": {
+        "n": 5,
+        "tasa": 0.2,
+        "positivos": 1
+      },
+      "aprobados": {
+        "n": 13,
+        "tasa": 0.2308,
+        "positivos": 3
+      }
+    },
+    "congelamientos_prolongados": {
+      "penalizados_disponibles": {
+        "n": 5,
+        "tasa": 0.2,
+        "positivos": 1
+      },
+      "aprobados": {
+        "n": 13,
+        "tasa": 0.2308,
+        "positivos": 3
+      }
+    },
+    "usa_fotografias": {
+      "penalizados_disponibles": {
+        "n": 5,
+        "tasa": 0.2,
+        "positivos": 1
+      },
+      "aprobados": {
+        "n": 13,
+        "tasa": 0.2308,
+        "positivos": 3
+      }
+    },
+    "slideshow": {
+      "penalizados_disponibles": {
+        "n": 5,
+        "tasa": 0.0,
+        "positivos": 0
+      },
+      "aprobados": {
+        "n": 13,
+        "tasa": 0.0,
+        "positivos": 0
+      }
+    },
+    "loops": {
+      "penalizados_disponibles": {
+        "n": 5,
+        "tasa": 0.8,
+        "positivos": 4
+      },
+      "aprobados": {
+        "n": 13,
+        "tasa": 0.4615,
+        "positivos": 6
+      }
+    },
+    "solo_movimiento_camara": {
+      "penalizados_disponibles": {
+        "n": 0,
+        "tasa": null,
+        "media_bool": null
+      },
+      "aprobados": {
+        "n": 0,
+        "tasa": null,
+        "media_bool": null
+      }
+    },
+    "interaccion_persona_producto": {
+      "penalizados_disponibles": {
+        "n": 0,
+        "tasa": null,
+        "media_bool": null
+      },
+      "aprobados": {
+        "n": 0,
+        "tasa": null,
+        "media_bool": null
+      }
+    },
+    "fotos_pantalla_completa": {
+      "penalizados_disponibles": {
+        "n": 5,
+        "tasa": 0.0,
+        "positivos": 0
+      },
+      "aprobados": {
+        "n": 13,
+        "tasa": 0.0,
+        "positivos": 0
+      }
+    },
+    "zoom_artificial": {
+      "penalizados_disponibles": {
+        "n": 5,
+        "tasa": 0.0,
+        "positivos": 0
+      },
+      "aprobados": {
+        "n": 13,
+        "tasa": 0.0,
+        "positivos": 0
+      }
+    },
+    "transiciones_simulan_movimiento": {
+      "penalizados_disponibles": {
+        "n": 5,
+        "tasa": 0.0,
+        "positivos": 0
+      },
+      "aprobados": {
+        "n": 13,
+        "tasa": 0.0,
+        "positivos": 0
+      }
+    },
+    "movimiento_artificial": {
+      "penalizados_disponibles": {
+        "n": 5,
+        "tasa": 0.8,
+        "positivos": 4
+      },
+      "aprobados": {
+        "n": 13,
+        "tasa": 0.4615,
+        "positivos": 6
+      }
+    },
+    "imagenes_repetidas": {
+      "penalizados_disponibles": {
+        "n": 5,
+        "tasa": 0.8,
+        "positivos": 4
+      },
+      "aprobados": {
+        "n": 13,
+        "tasa": 0.4615,
+        "positivos": 6
+      }
+    }
+  },
+  "medias": {
+    "duracion_dinamica_s": {
+      "penalizados_disponibles": {
+        "n": 5,
+        "media": 12.6664
+      },
+      "aprobados": {
+        "n": 13,
+        "media": 12.0166
+      }
+    },
+    "proporcion_dinamica": {
+      "penalizados_disponibles": {
+        "n": 5,
+        "media": 0.8411
+      },
+      "aprobados": {
+        "n": 13,
+        "media": 0.7975
+      }
+    },
+    "tramo_quieto_max_s": {
+      "penalizados_disponibles": {
+        "n": 5,
+        "media": 0.3338
+      },
+      "aprobados": {
+        "n": 13,
+        "media": 0.9567
+      }
+    },
+    "riesgo_tecnico": {
+      "penalizados_disponibles": {
+        "n": 5,
+        "media": 37.042
+      },
+      "aprobados": {
+        "n": 13,
+        "media": 22.0785
+      }
+    }
+  },
+  "comunes_penalizados": [
+    "producto_se_mueve",
+    "movimiento_real",
+    "loops",
+    "movimiento_artificial",
+    "imagenes_repetidas"
+  ],
+  "comunes_aprobados": [
+    "producto_se_mueve",
+    "movimiento_real"
+  ],
+  "compartidas": [
+    "movimiento_real",
+    "producto_se_mueve"
+  ],
+  "solo_penalizados": [
+    "imagenes_repetidas",
+    "loops",
+    "movimiento_artificial"
+  ],
+  "solo_aprobados": [],
+  "contradicciones": [
+    {
+      "id": "5c44baf3eb4e2b892d7ff78283529035",
+      "archivo": "5c44baf3eb4e2b892d7ff78283529035.mp4",
+      "grupo_afirmado": "aprobado_afirmado",
+      "patron": "slideshow o congelados presentes en afirmado-aprobado",
+      "features": {
+        "slideshow": false,
+        "congelamientos_prolongados": true,
+        "tramo_quieto_max_s": 1.461
+      }
+    },
+    {
+      "id": "87a92295413dc441eff85a33f4ef617f",
+      "archivo": "87a92295413dc441eff85a33f4ef617f.mp4",
+      "grupo_afirmado": "aprobado_afirmado",
+      "patron": "slideshow o congelados presentes en afirmado-aprobado",
+      "features": {
+        "slideshow": false,
+        "congelamientos_prolongados": true,
+        "tramo_quieto_max_s": 1.878
+      }
+    },
+    {
+      "id": "d4eef6fa831aa2136f10b5dd8275c15d",
+      "archivo": "d4eef6fa831aa2136f10b5dd8275c15d.mp4",
+      "grupo_afirmado": "aprobado_afirmado",
+      "patron": "slideshow o congelados presentes en afirmado-aprobado",
+      "features": {
+        "slideshow": false,
+        "congelamientos_prolongados": true,
+        "tramo_quieto_max_s": 2.087
+      }
+    },
+    {
+      "id": "7696010953292303637",
+      "archivo": "7696010953292303637.mp4",
+      "grupo_afirmado": "penalizado_afirmado",
+      "patron": "movimiento real sin slideshow/congelados en afirmado-penalizado",
+      "features": {
+        "movimiento_real": true,
+        "slideshow": false,
+        "congelamientos_prolongados": false
+      }
+    },
+    {
+      "id": "7694527491192540436",
+      "archivo": "7694527491192540436.mp4",
+      "grupo_afirmado": "penalizado_afirmado",
+      "patron": "movimiento real sin slideshow/congelados en afirmado-penalizado",
+      "features": {
+        "movimiento_real": true,
+        "slideshow": false,
+        "congelamientos_prolongados": false
+      }
+    },
+    {
+      "id": "7688988842359049492",
+      "archivo": "7688988842359049492.mp4",
+      "grupo_afirmado": "penalizado_afirmado",
+      "patron": "movimiento real sin slideshow/congelados en afirmado-penalizado",
+      "features": {
+        "movimiento_real": true,
+        "slideshow": false,
+        "congelamientos_prolongados": false
+      }
+    },
+    {
+      "id": "7687468644309208341",
+      "archivo": "7687468644309208341.mp4",
+      "grupo_afirmado": "penalizado_afirmado",
+      "patron": "movimiento real sin slideshow/congelados en afirmado-penalizado",
+      "features": {
+        "movimiento_real": true,
+        "slideshow": false,
+        "congelamientos_prolongados": false
+      }
+    }
+  ],
+  "caso_87a922": {
+    "archivo": "87a92295413dc441eff85a33f4ef617f.mp4",
+    "features": {
+      "persona_se_mueve": null,
+      "producto_se_mueve": true,
+      "movimiento_real": true,
+      "fondo_estatico": true,
+      "congelamientos_prolongados": true,
+      "usa_fotografias": true,
+      "slideshow": false,
+      "loops": false,
+      "solo_movimiento_camara": null,
+      "interaccion_persona_producto": null,
+      "fotos_pantalla_completa": false,
+      "zoom_artificial": false,
+      "transiciones_simulan_movimiento": false,
+      "movimiento_artificial": false,
+      "imagenes_repetidas": false,
+      "duracion_dinamica_s": 10.225,
+      "proporcion_dinamica": 0.6786,
+      "tramo_quieto_max_s": 1.878,
+      "riesgo_tecnico": 46.95,
+      "gravedad_tecnica": 46.95,
+      "confianza_global": 0.55,
+      "hallazgos": [
+        {
+          "timestamp_inicio": 12.521,
+          "timestamp_fin": 14.399,
+          "duracion_s": 1.878,
+          "descripcion_visual": "Posible pantalla final estática",
+          "caracteristica": "end_card",
+          "nivel_confianza": 0.6,
+          "evidencia": "medición OpenCV local; no es un dictamen de TikTok",
+          "relacion_still_frame": "hipótesis experimental a partir de baja variación o bucle"
+        }
+      ]
+    },
+    "motion_summary": {
+      "real_motion_s": 10.225,
+      "low_variation_s": 2.922,
+      "longest_low_variation_s": 1.878,
+      "cut_count": 4,
+      "slideshow": false,
+      "loop": false,
+      "risk_score": 46.95,
+      "technical_severity_peak": 46.95,
+      "category": "revisar"
+    },
+    "vs_penalizados": {
+      "slideshow": {
+        "caso": false,
+        "tasa_penalizados": 0.0
+      },
+      "congelamientos_prolongados": {
+        "caso": true,
+        "tasa_penalizados": 0.2
+      },
+      "loops": {
+        "caso": false,
+        "tasa_penalizados": 0.8
+      },
+      "fondo_estatico": {
+        "caso": true,
+        "tasa_penalizados": 0.2
+      },
+      "usa_fotografias": {
+        "caso": true,
+        "tasa_penalizados": 0.2
+      }
+    }
+  },
+  "nota": "Comparación descriptiva. Sin causalidad automática. Etiquetas afirmadas por el usuario; no son dictamen TikTok.",
+  "fp_fn_respecto_etiqueta_afirmada": {
+    "definicion_positiva": "slideshow|congelados|fotos_pantalla_completa|(quieto>=1.2 y fondo_estatico)",
+    "tp": 1,
+    "fn": 4,
+    "fp": 3,
+    "tn": 10,
+    "nota": "Respecto a etiqueta afirmada del usuario, no a un ground truth oficial de TikTok."
+  }
+}

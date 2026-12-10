@@ -1,0 +1,658 @@
+{
+  "version_experimental": "2.1.0-exp",
+  "detector_produccion": "2.0.0",
+  "fuente": "analisis_ia_multimodal",
+  "n_aprobados": 13,
+  "n_penalizados": 5,
+  "tasas_booleanas": {
+    "persona_real": {
+      "aprobados": {
+        "n": 9,
+        "tasa": 1.0
+      },
+      "penalizados": {
+        "n": 3,
+        "tasa": 0.6667
+      }
+    },
+    "producto_fisico": {
+      "aprobados": {
+        "n": 9,
+        "tasa": 1.0
+      },
+      "penalizados": {
+        "n": 2,
+        "tasa": 1.0
+      }
+    },
+    "persona_se_mueve": {
+      "aprobados": {
+        "n": 12,
+        "tasa": 1.0
+      },
+      "penalizados": {
+        "n": 5,
+        "tasa": 0.8
+      }
+    },
+    "producto_se_mueve": {
+      "aprobados": {
+        "n": 13,
+        "tasa": 1.0
+      },
+      "penalizados": {
+        "n": 5,
+        "tasa": 1.0
+      }
+    },
+    "movimiento_real": {
+      "aprobados": {
+        "n": 12,
+        "tasa": 1.0
+      },
+      "penalizados": {
+        "n": 5,
+        "tasa": 1.0
+      }
+    },
+    "movimiento_artificial": {
+      "aprobados": {
+        "n": 13,
+        "tasa": 1.0
+      },
+      "penalizados": {
+        "n": 5,
+        "tasa": 1.0
+      }
+    },
+    "solo_movimiento_camara": {
+      "aprobados": {
+        "n": 12,
+        "tasa": 0.0
+      },
+      "penalizados": {
+        "n": 5,
+        "tasa": 0.0
+      }
+    },
+    "interaccion_persona_producto": {
+      "aprobados": {
+        "n": 13,
+        "tasa": 1.0
+      },
+      "penalizados": {
+        "n": 5,
+        "tasa": 0.8
+      }
+    },
+    "fondo_estatico": {
+      "aprobados": {
+        "n": 13,
+        "tasa": 0.6154
+      },
+      "penalizados": {
+        "n": 5,
+        "tasa": 0.4
+      }
+    },
+    "fondo_cambia": {
+      "aprobados": {
+        "n": 13,
+        "tasa": 1.0
+      },
+      "penalizados": {
+        "n": 5,
+        "tasa": 1.0
+      }
+    },
+    "usa_fotografias": {
+      "aprobados": {
+        "n": 7,
+        "tasa": 0.0
+      },
+      "penalizados": {
+        "n": 4,
+        "tasa": 0.0
+      }
+    },
+    "slideshow": {
+      "aprobados": {
+        "n": 7,
+        "tasa": 0.0
+      },
+      "penalizados": {
+        "n": 4,
+        "tasa": 0.0
+      }
+    },
+    "imagenes_repetidas": {
+      "aprobados": {
+        "n": 13,
+        "tasa": 0.0769
+      },
+      "penalizados": {
+        "n": 4,
+        "tasa": 0.0
+      }
+    },
+    "loops": {
+      "aprobados": {
+        "n": 13,
+        "tasa": 0.0
+      },
+      "penalizados": {
+        "n": 5,
+        "tasa": 0.0
+      }
+    },
+    "congelamientos_prolongados": {
+      "aprobados": {
+        "n": 13,
+        "tasa": 0.0
+      },
+      "penalizados": {
+        "n": 5,
+        "tasa": 0.0
+      }
+    },
+    "fotos_pantalla_completa": {
+      "aprobados": {
+        "n": 7,
+        "tasa": 0.0
+      },
+      "penalizados": {
+        "n": 4,
+        "tasa": 0.0
+      }
+    },
+    "zoom_artificial": {
+      "aprobados": {
+        "n": 6,
+        "tasa": 0.0
+      },
+      "penalizados": {
+        "n": 4,
+        "tasa": 0.0
+      }
+    },
+    "transiciones_simulan_movimiento": {
+      "aprobados": {
+        "n": 12,
+        "tasa": 0.1667
+      },
+      "penalizados": {
+        "n": 5,
+        "tasa": 0.2
+      }
+    }
+  },
+  "solo_aprobados": [
+    "fondo_estatico"
+  ],
+  "solo_penalizados": [],
+  "compartidas": [
+    "fondo_cambia",
+    "interaccion_persona_producto",
+    "movimiento_artificial",
+    "movimiento_real",
+    "persona_real",
+    "persona_se_mueve",
+    "producto_fisico",
+    "producto_se_mueve"
+  ],
+  "aprobados_que_contradicen": [],
+  "segmentos_problematicos_penalizados": [
+    {
+      "id": "7696010953292303637",
+      "archivo": "7696010953292303637.mp4",
+      "timestamp_inicio": 0.0,
+      "timestamp_fin": 1.357,
+      "caracteristica": "Acercamiento",
+      "descripcion_visual": "Reloj azul y de tono oro rosado apoyado sobre superficies oscuras; aumenta su tamaño en el encuadre."
+    },
+    {
+      "id": "7696010953292303637",
+      "archivo": "7696010953292303637.mp4",
+      "timestamp_inicio": 1.357,
+      "timestamp_fin": 3.652,
+      "caracteristica": "Corte y movimiento humano",
+      "descripcion_visual": "Cambio de plano a una muñeca con el reloj azul; la muñeca gira y deja ver la esfera."
+    },
+    {
+      "id": "7696010953292303637",
+      "archivo": "7696010953292303637.mp4",
+      "timestamp_inicio": 3.652,
+      "timestamp_fin": 5.634,
+      "caracteristica": "Corte y giro aparente del producto",
+      "descripcion_visual": "Cambio a un reloj negro sobre un soporte; su ángulo cambia gradualmente."
+    },
+    {
+      "id": "7696010953292303637",
+      "archivo": "7696010953292303637.mp4",
+      "timestamp_inicio": 5.634,
+      "timestamp_fin": 7.0,
+      "caracteristica": "Corte e interacción persona-producto",
+      "descripcion_visual": "Cambio a un reloj plateado de esfera azul en una muñeca, con variaciones leves de posición."
+    },
+    {
+      "id": "7696010953292303637",
+      "archivo": "7696010953292303637.mp4",
+      "timestamp_inicio": 7.0,
+      "timestamp_fin": 8.5,
+      "caracteristica": "Corte y acercamiento",
+      "descripcion_visual": "Cambio a un reloj plateado y dorado de esfera blanca sobre un soporte oscuro; aumenta ligeramente de tamaño."
+    },
+    {
+      "id": "7696010953292303637",
+      "archivo": "7696010953292303637.mp4",
+      "timestamp_inicio": 8.5,
+      "timestamp_fin": 10.5,
+      "caracteristica": "Cambios de plano",
+      "descripcion_visual": "Aparece una variante bicolor de esfera negra sobre un entorno oscuro con accesorios; después cambia a una fila de relojes."
+    },
+    {
+      "id": "7696010953292303637",
+      "archivo": "7696010953292303637.mp4",
+      "timestamp_inicio": 10.5,
+      "timestamp_fin": 15.017,
+      "caracteristica": "Alejamiento y efecto gráfico",
+      "descripcion_visual": "Una fila de cinco relojes se encuadra progresivamente más lejos; aparece el logotipo CURREN y la imagen se oscurece al final."
+    },
+    {
+      "id": "7694527491192540436",
+      "archivo": "7694527491192540436.mp4",
+      "timestamp_inicio": 0.0,
+      "timestamp_fin": 1.6,
+      "caracteristica": "Presentación en muñeca y movimiento leve",
+      "descripcion_visual": "Una mujer aparece con un reloj claro en la muñeca apoyada cerca del hombro."
+    },
+    {
+      "id": "7694527491192540436",
+      "archivo": "7694527491192540436.mp4",
+      "timestamp_inicio": 1.6,
+      "timestamp_fin": 3.9,
+      "caracteristica": "Corte y desplazamiento del encuadre",
+      "descripcion_visual": "Corte a una fila de relojes de colores sobre una superficie reflectante."
+    },
+    {
+      "id": "7694527491192540436",
+      "archivo": "7694527491192540436.mp4",
+      "timestamp_inicio": 3.9,
+      "timestamp_fin": 5.1,
+      "caracteristica": "Detalle de producto y cambio de encuadre",
+      "descripcion_visual": "Primerísimo plano de una esfera verde con el texto CURREN BLANCHE."
+    },
+    {
+      "id": "7694527491192540436",
+      "archivo": "7694527491192540436.mp4",
+      "timestamp_inicio": 5.2,
+      "timestamp_fin": 10.0,
+      "caracteristica": "Montaje de planos de producto",
+      "descripcion_visual": "Se suceden vistas de relojes verdes, marrones, azules y blancos, de pie o apoyados."
+    },
+    {
+      "id": "7694527491192540436",
+      "archivo": "7694527491192540436.mp4",
+      "timestamp_inicio": 10.1,
+      "timestamp_fin": 10.9,
+      "caracteristica": "Uso del reloj y movimiento humano leve",
+      "descripcion_visual": "Manos junto a flores; un reloj claro está sujeto a la muñeca."
+    },
+    {
+      "id": "7694527491192540436",
+      "archivo": "7694527491192540436.mp4",
+      "timestamp_inicio": 11.0,
+      "timestamp_fin": 12.4,
+      "caracteristica": "Fundido y composición gráfica",
+      "descripcion_visual": "Detalle de una esfera clara que se superpone gradualmente con una fila de relojes y texto."
+    },
+    {
+      "id": "7694527491192540436",
+      "archivo": "7694527491192540436.mp4",
+      "timestamp_inicio": 12.4,
+      "timestamp_fin": 15.0,
+      "caracteristica": "Cierre gráfico y fundido de texto",
+      "descripcion_visual": "Fila de seis relojes con el texto CURREN BLANCHE y «TU ESTILO NUESTRA PASIÓN»; el texto desaparece al final."
+    },
+    {
+      "id": "7688988842359049492",
+      "archivo": "7688988842359049492.mp4",
+      "timestamp_inicio": 0.0,
+      "timestamp_fin": 1.0,
+      "caracteristica": "Vista de producto con cambio de encuadre",
+      "descripcion_visual": "Reloj plateado de esfera negra sobre un fondo oscuro con roca; la composición y los reflejos cambian ligeramente."
+    },
+    {
+      "id": "7688988842359049492",
+      "archivo": "7688988842359049492.mp4",
+      "timestamp_inicio": 1.0,
+      "timestamp_fin": 2.5,
+      "caracteristica": "Cambio de plano y acercamiento",
+      "descripcion_visual": "La vista inclinada cambia a una vista frontal del reloj, que aumenta gradualmente de tamaño."
+    },
+    {
+      "id": "7688988842359049492",
+      "archivo": "7688988842359049492.mp4",
+      "timestamp_inicio": 2.5,
+      "timestamp_fin": 3.5,
+      "caracteristica": "Fundido entre planos",
+      "descripcion_visual": "La vista frontal se superpone con un primer plano de la esfera."
+    },
+    {
+      "id": "7688988842359049492",
+      "archivo": "7688988842359049492.mp4",
+      "timestamp_inicio": 3.5,
+      "timestamp_fin": 5.112,
+      "caracteristica": "Detalle y cambio de encuadre",
+      "descripcion_visual": "Primeros planos de la esfera negra, con un cambio a un detalle aún más cerrado y desplazamiento posterior del encuadre."
+    },
+    {
+      "id": "7688988842359049492",
+      "archivo": "7688988842359049492.mp4",
+      "timestamp_inicio": 5.112,
+      "timestamp_fin": 6.052,
+      "caracteristica": "Corte y variante de producto",
+      "descripcion_visual": "Cambia a un reloj plateado de esfera blanca, centrado sobre fondo azul oscuro."
+    },
+    {
+      "id": "7688988842359049492",
+      "archivo": "7688988842359049492.mp4",
+      "timestamp_inicio": 6.156,
+      "timestamp_fin": 7.2,
+      "caracteristica": "Persona usando el producto",
+      "descripcion_visual": "Una muñeca lleva un reloj negro con detalles dorados; la orientación de la muñeca y del reloj cambia ligeramente."
+    },
+    {
+      "id": "7688988842359049492",
+      "archivo": "7688988842359049492.mp4",
+      "timestamp_inicio": 7.304,
+      "timestamp_fin": 9.182,
+      "caracteristica": "Primer plano y corte a variante",
+      "descripcion_visual": "Aparece un detalle de la esfera negra y dorada, seguido de una vista frontal de un reloj dorado con esfera blanca."
+    },
+    {
+      "id": "7688988842359049492",
+      "archivo": "7688988842359049492.mp4",
+      "timestamp_inicio": 9.287,
+      "timestamp_fin": 10.121,
+      "caracteristica": "Detalle lateral",
+      "descripcion_visual": "Vista lateral cercana del reloj dorado, con corona y pulsadores visibles."
+    },
+    {
+      "id": "7688988842359049492",
+      "archivo": "7688988842359049492.mp4",
+      "timestamp_inicio": 10.225,
+      "timestamp_fin": 12.938,
+      "caracteristica": "Composición de productos y fundido final",
+      "descripcion_visual": "Cuatro variantes del reloj aparecen alineadas con reflejos; después la imagen se oscurece y surge el logotipo."
+    },
+    {
+      "id": "7688988842359049492",
+      "archivo": "7688988842359049492.mp4",
+      "timestamp_inicio": 12.938,
+      "timestamp_fin": 13.573,
+      "caracteristica": "Animación gráfica",
+      "descripcion_visual": "Cierre gráfico con el nombre CURREN, un destello y texto inferior que aparece progresivamente."
+    },
+    {
+      "id": "7687468644309208341",
+      "archivo": "7687468644309208341.mp4",
+      "timestamp_inicio": 0.0,
+      "timestamp_fin": 0.939,
+      "caracteristica": "Plano de producto con acercamiento",
+      "descripcion_visual": "Reloj oscuro frontal entre flores; aumenta ligeramente de tamaño en el encuadre."
+    },
+    {
+      "id": "7687468644309208341",
+      "archivo": "7687468644309208341.mp4",
+      "timestamp_inicio": 0.939,
+      "timestamp_fin": 2.295,
+      "caracteristica": "Corte y cambio de encuadre",
+      "descripcion_visual": "Cambio a una vista superior de varios relojes de colores dispuestos radialmente sobre una superficie clara."
+    },
+    {
+      "id": "7687468644309208341",
+      "archivo": "7687468644309208341.mp4",
+      "timestamp_inicio": 2.399,
+      "timestamp_fin": 3.0,
+      "caracteristica": "Fundido encadenado",
+      "descripcion_visual": "La vista del grupo se mezcla con un primerísimo plano de la esfera floral."
+    },
+    {
+      "id": "7687468644309208341",
+      "archivo": "7687468644309208341.mp4",
+      "timestamp_inicio": 3.0,
+      "timestamp_fin": 5.0,
+      "caracteristica": "Detalle y movimiento leve del reloj",
+      "descripcion_visual": "Se muestran detalles de la esfera, las flores y la marca; la aguja fina cambia de posición."
+    },
+    {
+      "id": "7687468644309208341",
+      "archivo": "7687468644309208341.mp4",
+      "timestamp_inicio": 5.5,
+      "timestamp_fin": 7.0,
+      "caracteristica": "Retorno de composición",
+      "descripcion_visual": "Reaparece un reloj oscuro frontal en una composición floral semejante a la inicial."
+    },
+    {
+      "id": "7687468644309208341",
+      "archivo": "7687468644309208341.mp4",
+      "timestamp_inicio": 7.095,
+      "timestamp_fin": 11.686,
+      "caracteristica": "Variantes de producto y cortes",
+      "descripcion_visual": "Se suceden relojes frontales rojo, azul, claro y oscuro, con fondos florales o textiles de colores coordinados."
+    },
+    {
+      "id": "7687468644309208341",
+      "archivo": "7687468644309208341.mp4",
+      "timestamp_inicio": 11.895,
+      "timestamp_fin": 12.303,
+      "caracteristica": "Fundido encadenado",
+      "descripcion_visual": "El reloj oscuro se superpone progresivamente a una fila de cinco relojes."
+    },
+    {
+      "id": "7687468644309208341",
+      "archivo": "7687468644309208341.mp4",
+      "timestamp_inicio": 12.303,
+      "timestamp_fin": 15.0,
+      "caracteristica": "Plano final con texto y fundido de salida",
+      "descripcion_visual": "Cinco relojes aparecen alineados; se incorpora la marca y el lema y la imagen se oscurece al final."
+    },
+    {
+      "id": "7684497442854718740",
+      "archivo": "7684497442854718740.mp4",
+      "timestamp_inicio": 0.0,
+      "timestamp_fin": 1.147,
+      "caracteristica": "Interacción y movimiento humano leve",
+      "descripcion_visual": "Un hombre con traje lleva un reloj de esfera clara y acerca la otra mano al puño."
+    },
+    {
+      "id": "7684497442854718740",
+      "archivo": "7684497442854718740.mp4",
+      "timestamp_inicio": 1.252,
+      "timestamp_fin": 2.295,
+      "caracteristica": "Plano de producto con acercamiento",
+      "descripcion_visual": "Reloj plateado de esfera clara, frontal, sobre fondo azul oscuro con reflejo."
+    },
+    {
+      "id": "7684497442854718740",
+      "archivo": "7684497442854718740.mp4",
+      "timestamp_inicio": 2.5,
+      "timestamp_fin": 3.5,
+      "caracteristica": "Corte a detalle y variación de luz",
+      "descripcion_visual": "Detalle de la esfera clara con marca, agujas y fecha."
+    },
+    {
+      "id": "7684497442854718740",
+      "archivo": "7684497442854718740.mp4",
+      "timestamp_inicio": 3.548,
+      "timestamp_fin": 4.696,
+      "caracteristica": "Plano de producto casi quieto",
+      "descripcion_visual": "Reloj claro inclinado sobre una superficie oscura texturizada."
+    },
+    {
+      "id": "7684497442854718740",
+      "archivo": "7684497442854718740.mp4",
+      "timestamp_inicio": 4.8,
+      "timestamp_fin": 5.843,
+      "caracteristica": "Corte y acercamiento",
+      "descripcion_visual": "Reloj frontal con esfera negra y brazalete plateado."
+    },
+    {
+      "id": "7684497442854718740",
+      "archivo": "7684497442854718740.mp4",
+      "timestamp_inicio": 5.947,
+      "timestamp_fin": 7.0,
+      "caracteristica": "Interacción y acercamiento",
+      "descripcion_visual": "Primer plano de un reloj negro en la muñeca de una persona con traje; la otra mano está junto al puño."
+    },
+    {
+      "id": "7684497442854718740",
+      "archivo": "7684497442854718740.mp4",
+      "timestamp_inicio": 7.5,
+      "timestamp_fin": 9.182,
+      "caracteristica": "Cambio de ángulo y corte",
+      "descripcion_visual": "Detalle de un reloj negro que cambia de orientación, seguido de un detalle de la tapa trasera plateada."
+    },
+    {
+      "id": "7684497442854718740",
+      "archivo": "7684497442854718740.mp4",
+      "timestamp_inicio": 9.287,
+      "timestamp_fin": 12.103,
+      "caracteristica": "Agrupaciones de producto",
+      "descripcion_visual": "Primero aparecen dos relojes frontales y luego cuatro relojes sobre una superficie reflectante."
+    },
+    {
+      "id": "7684497442854718740",
+      "archivo": "7684497442854718740.mp4",
+      "timestamp_inicio": 12.207,
+      "timestamp_fin": 13.355,
+      "caracteristica": "Fundido y gráfico superpuesto",
+      "descripcion_visual": "Aparece el logotipo CURREN MÉXICO sobre los relojes y después queda sobre fondo oscuro."
+    }
+  ],
+  "caso_87a922": {
+    "archivo": "87a92295413dc441eff85a33f4ef617f.mp4",
+    "features": {
+      "persona_real": true,
+      "producto_fisico": true,
+      "persona_se_mueve": true,
+      "producto_se_mueve": true,
+      "movimiento_real": true,
+      "movimiento_artificial": true,
+      "solo_movimiento_camara": false,
+      "interaccion_persona_producto": true,
+      "fondo_estatico": true,
+      "fondo_cambia": true,
+      "usa_fotografias": null,
+      "slideshow": null,
+      "imagenes_repetidas": false,
+      "loops": false,
+      "congelamientos_prolongados": false,
+      "fotos_pantalla_completa": null,
+      "zoom_artificial": null,
+      "transiciones_simulan_movimiento": true,
+      "presentacion_reloj": "Relojes CURREN en muñeca, primeros planos y composiciones de varias versiones.",
+      "movimiento_humano_nivel": "bajo",
+      "movimiento_producto_nivel": "bajo",
+      "tipo_transiciones": "mixta",
+      "segmentos_fotografia_count": null,
+      "duracion_estaticos_total_s": null,
+      "caracteristicas_recurrentes": [
+        "Relojes rectangulares con brazalete metálico y marca CURREN: 0.000–12.000 s.",
+        "Vistas frontales centradas de distintas variantes: 1.500–2.000 s, 4.000–5.217 s y 7.500–8.660 s.",
+        "Franjas negras superiores e inferiores: 0.000–15.017 s.",
+        "Composiciones de producto aparentemente fijas o animadas; no se puede confirmar si proceden de fotografías o renders: 1.500–2.000 s y 7.500–8.660 s."
+      ],
+      "duracion_dinamica_s": 10.225,
+      "proporcion_dinamica": 0.6786,
+      "tramo_quieto_max_s": 1.878,
+      "riesgo_tecnico": 46.95,
+      "gravedad_tecnica": 46.95,
+      "confianza_global": 0.8,
+      "hallazgos": [
+        {
+          "timestamp_inicio": 0.0,
+          "timestamp_fin": 1.0,
+          "duracion_s": 1.0,
+          "descripcion_visual": "Una persona con traje lleva un reloj verde y bicolor mientras mueve las manos junto al puño.",
+          "caracteristica": "Movimiento humano e interacción con el reloj llevado en la muñeca",
+          "nivel_confianza": 0.96,
+          "evidencia": "La posición de las manos y del reloj cambia entre 0.000 y 1.000 s.",
+          "relacion_still_frame": "Las diferencias de postura entre muestras no corresponden a un único fotograma fijo."
+        },
+        {
+          "timestamp_inicio": 1.5,
+          "timestamp_fin": 3.5,
+          "duracion_s": 2.0,
+          "descripcion_visual": "Vista frontal del reloj verde seguida de un primerísimo plano de la esfera; el encuadre aumenta ligeramente dentro de cada vista.",
+          "caracteristica": "Cambio de plano y acercamiento aparente",
+          "nivel_confianza": 0.91,
+          "evidencia": "La vista completa aparece a 1.500–2.000 s y el detalle de la esfera a 2.500–3.500 s.",
+          "relacion_still_frame": "La vista frontal se parece a una imagen de producto animada, pero no se puede confirmar su origen ni si el acercamiento es digital."
+        },
+        {
+          "timestamp_inicio": 4.0,
+          "timestamp_fin": 5.217,
+          "duracion_s": 1.217,
+          "descripcion_visual": "Una variante plateada y negra da paso a una bicolor con esfera blanca sobre un fondo claro.",
+          "caracteristica": "Cambio de variante y fundido aparente",
+          "nivel_confianza": 0.88,
+          "evidencia": "Entre 4.182 y 4.500 s cambian gradualmente el color del reloj y el fondo.",
+          "relacion_still_frame": "Las composiciones mantienen una pose frontal similar; podrían ser imágenes de producto tratadas digitalmente."
+        },
+        {
+          "timestamp_inicio": 5.322,
+          "timestamp_fin": 6.0,
+          "duracion_s": 0.678,
+          "descripcion_visual": "Dos personas acercan las manos y se saludan; una lleva un reloj negro.",
+          "caracteristica": "Movimiento humano y desplazamiento del reloj en la muñeca",
+          "nivel_confianza": 0.98,
+          "evidencia": "Las manos pasan de estar separadas a estrecharse entre 5.322 y 6.000 s.",
+          "relacion_still_frame": "Las posturas cambian de forma sucesiva entre las muestras."
+        },
+        {
+          "timestamp_inicio": 6.5,
+          "timestamp_fin": 8.66,
+          "duracion_s": 2.16,
+          "descripcion_visual": "Detalle lateral de la caja y la corona, seguido de una vista frontal de un reloj azul.",
+          "caracteristica": "Cambio de plano y acercamiento aparente",
+          "nivel_confianza": 0.91,
+          "evidencia": "El detalle lateral aparece a 6.500–7.000 s y la vista azul a 7.500–8.660 s; esta última crece en el encuadre.",
+          "relacion_still_frame": "La vista frontal conserva la misma pose, sin que pueda determinarse si es fotografía, render o toma física."
+        },
+        {
+          "timestamp_inicio": 8.765,
+          "timestamp_fin": 10.0,
+          "duracion_s": 1.235,
+          "descripcion_visual": "Dos variantes aparecen juntas en una composición dividida que se desplaza lateralmente.",
+          "caracteristica": "Movimiento aparente de composición",
+          "nivel_confianza": 0.92,
+          "evidencia": "La división entre fondos y ambos relojes se desplazan hacia la izquierda entre 8.765 y 10.000 s.",
+          "relacion_still_frame": "El desplazamiento es compatible con una composición de imágenes animada; no demuestra movimiento físico de los relojes."
+        },
+        {
+          "timestamp_inicio": 10.443,
+          "timestamp_fin": 12.5,
+          "duracion_s": 2.057,
+          "descripcion_visual": "Cuatro relojes se presentan alineados; después la imagen se oscurece y aparece el logotipo.",
+          "caracteristica": "Composición de producto y fundido",
+          "nivel_confianza": 0.94,
+          "evidencia": "Los cuatro relojes siguen visibles a 12.000 s; el logotipo está superpuesto a 12.312 s y queda solo a 12.500 s.",
+          "relacion_still_frame": "Los relojes permanecen en una composición casi fija antes del fundido; hay pequeñas variaciones visibles en el encuadre."
+        },
+        {
+          "timestamp_inicio": 12.5,
+          "timestamp_fin": 15.017,
+          "duracion_s": 2.517,
+          "descripcion_visual": "Pantalla de marca sobre fondo azul oscuro; aparece el texto y luego la imagen se desvanece a negro.",
+          "caracteristica": "Gráfico final con aparición de texto y fundido",
+          "nivel_confianza": 0.98,
+          "evidencia": "El lema aparece entre 13.000 y 14.000 s; la pantalla se oscurece entre 14.599 y 15.017 s.",
+          "relacion_still_frame": "El diseño permanece casi igual entre 14.000 y 14.503 s, pero no se puede verificar una congelación exacta entre fotogramas."
+        }
+      ]
+    }
+  },
+  "nota": "Comparación descriptiva de perfiles IA. Sin causalidad automática. Sin reglas inventadas de TikTok. No fuerza TRUE > FALSE."
+}

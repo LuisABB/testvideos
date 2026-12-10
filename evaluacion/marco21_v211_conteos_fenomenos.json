@@ -1,0 +1,217 @@
+{
+  "version_experimental": "2.1.1-exp",
+  "openai": {
+    "aprobados": {
+      "n_videos": 13,
+      "fenomenos": {
+        "fotografia_fija": {
+          "n_segmentos": 21,
+          "duracion_s_union": 35.064,
+          "videos_con": 12
+        },
+        "diapositivas": {
+          "n_segmentos": 0,
+          "duracion_s_union": 0.0,
+          "videos_con": 0
+        },
+        "congelamientos": {
+          "n_segmentos": 3,
+          "duracion_s_union": 6.104,
+          "videos_con": 3
+        },
+        "plano_real_poco_movimiento": {
+          "n_segmentos": 43,
+          "duracion_s_union": 60.198,
+          "videos_con": 12
+        },
+        "movimiento_fisico_producto": {
+          "n_segmentos": 55,
+          "duracion_s_union": 78.102,
+          "videos_con": 13
+        },
+        "movimiento_humano": {
+          "n_segmentos": 103,
+          "duracion_s_union": 156.924,
+          "videos_con": 12
+        }
+      }
+    },
+    "penalizados": {
+      "n_videos": 5,
+      "fenomenos": {
+        "fotografia_fija": {
+          "n_segmentos": 13,
+          "duracion_s_union": 20.574,
+          "videos_con": 5
+        },
+        "diapositivas": {
+          "n_segmentos": 0,
+          "duracion_s_union": 0.0,
+          "videos_con": 0
+        },
+        "congelamientos": {
+          "n_segmentos": 1,
+          "duracion_s_union": 0.94,
+          "videos_con": 1
+        },
+        "plano_real_poco_movimiento": {
+          "n_segmentos": 11,
+          "duracion_s_union": 15.45,
+          "videos_con": 4
+        },
+        "movimiento_fisico_producto": {
+          "n_segmentos": 13,
+          "duracion_s_union": 18.265,
+          "videos_con": 4
+        },
+        "movimiento_humano": {
+          "n_segmentos": 33,
+          "duracion_s_union": 54.953,
+          "videos_con": 4
+        }
+      }
+    },
+    "todos": {
+      "n_videos": 18,
+      "fenomenos": {
+        "fotografia_fija": {
+          "n_segmentos": 34,
+          "duracion_s_union": 55.638,
+          "videos_con": 17
+        },
+        "diapositivas": {
+          "n_segmentos": 0,
+          "duracion_s_union": 0.0,
+          "videos_con": 0
+        },
+        "congelamientos": {
+          "n_segmentos": 4,
+          "duracion_s_union": 7.044,
+          "videos_con": 4
+        },
+        "plano_real_poco_movimiento": {
+          "n_segmentos": 54,
+          "duracion_s_union": 75.648,
+          "videos_con": 16
+        },
+        "movimiento_fisico_producto": {
+          "n_segmentos": 68,
+          "duracion_s_union": 96.367,
+          "videos_con": 17
+        },
+        "movimiento_humano": {
+          "n_segmentos": 136,
+          "duracion_s_union": 211.877,
+          "videos_con": 16
+        }
+      }
+    }
+  },
+  "claude": {
+    "aprobados": {
+      "n_videos": 13,
+      "fenomenos": {
+        "fotografia_fija": {
+          "n_segmentos": 0,
+          "duracion_s_union": 0.0,
+          "videos_con": 0
+        },
+        "diapositivas": {
+          "n_segmentos": 68,
+          "duracion_s_union": 84.735,
+          "videos_con": 12
+        },
+        "congelamientos": {
+          "n_segmentos": 3,
+          "duracion_s_union": 4.547,
+          "videos_con": 3
+        },
+        "plano_real_poco_movimiento": {
+          "n_segmentos": 0,
+          "duracion_s_union": 0.0,
+          "videos_con": 0
+        },
+        "movimiento_fisico_producto": {
+          "n_segmentos": 30,
+          "duracion_s_union": 38.235,
+          "videos_con": 6
+        },
+        "movimiento_humano": {
+          "n_segmentos": 104,
+          "duracion_s_union": 127.566,
+          "videos_con": 10
+        }
+      }
+    },
+    "penalizados": {
+      "n_videos": 5,
+      "fenomenos": {
+        "fotografia_fija": {
+          "n_segmentos": 2,
+          "duracion_s_union": 2.857,
+          "videos_con": 1
+        },
+        "diapositivas": {
+          "n_segmentos": 4,
+          "duracion_s_union": 6.186,
+          "videos_con": 3
+        },
+        "congelamientos": {
+          "n_segmentos": 0,
+          "duracion_s_union": 0.0,
+          "videos_con": 0
+        },
+        "plano_real_poco_movimiento": {
+          "n_segmentos": 1,
+          "duracion_s_union": 0.408,
+          "videos_con": 1
+        },
+        "movimiento_fisico_producto": {
+          "n_segmentos": 10,
+          "duracion_s_union": 16.643,
+          "videos_con": 4
+        },
+        "movimiento_humano": {
+          "n_segmentos": 21,
+          "duracion_s_union": 27.505,
+          "videos_con": 2
+        }
+      }
+    },
+    "todos": {
+      "n_videos": 18,
+      "fenomenos": {
+        "fotografia_fija": {
+          "n_segmentos": 2,
+          "duracion_s_union": 2.857,
+          "videos_con": 1
+        },
+        "diapositivas": {
+          "n_segmentos": 72,
+          "duracion_s_union": 90.921,
+          "videos_con": 15
+        },
+        "congelamientos": {
+          "n_segmentos": 3,
+          "duracion_s_union": 4.547,
+          "videos_con": 3
+        },
+        "plano_real_poco_movimiento": {
+          "n_segmentos": 1,
+          "duracion_s_union": 0.408,
+          "videos_con": 1
+        },
+        "movimiento_fisico_producto": {
+          "n_segmentos": 40,
+          "duracion_s_union": 54.878,
+          "videos_con": 10
+        },
+        "movimiento_humano": {
+          "n_segmentos": 125,
+          "duracion_s_union": 155.071,
+          "videos_con": 12
+        }
+      }
+    }
+  }
+}

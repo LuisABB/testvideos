@@ -1,0 +1,3954 @@
+{
+  "version_experimental": "2.1.0-exp",
+  "detector_produccion": "2.0.0",
+  "penalizados": [
+    {
+      "id": "7696010953292303637",
+      "grupo_meta": "penalizado_afirmado",
+      "moderacion": {
+        "resultado_moderacion_registrado": "penalizado_afirmado_por_usuario",
+        "procedencia": "indicado por el usuario",
+        "nivel_evidencia": "afirmado_por_usuario",
+        "producto": "CURREN 8445",
+        "descripcion_aviso": "Presentador y producto en imágenes fijas sobre fondo que no cambia",
+        "penalizacion_puntos": -4,
+        "mp4_local": "7696010953292303637.mp4"
+      },
+      "muestreo": {
+        "n_frames_index": 55,
+        "duration_s": 15.067,
+        "base_fps": 2.0,
+        "n_secuencias_totales": 11,
+        "ventanas_enviadas_max": 11,
+        "frames_aprox_enviados": 61,
+        "primer_t": 0.0,
+        "ultimo_t": 15.017,
+        "gap_mediano": 0.205,
+        "gap_max": 0.5,
+        "orden_cronologico": true,
+        "ventanas": [
+          {
+            "inicio": 0.0,
+            "fin": 1.357,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              0.0,
+              0.5,
+              1.0,
+              1.052,
+              1.252,
+              1.357
+            ]
+          },
+          {
+            "inicio": 1.461,
+            "fin": 3.0,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              1.461,
+              1.5,
+              1.661,
+              2.0,
+              2.5,
+              3.0
+            ]
+          },
+          {
+            "inicio": 3.348,
+            "fin": 3.956,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              3.348,
+              3.5,
+              3.548,
+              3.652,
+              3.756,
+              3.956
+            ]
+          },
+          {
+            "inicio": 4.0,
+            "fin": 5.634,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              4.0,
+              4.5,
+              5.0,
+              5.434,
+              5.5,
+              5.634
+            ]
+          },
+          {
+            "inicio": 5.739,
+            "fin": 6.686,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              5.739,
+              5.843,
+              6.0,
+              6.043,
+              6.5,
+              6.686
+            ]
+          },
+          {
+            "inicio": 6.886,
+            "fin": 7.5,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              6.886,
+              6.99,
+              7.0,
+              7.095,
+              7.295,
+              7.5
+            ]
+          },
+          {
+            "inicio": 7.721,
+            "fin": 9.0,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              7.721,
+              8.0,
+              8.297,
+              8.347,
+              8.5,
+              9.0
+            ]
+          },
+          {
+            "inicio": 9.5,
+            "fin": 12.0,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              9.5,
+              10.0,
+              10.5,
+              11.0,
+              11.5,
+              12.0
+            ]
+          },
+          {
+            "inicio": 12.5,
+            "fin": 15.0,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              12.5,
+              13.0,
+              13.5,
+              14.0,
+              14.5,
+              15.0
+            ]
+          },
+          {
+            "inicio": 15.017,
+            "fin": 15.017,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 1,
+            "timestamps": [
+              15.017
+            ]
+          },
+          {
+            "inicio": 6.886,
+            "fin": 8.5,
+            "motivo": "hallazgo_loop",
+            "n_enviados": 6,
+            "timestamps": [
+              6.886,
+              6.99,
+              7.0,
+              7.095,
+              7.295,
+              7.5
+            ]
+          }
+        ],
+        "cobertura_temporal": "61 JPEG en hasta 12 ventanas sobre 15.067 s; índice local tiene 55 marcas (~2 FPS + densificación)."
+      },
+      "openai": {
+        "hallazgos": [
+          {
+            "inicio": 0.0,
+            "fin": 1.357,
+            "caracteristica": "Acercamiento",
+            "descripcion": "Reloj azul y de tono oro rosado apoyado sobre superficies oscuras; aumenta su tamaño en el encuadre.",
+            "evidencia": "La esfera y el brazalete ocupan más espacio a 1.357 s que a 0.000 s.",
+            "relacion_still_frame": "No se puede determinar si el acercamiento es óptico o digital ni confirmar una fotografía de origen."
+          },
+          {
+            "inicio": 1.357,
+            "fin": 3.652,
+            "caracteristica": "Corte y movimiento humano",
+            "descripcion": "Cambio de plano a una muñeca con el reloj azul; la muñeca gira y deja ver la esfera.",
+            "evidencia": "A 1.461 s se ve principalmente el cierre; a 2.500 s se ve la esfera de frente.",
+            "relacion_still_frame": "Los cambios de orientación entre fotogramas son compatibles con movimiento real."
+          },
+          {
+            "inicio": 3.652,
+            "fin": 5.634,
+            "caracteristica": "Corte y giro aparente del producto",
+            "descripcion": "Cambio a un reloj negro sobre un soporte; su ángulo cambia gradualmente.",
+            "evidencia": "Entre 3.756 y 5.634 s la esfera pasa de una vista oblicua a una más frontal.",
+            "relacion_still_frame": "El cambio de perspectiva sugiere movimiento físico, posiblemente del soporte; no se confirma el mecanismo."
+          },
+          {
+            "inicio": 5.634,
+            "fin": 7.0,
+            "caracteristica": "Corte e interacción persona-producto",
+            "descripcion": "Cambio a un reloj plateado de esfera azul en una muñeca, con variaciones leves de posición.",
+            "evidencia": "El reloj aparece sujeto a la muñeca desde 5.739 s y cambia ligeramente de encuadre hasta 7.000 s.",
+            "relacion_still_frame": "Los fotogramas son similares, pero no permiten confirmar un congelamiento."
+          },
+          {
+            "inicio": 7.0,
+            "fin": 8.5,
+            "caracteristica": "Corte y acercamiento",
+            "descripcion": "Cambio a un reloj plateado y dorado de esfera blanca sobre un soporte oscuro; aumenta ligeramente de tamaño.",
+            "evidencia": "A 7.095 s aparece el nuevo reloj y a 8.500 s ocupa más espacio en el encuadre.",
+            "relacion_still_frame": "No se puede establecer si se usa una fotografía o un zoom digital."
+          },
+          {
+            "inicio": 8.5,
+            "fin": 10.5,
+            "caracteristica": "Cambios de plano",
+            "descripcion": "Aparece una variante bicolor de esfera negra sobre un entorno oscuro con accesorios; después cambia a una fila de relojes.",
+            "evidencia": "La esfera es blanca a 8.500 s y negra a 9.000 s; a 10.500 s aparecen varios relojes.",
+            "relacion_still_frame": "Los cambios de tamaño y encuadre no demuestran el uso de fotografías."
+          },
+          {
+            "inicio": 10.5,
+            "fin": 15.017,
+            "caracteristica": "Alejamiento y efecto gráfico",
+            "descripcion": "Una fila de cinco relojes se encuadra progresivamente más lejos; aparece el logotipo CURREN y la imagen se oscurece al final.",
+            "evidencia": "La fila ocupa menos ancho entre 10.500 y 14.500 s; el logotipo aparece hacia 13.000 s y los relojes se oscurecen a 15.017 s.",
+            "relacion_still_frame": "Hay composición gráfica y fundido final; no se puede confirmar un zoom digital ni una imagen fija de origen."
+          }
+        ],
+        "bools": {
+          "persona_real": true,
+          "producto_fisico": true,
+          "persona_se_mueve": true,
+          "producto_se_mueve": true,
+          "interaccion_persona_producto": true,
+          "solo_movimiento_camara": false,
+          "fondo_estatico": false,
+          "fondo_cambia": true,
+          "usa_fotografias": false,
+          "slideshow": false,
+          "imagenes_repetidas": false,
+          "loops": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "movimiento_real": true,
+          "movimiento_artificial": true
+        },
+        "unanswered_or_null": [],
+        "phenomena": {
+          "fotografia_fija_o_insertada": false,
+          "presentacion_varias_fotos_o_diapositivas": false,
+          "congelamiento_fotograma_video": false,
+          "plano_real_poco_movimiento": true,
+          "movimiento_camara": true,
+          "movimiento_fondo": true,
+          "movimiento_persona": true,
+          "movimiento_reloj": true,
+          "interaccion_persona_reloj": true
+        },
+        "presentacion": "Primeros planos de varias versiones del reloj, sobre soportes y en una muñeca; al final aparecen alineados.",
+        "metricas": {
+          "tramo_quieto_max_s": 0.0,
+          "duracion_dinamica_s": 14.232,
+          "segmentos_fotografia_count": null,
+          "confianza_global": 0.84
+        },
+        "niveles": {
+          "humano": "medio",
+          "producto": "medio"
+        },
+        "repair_mode": "full",
+        "parse_error": null,
+        "raw_text_len": 5068,
+        "raw_text_excerpt": "{\n  \"presentacion_reloj\": \"Primeros planos de varias versiones del reloj, sobre soportes y en una muñeca; al final aparecen alineados.\",\n  \"persona_real\": true,\n  \"producto_fisico\": true,\n  \"persona_se_mueve\": true,\n  \"producto_se_mueve\": true,\n  \"movimiento_humano_nivel\": \"medio\",\n  \"movimiento_producto_nivel\": \"medio\",\n  \"movimiento_real\": true,\n  \"movimiento_artificial\": true,\n  \"solo_movimiento_camara\": false,\n  \"interaccion_persona_producto\": true,\n  \"fondo_estatico\": false,\n  \"fondo_cambia\": true,\n  \"tipo_transiciones\": \"mixta\",\n  \"usa_fotografias\": false,\n  \"slideshow\": false,\n  \"imagenes_repetidas\": false,\n  \"loops\": false,\n  \"congelamientos_prolongados\": false,\n  \"fotos_pantalla_completa\": false,\n  \"zoom_artificial\": false,\n  \"transiciones_simulan_movimiento\": false,\n  \"segmentos_fotografia_count\": null,\n  \"duracion_estaticos_total_s\": null,\n  \"tramo_quieto_max_s\": null,\n  \"duracion_dinamica_s\": null,\n  \"proporcion_dinamica\": null,\n  \"caracteristicas_recurrentes\": [\n    \"Primeros planos de esferas y brazaletes metálicos entre 0.000 y 10.000 s.\",\n    \"Fondos oscuros y reflejos de estudio entre 0.000 y 15.017 s.\",\n    \"Variantes de color del reloj entre 3.756 y 14.500 s.\"\n  ",
+        "raw_json_excerpt": {
+          "presentacion_reloj": "Primeros planos de varias versiones del reloj, sobre soportes y en una muñeca; al final aparecen alineados.",
+          "slideshow": false,
+          "usa_fotografias": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "persona_se_mueve": true,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "segmentos_fotografia_count": null,
+          "confianza_global": 0.84
+        }
+      },
+      "claude": {
+        "hallazgos": [
+          {
+            "inicio": 0.0,
+            "fin": 1.357,
+            "caracteristica": "producto_estatico_sobre_superficie",
+            "descripcion": "Reloj azul con caja oro rosa sobre piedras apiladas negras, fondo con tela azul difuminada",
+            "evidencia": "Reloj completamente inmóvil en todos los fotogramas, posición idéntica, iluminación constante",
+            "relacion_still_frame": "Posible fotografía de producto profesional sin movimiento detectable"
+          },
+          {
+            "inicio": 1.461,
+            "fin": 3.0,
+            "caracteristica": "interaccion_humana_real",
+            "descripcion": "Reloj azul en muñeca humana, brazo con camisa blanca y saco oscuro, movimiento sutil de rotación de muñeca",
+            "evidencia": "Cambios graduales en ángulo de muñeca entre 1.5s-3.0s, piel con textura natural, ligero desenfoque de movimiento en fondo",
+            "relacion_still_frame": "Video real con movimiento humano orgánico"
+          },
+          {
+            "inicio": 3.348,
+            "fin": 3.756,
+            "caracteristica": "corte_edicion",
+            "descripcion": "Transición abrupta: de muñeca con reloj azul a pedestal con reloj negro",
+            "evidencia": "Cambio completo de escena, producto y fondo entre 3.348s y 3.756s",
+            "relacion_still_frame": "Corte de edición entre segmentos de video"
+          },
+          {
+            "inicio": 3.756,
+            "fin": 5.634,
+            "caracteristica": "rotacion_producto_pedestal",
+            "descripcion": "Reloj negro sobre pedestal circular negro girando lentamente, fondo azul difuminado",
+            "evidencia": "Cambio progresivo de ángulo del reloj, reflejo en pedestal se desplaza, rotación suave y continua",
+            "relacion_still_frame": "Video de producto con rotación mecánica (plataforma giratoria)"
+          },
+          {
+            "inicio": 5.739,
+            "fin": 7.095,
+            "caracteristica": "interaccion_humana_dinamica",
+            "descripcion": "Reloj plateado en muñeca, movimiento de brazo con objeto borroso (posiblemente pluma) en fondo",
+            "evidencia": "Movimiento de brazo, objeto en movimiento en fondo superior izquierdo, cambios naturales de posición",
+            "relacion_still_frame": "Video real con acción humana"
+          },
+          {
+            "inicio": 6.886,
+            "fin": 7.095,
+            "caracteristica": "loop_detectado",
+            "descripcion": "Secuencia repetida: mismos fotogramas de muñeca con reloj plateado que aparecen en 5.739-6.043s",
+            "evidencia": "Fotogramas 6.886s-7.095s son visualmente idénticos a 5.739-6.043s: misma posición de muñeca, mismo desenfoque de fondo, misma iluminación",
+            "relacion_still_frame": "Reutilización de clip de video (loop corto)"
+          },
+          {
+            "inicio": 7.095,
+            "fin": 9.0,
+            "caracteristica": "rotacion_producto_pedestal",
+            "descripcion": "Reloj dorado/plateado bicolor sobre pedestal negro girando, fondo oscuro con luces bokeh",
+            "evidencia": "Rotación continua visible, cambio de ángulo del reloj, reflejo dinámico en pedestal",
+            "relacion_still_frame": "Video de producto con plataforma giratoria"
+          },
+          {
+            "inicio": 9.0,
+            "fin": 10.5,
+            "caracteristica": "producto_estatico_composicion",
+            "descripcion": "Reloj dorado/negro sobre superficie texturizada (cuero), objetos decorativos (balas) en fondo",
+            "evidencia": "Reloj y accesorios inmóviles, iluminación constante, posición fija",
+            "relacion_still_frame": "Posible fotografía de producto estilizada o video sin movimiento"
+          },
+          {
+            "inicio": 10.5,
+            "fin": 15.017,
+            "caracteristica": "composicion_catalogo_con_graficos",
+            "descripcion": "Cinco relojes alineados sobre superficie reflectante negra, logo CURREN aparece en 13s, relojes se desvanecen gradualmente",
+            "evidencia": "Relojes permanecen estáticos 10.5-12s, logo aparece con fundido 13s, oscurecimiento gradual 14-15s",
+            "relacion_still_frame": "Composición digital: productos reales fotografiados + gráficos superpuestos + efectos de fundido"
+          }
+        ],
+        "bools": {
+          "persona_real": true,
+          "producto_fisico": true,
+          "persona_se_mueve": true,
+          "producto_se_mueve": true,
+          "interaccion_persona_producto": true,
+          "solo_movimiento_camara": false,
+          "fondo_estatico": false,
+          "fondo_cambia": true,
+          "usa_fotografias": false,
+          "slideshow": false,
+          "imagenes_repetidas": true,
+          "loops": true,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "movimiento_real": true,
+          "movimiento_artificial": true
+        },
+        "unanswered_or_null": [],
+        "phenomena": {
+          "fotografia_fija_o_insertada": false,
+          "presentacion_varias_fotos_o_diapositivas": false,
+          "congelamiento_fotograma_video": false,
+          "plano_real_poco_movimiento": false,
+          "movimiento_camara": false,
+          "movimiento_fondo": true,
+          "movimiento_persona": true,
+          "movimiento_reloj": true,
+          "interaccion_persona_reloj": true
+        },
+        "presentacion": "Secuencia mixta: primero reloj sobre piedras (0-1.4s), luego en muñeca humana (1.5-7.1s), después sobre pedestales giratorios (3.8-10s), y finalmente grupo de 5 relojes con logo de marca (10.5-15s)",
+        "metricas": {
+          "tramo_quieto_max_s": 0.0,
+          "duracion_dinamica_s": 15.017,
+          "segmentos_fotografia_count": 0,
+          "confianza_global": 0.92
+        },
+        "niveles": {
+          "humano": "bajo",
+          "producto": "medio"
+        },
+        "repair_mode": "full",
+        "parse_error": null,
+        "raw_text_len": 6157,
+        "raw_text_excerpt": "```json\n{\n  \"presentacion_reloj\": \"Secuencia mixta: primero reloj sobre piedras (0-1.4s), luego en muñeca humana (1.5-7.1s), después sobre pedestales giratorios (3.8-10s), y finalmente grupo de 5 relojes con logo de marca (10.5-15s)\",\n  \"persona_real\": true,\n  \"producto_fisico\": true,\n  \"persona_se_mueve\": true,\n  \"producto_se_mueve\": true,\n  \"movimiento_humano_nivel\": \"bajo\",\n  \"movimiento_producto_nivel\": \"medio\",\n  \"movimiento_real\": true,\n  \"movimiento_artificial\": true,\n  \"solo_movimiento_camara\": false,\n  \"interaccion_persona_producto\": true,\n  \"fondo_estatico\": false,\n  \"fondo_cambia\": true,\n  \"tipo_transiciones\": \"cortes\",\n  \"usa_fotografias\": false,\n  \"slideshow\": false,\n  \"imagenes_repetidas\": true,\n  \"loops\": true,\n  \"congelamientos_prolongados\": false,\n  \"fotos_pantalla_completa\": false,\n  \"zoom_artificial\": false,\n  \"transiciones_simulan_movimiento\": false,\n  \"segmentos_fotografia_count\": 0,\n  \"duracion_estaticos_total_s\": 0,\n  \"tramo_quieto_max_s\": 0,\n  \"duracion_dinamica_s\": 15.017,\n  \"proporcion_dinamica\": 1.0,\n  \"caracteristicas_recurrentes\": [\n    \"Reloj marca CURREN con esfera azul y detalles dorados/rosados\",\n    \"Mismo modelo de reloj en diferentes colores (azu",
+        "raw_json_excerpt": {
+          "presentacion_reloj": "Secuencia mixta: primero reloj sobre piedras (0-1.4s), luego en muñeca humana (1.5-7.1s), después sobre pedestales giratorios (3.8-10s), y finalmente grupo de 5 relojes con logo de marca (10.5-15s)",
+          "slideshow": false,
+          "usa_fotografias": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "persona_se_mueve": true,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "segmentos_fotografia_count": 0,
+          "confianza_global": 0.92
+        }
+      },
+      "diferencias_bool": [
+        {
+          "campo": "imagenes_repetidas",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "loops",
+          "openai": false,
+          "claude": true
+        }
+      ],
+      "evidencia_visual": [
+        {
+          "t": 0.0,
+          "label": "openai_Acercamiento",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7696010953292303637/t00.000_openai_Acercamiento.jpg",
+          "source": "data/experimental/frames/7696010953292303637/frame_0000_0.000.jpg"
+        },
+        {
+          "t": 1.357,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7696010953292303637/t01.357_openai_fin.jpg",
+          "source": "data/experimental/frames/7696010953292303637/frame_0005_1.357.jpg"
+        },
+        {
+          "t": 3.652,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7696010953292303637/t03.652_openai_fin.jpg",
+          "source": "data/experimental/frames/7696010953292303637/frame_0015_3.652.jpg"
+        },
+        {
+          "t": 5.634,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7696010953292303637/t05.634_openai_fin.jpg",
+          "source": "data/experimental/frames/7696010953292303637/frame_0023_5.634.jpg"
+        },
+        {
+          "t": 7.0,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7696010953292303637/t07.000_openai_fin.jpg",
+          "source": "data/experimental/frames/7696010953292303637/frame_0032_7.000.jpg"
+        },
+        {
+          "t": 8.5,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7696010953292303637/t08.500_openai_fin.jpg",
+          "source": "data/experimental/frames/7696010953292303637/frame_0040_8.500.jpg"
+        },
+        {
+          "t": 10.5,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7696010953292303637/t10.500_openai_fin.jpg",
+          "source": "data/experimental/frames/7696010953292303637/frame_0044_10.500.jpg"
+        },
+        {
+          "t": 15.017,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7696010953292303637/t15.017_openai_fin.jpg",
+          "source": "data/experimental/frames/7696010953292303637/frame_0054_15.017.jpg"
+        },
+        {
+          "t": 1.461,
+          "label": "claude_interaccion_humana_real",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7696010953292303637/t01.461_claude_interaccion_humana_real.jpg",
+          "source": "data/experimental/frames/7696010953292303637/frame_0006_1.461.jpg"
+        },
+        {
+          "t": 3.0,
+          "label": "claude_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7696010953292303637/t03.000_claude_fin.jpg",
+          "source": "data/experimental/frames/7696010953292303637/frame_0011_3.000.jpg"
+        },
+        {
+          "t": 3.348,
+          "label": "claude_corte_edicion",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7696010953292303637/t03.348_claude_corte_edicion.jpg",
+          "source": "data/experimental/frames/7696010953292303637/frame_0012_3.348.jpg"
+        },
+        {
+          "t": 3.756,
+          "label": "claude_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7696010953292303637/t03.756_claude_fin.jpg",
+          "source": "data/experimental/frames/7696010953292303637/frame_0016_3.756.jpg"
+        },
+        {
+          "t": 5.739,
+          "label": "claude_interaccion_humana_dinamica",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7696010953292303637/t05.739_claude_interaccion_humana_dinamica.jpg",
+          "source": "data/experimental/frames/7696010953292303637/frame_0024_5.739.jpg"
+        },
+        {
+          "t": 7.095,
+          "label": "claude_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7696010953292303637/t07.095_claude_fin.jpg",
+          "source": "data/experimental/frames/7696010953292303637/frame_0033_7.095.jpg"
+        }
+      ],
+      "conclusion_tecnica": "OpenAI reportó 7 hallazgos narrativos pero 0 'segmentos problemáticos' porque caracteristica no usa el vocabulario del filtro (usa_fotografias/slideshow/...).",
+      "limitaciones": [
+        "No se rellamó a los modelos; solo respuestas guardadas.",
+        "La etiqueta TRUE/FALSE es afirmación de usuario, no dictamen TikTok verificable en repo.",
+        "Las capturas son el JPEG más cercano al timestamp declarado por el modelo.",
+        "OpenAI usa etiquetas libres en hallazgos.caracteristica; el filtro Fase2 de 'problemáticos' no las reconoce."
+      ]
+    },
+    {
+      "id": "7694527491192540436",
+      "grupo_meta": "penalizado_afirmado",
+      "moderacion": {
+        "resultado_moderacion_registrado": "penalizado_afirmado_por_usuario",
+        "procedencia": "indicado por el usuario",
+        "nivel_evidencia": "afirmado_por_usuario",
+        "producto": "CURREN 9079",
+        "descripcion_aviso": "Presentador y producto en imágenes fijas sobre fondo que no cambia",
+        "penalizacion_puntos": -4,
+        "mp4_local": "7694527491192540436.mp4"
+      },
+      "muestreo": {
+        "n_frames_index": 59,
+        "duration_s": 15.033,
+        "base_fps": 2.0,
+        "n_secuencias_totales": 11,
+        "ventanas_enviadas_max": 11,
+        "frames_aprox_enviados": 65,
+        "primer_t": 0.0,
+        "ultimo_t": 15.0,
+        "gap_mediano": 0.2,
+        "gap_max": 0.5,
+        "orden_cronologico": true,
+        "ventanas": [
+          {
+            "inicio": 0.0,
+            "fin": 1.6,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              0.0,
+              0.5,
+              1.0,
+              1.4,
+              1.5,
+              1.6
+            ]
+          },
+          {
+            "inicio": 1.7,
+            "fin": 3.5,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              1.7,
+              1.8,
+              2.0,
+              2.5,
+              3.0,
+              3.5
+            ]
+          },
+          {
+            "inicio": 3.6,
+            "fin": 4.5,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              3.6,
+              3.8,
+              3.9,
+              4.0,
+              4.2,
+              4.5
+            ]
+          },
+          {
+            "inicio": 4.8,
+            "fin": 5.5,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              4.8,
+              5.0,
+              5.1,
+              5.2,
+              5.4,
+              5.5
+            ]
+          },
+          {
+            "inicio": 6.0,
+            "fin": 8.5,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              6.0,
+              6.5,
+              7.0,
+              7.5,
+              8.0,
+              8.5
+            ]
+          },
+          {
+            "inicio": 9.0,
+            "fin": 10.2,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              9.0,
+              9.5,
+              9.8,
+              10.0,
+              10.1,
+              10.2
+            ]
+          },
+          {
+            "inicio": 10.4,
+            "fin": 11.0,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              10.4,
+              10.5,
+              10.6,
+              10.8,
+              10.9,
+              11.0
+            ]
+          },
+          {
+            "inicio": 11.2,
+            "fin": 12.0,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              11.2,
+              11.5,
+              11.6,
+              11.8,
+              11.9,
+              12.0
+            ]
+          },
+          {
+            "inicio": 12.2,
+            "fin": 14.0,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              12.2,
+              12.4,
+              12.5,
+              13.0,
+              13.5,
+              14.0
+            ]
+          },
+          {
+            "inicio": 14.5,
+            "fin": 15.0,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 5,
+            "timestamps": [
+              14.5,
+              14.55,
+              14.6,
+              14.983,
+              15.0
+            ]
+          },
+          {
+            "inicio": 12.0,
+            "fin": 15.0,
+            "motivo": "hallazgo_loop",
+            "n_enviados": 6,
+            "timestamps": [
+              12.0,
+              12.2,
+              12.4,
+              12.5,
+              13.0,
+              13.5
+            ]
+          }
+        ],
+        "cobertura_temporal": "65 JPEG en hasta 12 ventanas sobre 15.033 s; índice local tiene 59 marcas (~2 FPS + densificación)."
+      },
+      "openai": {
+        "hallazgos": [
+          {
+            "inicio": 0.0,
+            "fin": 1.6,
+            "caracteristica": "Presentación en muñeca y movimiento leve",
+            "descripcion": "Una mujer aparece con un reloj claro en la muñeca apoyada cerca del hombro.",
+            "evidencia": "Entre 0.0 y 1.6 s cambian ligeramente la posición del rostro y la mano. La apariencia por sí sola no permite confirmar que la persona o el reloj sean físicos.",
+            "relacion_still_frame": "Los fotogramas son similares, pero no idénticos."
+          },
+          {
+            "inicio": 1.6,
+            "fin": 3.9,
+            "caracteristica": "Corte y desplazamiento del encuadre",
+            "descripcion": "Corte a una fila de relojes de colores sobre una superficie reflectante.",
+            "evidencia": "La mujer está presente a 1.6 s y la fila aparece a 1.7 s; entre 1.7 y 3.8 s la fila se desplaza en pantalla.",
+            "relacion_still_frame": "La disposición relativa de los relojes permanece prácticamente constante durante el desplazamiento."
+          },
+          {
+            "inicio": 3.9,
+            "fin": 5.1,
+            "caracteristica": "Detalle de producto y cambio de encuadre",
+            "descripcion": "Primerísimo plano de una esfera verde con el texto CURREN BLANCHE.",
+            "evidencia": "A 3.9 s la esfera ocupa casi toda la pantalla; su tamaño cambia levemente hasta 5.1 s.",
+            "relacion_still_frame": "Plano similar a una imagen fija, con variación gradual de escala."
+          },
+          {
+            "inicio": 5.2,
+            "fin": 10.0,
+            "caracteristica": "Montaje de planos de producto",
+            "descripcion": "Se suceden vistas de relojes verdes, marrones, azules y blancos, de pie o apoyados.",
+            "evidencia": "Se ve el reloj verde a 5.2–6.0 s, marrón a 6.5–7.0 s, azul a 7.5–8.5 s y blanco a 9.0–10.0 s.",
+            "relacion_still_frame": "Las composiciones son pausadas, aunque el encuadre varía dentro de varios planos; no se puede confirmar que procedan de fotografías."
+          },
+          {
+            "inicio": 10.1,
+            "fin": 10.9,
+            "caracteristica": "Uso del reloj y movimiento humano leve",
+            "descripcion": "Manos junto a flores; un reloj claro está sujeto a la muñeca.",
+            "evidencia": "Entre 10.1 y 10.9 s cambian la posición de los dedos y la orientación de la muñeca con el reloj.",
+            "relacion_still_frame": "Los cambios de dedos y muñeca diferencian los fotogramas de una imagen completamente fija."
+          },
+          {
+            "inicio": 11.0,
+            "fin": 12.4,
+            "caracteristica": "Fundido y composición gráfica",
+            "descripcion": "Detalle de una esfera clara que se superpone gradualmente con una fila de relojes y texto.",
+            "evidencia": "A 11.9–12.2 s se ven simultáneamente la esfera y la composición de cierre; a 12.4 s queda esta última.",
+            "relacion_still_frame": "La superposición cambia progresivamente entre fotogramas."
+          },
+          {
+            "inicio": 12.4,
+            "fin": 15.0,
+            "caracteristica": "Cierre gráfico y fundido de texto",
+            "descripcion": "Fila de seis relojes con el texto CURREN BLANCHE y «TU ESTILO NUESTRA PASIÓN»; el texto desaparece al final.",
+            "evidencia": "El texto es visible a 12.4–14.5 s y se atenúa entre 14.6 y 15.0 s; la fila cambia ligeramente de tamaño.",
+            "relacion_still_frame": "Composición casi estática, pero con variación de escala y opacidad; no se observa un bucle."
+          }
+        ],
+        "bools": {
+          "persona_real": null,
+          "producto_fisico": null,
+          "persona_se_mueve": true,
+          "producto_se_mueve": true,
+          "interaccion_persona_producto": true,
+          "solo_movimiento_camara": false,
+          "fondo_estatico": false,
+          "fondo_cambia": true,
+          "usa_fotografias": false,
+          "slideshow": false,
+          "imagenes_repetidas": false,
+          "loops": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "movimiento_real": true,
+          "movimiento_artificial": true
+        },
+        "unanswered_or_null": [
+          "persona_real",
+          "producto_fisico"
+        ],
+        "phenomena": {
+          "fotografia_fija_o_insertada": false,
+          "presentacion_varias_fotos_o_diapositivas": false,
+          "congelamiento_fotograma_video": false,
+          "plano_real_poco_movimiento": true,
+          "movimiento_camara": true,
+          "movimiento_fondo": true,
+          "movimiento_persona": true,
+          "movimiento_reloj": true,
+          "interaccion_persona_reloj": true
+        },
+        "presentacion": "Relojes en muñeca, alineados y en primeros planos; variantes de varios colores (0.0–15.0 s).",
+        "metricas": {
+          "tramo_quieto_max_s": 0.0,
+          "duracion_dinamica_s": 13.833,
+          "segmentos_fotografia_count": null,
+          "confianza_global": 0.75
+        },
+        "niveles": {
+          "humano": "bajo",
+          "producto": "bajo"
+        },
+        "repair_mode": "full",
+        "parse_error": null,
+        "raw_text_len": 5241,
+        "raw_text_excerpt": "{\n  \"presentacion_reloj\": \"Relojes en muñeca, alineados y en primeros planos; variantes de varios colores (0.0–15.0 s).\",\n  \"persona_real\": null,\n  \"producto_fisico\": null,\n  \"persona_se_mueve\": true,\n  \"producto_se_mueve\": true,\n  \"movimiento_humano_nivel\": \"bajo\",\n  \"movimiento_producto_nivel\": \"bajo\",\n  \"movimiento_real\": true,\n  \"movimiento_artificial\": true,\n  \"solo_movimiento_camara\": false,\n  \"interaccion_persona_producto\": true,\n  \"fondo_estatico\": false,\n  \"fondo_cambia\": true,\n  \"tipo_transiciones\": \"mixta\",\n  \"usa_fotografias\": false,\n  \"slideshow\": false,\n  \"imagenes_repetidas\": false,\n  \"loops\": false,\n  \"congelamientos_prolongados\": false,\n  \"fotos_pantalla_completa\": false,\n  \"zoom_artificial\": false,\n  \"transiciones_simulan_movimiento\": false,\n  \"segmentos_fotografia_count\": null,\n  \"duracion_estaticos_total_s\": null,\n  \"tramo_quieto_max_s\": null,\n  \"duracion_dinamica_s\": null,\n  \"proporcion_dinamica\": null,\n  \"caracteristicas_recurrentes\": [\n    \"Esferas redondas con números romanos y caja dorada (1.7–15.0 s).\",\n    \"Fondos cálidos, flores y superficies con aspecto de mármol (1.7–15.0 s).\",\n    \"Variantes de correa y esfera en distintos colores (1.7–3.8 s y 12.4–15",
+        "raw_json_excerpt": {
+          "presentacion_reloj": "Relojes en muñeca, alineados y en primeros planos; variantes de varios colores (0.0–15.0 s).",
+          "slideshow": false,
+          "usa_fotografias": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "persona_se_mueve": true,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "segmentos_fotografia_count": null,
+          "confianza_global": 0.75
+        }
+      },
+      "claude": {
+        "hallazgos": [
+          {
+            "inicio": 0.0,
+            "fin": 1.6,
+            "caracteristica": "Fotografía estática de modelo posando",
+            "descripcion": "Modelo femenina en pose estática con mano en cuello, reloj blanco/dorado visible en muñeca izquierda, camisa beige, fondo desenfocado con flores",
+            "evidencia": "Pose idéntica en todos los frames (0.0-1.6s), sin variación de posición corporal, cabello y ropa sin movimiento natural",
+            "relacion_still_frame": "Imagen fija con posible zoom muy leve"
+          },
+          {
+            "inicio": 1.7,
+            "fin": 3.5,
+            "caracteristica": "Fotografía de producto estática con zoom artificial",
+            "descripcion": "Colección de 5 relojes alineados horizontalmente sobre superficie reflectante, colores: blanco, marrón, celeste, azul marino, verde. Fondo desenfocado con flores blancas",
+            "evidencia": "Relojes en posición fija, zoom gradual hacia la colección entre 1.7-3.5s, sin movimiento de producto",
+            "relacion_still_frame": "Imagen fija con zoom digital aplicado"
+          },
+          {
+            "inicio": 3.9,
+            "fin": 5.1,
+            "caracteristica": "Fotografía macro estática",
+            "descripcion": "Primer plano extremo de esfera de reloj verde con números romanos, marca CURREN BLANCHE visible, caja dorada rosa",
+            "evidencia": "Reloj completamente inmóvil 3.9-5.1s, manecillas en misma posición, sin tic-tac visible",
+            "relacion_still_frame": "Imagen fija a pantalla completa"
+          },
+          {
+            "inicio": 5.2,
+            "fin": 6.0,
+            "caracteristica": "Fotografía de producto estática",
+            "descripcion": "Reloj verde completo sobre superficie con flores desenfocadas al fondo, correa de cuero verde",
+            "evidencia": "Producto estático, corte abrupto desde primer plano anterior",
+            "relacion_still_frame": "Nueva imagen fija tras corte"
+          },
+          {
+            "inicio": 6.5,
+            "fin": 7.0,
+            "caracteristica": "Fotografía estática con transición por corte",
+            "descripcion": "Reloj marrón/dorado con esfera bicolor (centro dorado, anillo marrón), números romanos",
+            "evidencia": "Cambio instantáneo de modelo de reloj a 6.5s, sin transición fluida",
+            "relacion_still_frame": "Imagen fija diferente"
+          },
+          {
+            "inicio": 7.5,
+            "fin": 8.5,
+            "caracteristica": "Fotografía estática de producto",
+            "descripcion": "Reloj celeste/azul claro con correa metálica dorada rosa, esfera plateada con números romanos",
+            "evidencia": "Reloj inmóvil, reflejo en superficie sin variación",
+            "relacion_still_frame": "Imagen fija"
+          },
+          {
+            "inicio": 9.0,
+            "fin": 10.2,
+            "caracteristica": "Fotografía estática con elementos decorativos",
+            "descripcion": "Reloj blanco con esfera plateada, flores blancas desenfocadas en primer plano izquierdo",
+            "evidencia": "Flores y reloj sin movimiento 9.0-10.2s",
+            "relacion_still_frame": "Imagen fija"
+          },
+          {
+            "inicio": 10.1,
+            "fin": 11.0,
+            "caracteristica": "Fotografía estática de modelo con producto",
+            "descripcion": "Mano femenina con anillos dorados sosteniendo flores blancas, reloj blanco visible en muñeca, camisa beige",
+            "evidencia": "Mano, dedos, anillos y flores completamente inmóviles, pose congelada",
+            "relacion_still_frame": "Imagen fija de pose"
+          },
+          {
+            "inicio": 11.0,
+            "fin": 11.9,
+            "caracteristica": "Fotografía macro estática",
+            "descripcion": "Primer plano macro de esfera de reloj celeste con números romanos dorados, marca CURREN BLANCHE",
+            "evidencia": "Manecillas inmóviles, sin movimiento de segundero",
+            "relacion_still_frame": "Imagen fija macro"
+          },
+          {
+            "inicio": 11.9,
+            "fin": 15.0,
+            "caracteristica": "Loop de secuencia fotográfica con efecto zoom",
+            "descripcion": "Secuencia que se repite: zoom sobre esfera de reloj celeste mostrando colección de 4-6 relojes en miniatura dentro, luego zoom out revelando fila completa de relojes con texto 'CURREN BLANCHE - TU ESTILO NUESTRA PASIÓN'",
+            "evidencia": "Patrón repetitivo 11.9-12.2s (zoom in), 12.2-15.0s (zoom out + texto), mismo contenido visual reciclado",
+            "relacion_still_frame": "Secuencia de imágenes fijas con zoom artificial creando loop"
+          },
+          {
+            "inicio": 12.4,
+            "fin": 15.0,
+            "caracteristica": "Frame final estático prolongado con texto promocional",
+            "descripcion": "Pantalla final estática: 6 relojes alineados horizontalmente, texto overlay 'CURREN BLANCHE / TU ESTILO NUESTRA PASIÓN', fondo con flores desenfocadas",
+            "evidencia": "Imagen completamente estática 12.4-15.0s, sin cambios excepto leve desvanecimiento de texto al final",
+            "relacion_still_frame": "Imagen fija de cierre publicitario"
+          }
+        ],
+        "bools": {
+          "persona_real": true,
+          "producto_fisico": true,
+          "persona_se_mueve": false,
+          "producto_se_mueve": false,
+          "interaccion_persona_producto": null,
+          "solo_movimiento_camara": true,
+          "fondo_estatico": true,
+          "fondo_cambia": true,
+          "usa_fotografias": true,
+          "slideshow": true,
+          "imagenes_repetidas": false,
+          "loops": true,
+          "congelamientos_prolongados": true,
+          "fotos_pantalla_completa": true,
+          "zoom_artificial": true,
+          "transiciones_simulan_movimiento": false,
+          "movimiento_real": false,
+          "movimiento_artificial": true
+        },
+        "unanswered_or_null": [
+          "interaccion_persona_producto"
+        ],
+        "phenomena": {
+          "fotografia_fija_o_insertada": true,
+          "presentacion_varias_fotos_o_diapositivas": true,
+          "congelamiento_fotograma_video": true,
+          "plano_real_poco_movimiento": false,
+          "movimiento_camara": true,
+          "movimiento_fondo": true,
+          "movimiento_persona": false,
+          "movimiento_reloj": false,
+          "interaccion_persona_reloj": false
+        },
+        "presentacion": "Secuencia mixta: modelo en pose estática con reloj en muñeca (0-1.6s), colección de relojes en fila sobre superficie (1.7-3.5s), primeros planos de relojes individuales (3.9-11s), cierre con colección completa y texto promocional (12-15s)",
+        "metricas": {
+          "tramo_quieto_max_s": 3.0,
+          "duracion_dinamica_s": 0,
+          "segmentos_fotografia_count": 5,
+          "confianza_global": 0.95
+        },
+        "niveles": {
+          "humano": "ninguno",
+          "producto": "ninguno"
+        },
+        "repair_mode": "full",
+        "parse_error": null,
+        "raw_text_len": 7199,
+        "raw_text_excerpt": "```json\n{\n  \"presentacion_reloj\": \"Secuencia mixta: modelo en pose estática con reloj en muñeca (0-1.6s), colección de relojes en fila sobre superficie (1.7-3.5s), primeros planos de relojes individuales (3.9-11s), cierre con colección completa y texto promocional (12-15s)\",\n  \"persona_real\": true,\n  \"producto_fisico\": true,\n  \"persona_se_mueve\": false,\n  \"producto_se_mueve\": false,\n  \"movimiento_humano_nivel\": \"ninguno\",\n  \"movimiento_producto_nivel\": \"ninguno\",\n  \"movimiento_real\": false,\n  \"movimiento_artificial\": true,\n  \"solo_movimiento_camara\": true,\n  \"interaccion_persona_producto\": null,\n  \"fondo_estatico\": true,\n  \"fondo_cambia\": true,\n  \"tipo_transiciones\": \"cortes\",\n  \"usa_fotografias\": true,\n  \"slideshow\": true,\n  \"imagenes_repetidas\": false,\n  \"loops\": true,\n  \"congelamientos_prolongados\": true,\n  \"fotos_pantalla_completa\": true,\n  \"zoom_artificial\": true,\n  \"transiciones_simulan_movimiento\": false,\n  \"segmentos_fotografia_count\": 5,\n  \"duracion_estaticos_total_s\": 15.0,\n  \"tramo_quieto_max_s\": 3.0,\n  \"duracion_dinamica_s\": 0,\n  \"proporcion_dinamica\": 0,\n  \"caracteristicas_recurrentes\": [\n    \"Fotografías estáticas de producto\",\n    \"Cortes abruptos entre escenas\",\n   ",
+        "raw_json_excerpt": {
+          "presentacion_reloj": "Secuencia mixta: modelo en pose estática con reloj en muñeca (0-1.6s), colección de relojes en fila sobre superficie (1.7-3.5s), primeros planos de relojes individuales (3.9-11s), cierre con colección completa y texto promocional (12-15s)",
+          "slideshow": true,
+          "usa_fotografias": true,
+          "congelamientos_prolongados": true,
+          "fotos_pantalla_completa": true,
+          "persona_se_mueve": false,
+          "producto_se_mueve": false,
+          "movimiento_real": false,
+          "segmentos_fotografia_count": 5,
+          "confianza_global": 0.95
+        }
+      },
+      "diferencias_bool": [
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fondo_estatico",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "interaccion_persona_producto",
+          "openai": true,
+          "claude": null
+        },
+        {
+          "campo": "loops",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "movimiento_real",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "persona_real",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "persona_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "producto_fisico",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "producto_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "slideshow",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "solo_movimiento_camara",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "zoom_artificial",
+          "openai": false,
+          "claude": true
+        }
+      ],
+      "evidencia_visual": [
+        {
+          "t": 0.0,
+          "label": "openai_Presentación en muñeca y movimiento leve",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7694527491192540436/t00.000_openai_Presentación_en_muñeca_y_movimien.jpg",
+          "source": "data/experimental/frames/7694527491192540436/frame_0000_0.000.jpg"
+        },
+        {
+          "t": 1.6,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7694527491192540436/t01.600_openai_fin.jpg",
+          "source": "data/experimental/frames/7694527491192540436/frame_0005_1.600.jpg"
+        },
+        {
+          "t": 3.9,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7694527491192540436/t03.900_openai_fin.jpg",
+          "source": "data/experimental/frames/7694527491192540436/frame_0014_3.900.jpg"
+        },
+        {
+          "t": 5.1,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7694527491192540436/t05.100_openai_fin.jpg",
+          "source": "data/experimental/frames/7694527491192540436/frame_0020_5.100.jpg"
+        },
+        {
+          "t": 5.2,
+          "label": "openai_Montaje de planos de producto",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7694527491192540436/t05.200_openai_Montaje_de_planos_de_producto.jpg",
+          "source": "data/experimental/frames/7694527491192540436/frame_0021_5.200.jpg"
+        },
+        {
+          "t": 10.0,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7694527491192540436/t10.000_openai_fin.jpg",
+          "source": "data/experimental/frames/7694527491192540436/frame_0033_10.000.jpg"
+        },
+        {
+          "t": 10.1,
+          "label": "openai_Uso del reloj y movimiento humano leve",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7694527491192540436/t10.100_openai_Uso_del_reloj_y_movimiento_humano.jpg",
+          "source": "data/experimental/frames/7694527491192540436/frame_0034_10.100.jpg"
+        },
+        {
+          "t": 10.9,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7694527491192540436/t10.900_openai_fin.jpg",
+          "source": "data/experimental/frames/7694527491192540436/frame_0040_10.900.jpg"
+        },
+        {
+          "t": 11.0,
+          "label": "openai_Fundido y composición gráfica",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7694527491192540436/t11.000_openai_Fundido_y_composición_gráfica.jpg",
+          "source": "data/experimental/frames/7694527491192540436/frame_0041_11.000.jpg"
+        },
+        {
+          "t": 12.4,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7694527491192540436/t12.400_openai_fin.jpg",
+          "source": "data/experimental/frames/7694527491192540436/frame_0049_12.400.jpg"
+        },
+        {
+          "t": 15.0,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7694527491192540436/t15.000_openai_fin.jpg",
+          "source": "data/experimental/frames/7694527491192540436/frame_0058_15.000.jpg"
+        },
+        {
+          "t": 1.7,
+          "label": "claude_Fotografía de producto estática con zoom artificial",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7694527491192540436/t01.700_claude_Fotografía_de_producto_estática_c.jpg",
+          "source": "data/experimental/frames/7694527491192540436/frame_0006_1.700.jpg"
+        },
+        {
+          "t": 3.5,
+          "label": "claude_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7694527491192540436/t03.500_claude_fin.jpg",
+          "source": "data/experimental/frames/7694527491192540436/frame_0011_3.500.jpg"
+        },
+        {
+          "t": 6.0,
+          "label": "claude_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7694527491192540436/t06.000_claude_fin.jpg",
+          "source": "data/experimental/frames/7694527491192540436/frame_0024_6.000.jpg"
+        },
+        {
+          "t": 6.5,
+          "label": "claude_Fotografía estática con transición por corte",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7694527491192540436/t06.500_claude_Fotografía_estática_con_transició.jpg",
+          "source": "data/experimental/frames/7694527491192540436/frame_0025_6.500.jpg"
+        },
+        {
+          "t": 7.0,
+          "label": "claude_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7694527491192540436/t07.000_claude_fin.jpg",
+          "source": "data/experimental/frames/7694527491192540436/frame_0026_7.000.jpg"
+        }
+      ],
+      "conclusion_tecnica": "Discrepancia fuerte en slideshow: OpenAI=false, Claude=true. OpenAI describe cortes/acercamientos; Claude describe fotografías de producto. Claude afirma fotos/slideshow; OpenAI niega usa_fotografias/slideshow. Falsos negativos de OpenAI en flags booleanos, no ausencia total de hallazgos. OpenAI reportó 7 hallazgos narrativos pero 0 'segmentos problemáticos' porque caracteristica no usa el vocabulario del filtro (usa_fotografias/slideshow/...).",
+      "limitaciones": [
+        "No se rellamó a los modelos; solo respuestas guardadas.",
+        "La etiqueta TRUE/FALSE es afirmación de usuario, no dictamen TikTok verificable en repo.",
+        "Las capturas son el JPEG más cercano al timestamp declarado por el modelo.",
+        "OpenAI usa etiquetas libres en hallazgos.caracteristica; el filtro Fase2 de 'problemáticos' no las reconoce."
+      ]
+    },
+    {
+      "id": "7688988842359049492",
+      "grupo_meta": "penalizado_afirmado",
+      "moderacion": {
+        "resultado_moderacion_registrado": "penalizado_afirmado_por_usuario",
+        "procedencia": "indicado por el usuario",
+        "nivel_evidencia": "afirmado_por_usuario",
+        "producto": "CURREN 8427",
+        "descripcion_aviso": "Imágenes estáticas",
+        "penalizacion_puntos": -4,
+        "mp4_local": "7688988842359049492.mp4"
+      },
+      "muestreo": {
+        "n_frames_index": 87,
+        "duration_s": 15.067,
+        "base_fps": 2.0,
+        "n_secuencias_totales": 15,
+        "ventanas_enviadas_max": 12,
+        "frames_aprox_enviados": 72,
+        "primer_t": 0.0,
+        "ultimo_t": 15.017,
+        "gap_mediano": 0.109,
+        "gap_max": 0.5,
+        "orden_cronologico": true,
+        "ventanas": [
+          {
+            "inicio": 0.0,
+            "fin": 1.878,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              0.0,
+              0.5,
+              1.0,
+              1.461,
+              1.5,
+              1.878
+            ]
+          },
+          {
+            "inicio": 2.0,
+            "fin": 3.556,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              2.0,
+              2.295,
+              2.5,
+              3.0,
+              3.5,
+              3.556
+            ]
+          },
+          {
+            "inicio": 3.756,
+            "fin": 4.5,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              3.756,
+              3.861,
+              3.965,
+              4.0,
+              4.165,
+              4.5
+            ]
+          },
+          {
+            "inicio": 4.808,
+            "fin": 5.417,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              4.808,
+              5.0,
+              5.008,
+              5.112,
+              5.217,
+              5.417
+            ]
+          },
+          {
+            "inicio": 5.5,
+            "fin": 6.26,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              5.5,
+              5.852,
+              6.0,
+              6.052,
+              6.156,
+              6.26
+            ]
+          },
+          {
+            "inicio": 6.46,
+            "fin": 7.2,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              6.46,
+              6.5,
+              6.895,
+              7.0,
+              7.095,
+              7.2
+            ]
+          },
+          {
+            "inicio": 7.304,
+            "fin": 8.139,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              7.304,
+              7.5,
+              7.504,
+              7.939,
+              8.0,
+              8.139
+            ]
+          },
+          {
+            "inicio": 8.243,
+            "fin": 9.0,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              8.243,
+              8.347,
+              8.5,
+              8.547,
+              8.982,
+              9.0
+            ]
+          },
+          {
+            "inicio": 9.182,
+            "fin": 9.817,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              9.182,
+              9.287,
+              9.391,
+              9.5,
+              9.591,
+              9.817
+            ]
+          },
+          {
+            "inicio": 10.0,
+            "fin": 10.5,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              10.0,
+              10.017,
+              10.121,
+              10.225,
+              10.425,
+              10.5
+            ]
+          },
+          {
+            "inicio": 11.0,
+            "fin": 12.938,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              11.0,
+              11.5,
+              12.0,
+              12.5,
+              12.738,
+              12.938
+            ]
+          },
+          {
+            "inicio": 13.0,
+            "fin": 13.573,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              13.0,
+              13.146,
+              13.355,
+              13.5,
+              13.555,
+              13.573
+            ]
+          }
+        ],
+        "cobertura_temporal": "72 JPEG en hasta 12 ventanas sobre 15.067 s; índice local tiene 87 marcas (~2 FPS + densificación)."
+      },
+      "openai": {
+        "hallazgos": [
+          {
+            "inicio": 0.0,
+            "fin": 1.0,
+            "caracteristica": "Vista de producto con cambio de encuadre",
+            "descripcion": "Reloj plateado de esfera negra sobre un fondo oscuro con roca; la composición y los reflejos cambian ligeramente.",
+            "evidencia": "La posición de la roca y los reflejos difiere entre 0.000 y 1.000 s.",
+            "relacion_still_frame": "No se puede determinar si el cambio procede de cámara, iluminación o tratamiento de imagen."
+          },
+          {
+            "inicio": 1.0,
+            "fin": 2.5,
+            "caracteristica": "Cambio de plano y acercamiento",
+            "descripcion": "La vista inclinada cambia a una vista frontal del reloj, que aumenta gradualmente de tamaño.",
+            "evidencia": "A 1.000 s el reloj está inclinado; a 1.461 s aparece frontal y a 2.500 s ocupa más espacio.",
+            "relacion_still_frame": "El origen del acercamiento no es identificable con estos fotogramas."
+          },
+          {
+            "inicio": 2.5,
+            "fin": 3.5,
+            "caracteristica": "Fundido entre planos",
+            "descripcion": "La vista frontal se superpone con un primer plano de la esfera.",
+            "evidencia": "A 3.000 s se ven simultáneamente la imagen frontal y la esfera ampliada; a 3.500 s domina el primer plano.",
+            "relacion_still_frame": "La superposición es un efecto de transición; no demuestra que las fuentes sean fotografías."
+          },
+          {
+            "inicio": 3.5,
+            "fin": 5.112,
+            "caracteristica": "Detalle y cambio de encuadre",
+            "descripcion": "Primeros planos de la esfera negra, con un cambio a un detalle aún más cerrado y desplazamiento posterior del encuadre.",
+            "evidencia": "El encuadre cambia entre 3.861 y 3.965 s; entre 3.965 y 5.112 s el detalle azul se desplaza en pantalla.",
+            "relacion_still_frame": "No es posible distinguir con certeza entre cámara y transformación digital."
+          },
+          {
+            "inicio": 5.112,
+            "fin": 6.052,
+            "caracteristica": "Corte y variante de producto",
+            "descripcion": "Cambia a un reloj plateado de esfera blanca, centrado sobre fondo azul oscuro.",
+            "evidencia": "El detalle negro de 5.112 s es sustituido por la vista frontal blanca de 5.217 s; el encuadre se amplía hasta 6.052 s.",
+            "relacion_still_frame": "La pose es estable, pero el aumento de tamaño impide considerar el tramo un fotograma congelado sin más evidencia."
+          },
+          {
+            "inicio": 6.156,
+            "fin": 7.2,
+            "caracteristica": "Persona usando el producto",
+            "descripcion": "Una muñeca lleva un reloj negro con detalles dorados; la orientación de la muñeca y del reloj cambia ligeramente.",
+            "evidencia": "Entre 6.156 y 7.200 s cambia el ángulo de la esfera junto con la muñeca.",
+            "relacion_still_frame": "El cambio es compatible con un movimiento leve de la muñeca, aunque el muestreo limita su evaluación."
+          },
+          {
+            "inicio": 7.304,
+            "fin": 9.182,
+            "caracteristica": "Primer plano y corte a variante",
+            "descripcion": "Aparece un detalle de la esfera negra y dorada, seguido de una vista frontal de un reloj dorado con esfera blanca.",
+            "evidencia": "La esfera negra ocupa el cuadro a 8.139 s; a 8.243 s se ve el reloj dorado completo sobre fondo cálido.",
+            "relacion_still_frame": "La vista frontal cambia ligeramente de tamaño; no se puede confirmar que parta de una fotografía."
+          },
+          {
+            "inicio": 9.287,
+            "fin": 10.121,
+            "caracteristica": "Detalle lateral",
+            "descripcion": "Vista lateral cercana del reloj dorado, con corona y pulsadores visibles.",
+            "evidencia": "Entre 9.287 y 10.121 s cambia ligeramente el encuadre de la caja y sus botones.",
+            "relacion_still_frame": "No se puede atribuir el cambio a movimiento físico del reloj o de la cámara."
+          },
+          {
+            "inicio": 10.225,
+            "fin": 12.938,
+            "caracteristica": "Composición de productos y fundido final",
+            "descripcion": "Cuatro variantes del reloj aparecen alineadas con reflejos; después la imagen se oscurece y surge el logotipo.",
+            "evidencia": "Los cuatro relojes se ven a 10.225–12.738 s; a 12.938 s predomina el logotipo sobre fondo oscuro.",
+            "relacion_still_frame": "La composición se desplaza en pantalla y luego se superpone al cierre gráfico; no se observa una congelación prolongada."
+          },
+          {
+            "inicio": 12.938,
+            "fin": 13.573,
+            "caracteristica": "Animación gráfica",
+            "descripcion": "Cierre gráfico con el nombre CURREN, un destello y texto inferior que aparece progresivamente.",
+            "evidencia": "El texto inferior se desarrolla entre 13.000 y 13.500 s.",
+            "relacion_still_frame": "El cambio del texto indica una secuencia gráfica animada."
+          }
+        ],
+        "bools": {
+          "persona_real": true,
+          "producto_fisico": true,
+          "persona_se_mueve": true,
+          "producto_se_mueve": true,
+          "interaccion_persona_producto": true,
+          "solo_movimiento_camara": false,
+          "fondo_estatico": false,
+          "fondo_cambia": true,
+          "usa_fotografias": false,
+          "slideshow": false,
+          "imagenes_repetidas": false,
+          "loops": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": true,
+          "movimiento_real": true,
+          "movimiento_artificial": true
+        },
+        "unanswered_or_null": [],
+        "phenomena": {
+          "fotografia_fija_o_insertada": false,
+          "presentacion_varias_fotos_o_diapositivas": false,
+          "congelamiento_fotograma_video": false,
+          "plano_real_poco_movimiento": false,
+          "movimiento_camara": true,
+          "movimiento_fondo": true,
+          "movimiento_persona": true,
+          "movimiento_reloj": true,
+          "interaccion_persona_reloj": true
+        },
+        "presentacion": "Relojes en vistas de producto y primeros planos; uno aparece puesto en una muñeca (0.000–12.738 s).",
+        "metricas": {
+          "tramo_quieto_max_s": 0.0,
+          "duracion_dinamica_s": 11.895,
+          "segmentos_fotografia_count": null,
+          "confianza_global": 0.76
+        },
+        "niveles": {
+          "humano": "bajo",
+          "producto": "bajo"
+        },
+        "repair_mode": "full",
+        "parse_error": null,
+        "raw_text_len": 7019,
+        "raw_text_excerpt": "{\n  \"presentacion_reloj\": \"Relojes en vistas de producto y primeros planos; uno aparece puesto en una muñeca (0.000–12.738 s).\",\n  \"persona_real\": true,\n  \"producto_fisico\": true,\n  \"persona_se_mueve\": true,\n  \"producto_se_mueve\": true,\n  \"movimiento_humano_nivel\": \"bajo\",\n  \"movimiento_producto_nivel\": \"bajo\",\n  \"movimiento_real\": true,\n  \"movimiento_artificial\": true,\n  \"solo_movimiento_camara\": false,\n  \"interaccion_persona_producto\": true,\n  \"fondo_estatico\": false,\n  \"fondo_cambia\": true,\n  \"tipo_transiciones\": \"mixta\",\n  \"usa_fotografias\": false,\n  \"slideshow\": false,\n  \"imagenes_repetidas\": false,\n  \"loops\": false,\n  \"congelamientos_prolongados\": false,\n  \"fotos_pantalla_completa\": false,\n  \"zoom_artificial\": false,\n  \"transiciones_simulan_movimiento\": true,\n  \"segmentos_fotografia_count\": null,\n  \"duracion_estaticos_total_s\": null,\n  \"tramo_quieto_max_s\": null,\n  \"duracion_dinamica_s\": null,\n  \"proporcion_dinamica\": null,\n  \"caracteristicas_recurrentes\": [\n    \"Planos cercanos de esferas con números romanos y brazaletes metálicos (0.000–10.121 s).\",\n    \"Vistas frontales centradas de distintas variantes del reloj (1.461–2.500 s, 5.217–6.052 s y 8.243–9.182 s).\",\n    \"Cambio",
+        "raw_json_excerpt": {
+          "presentacion_reloj": "Relojes en vistas de producto y primeros planos; uno aparece puesto en una muñeca (0.000–12.738 s).",
+          "slideshow": false,
+          "usa_fotografias": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "persona_se_mueve": true,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "segmentos_fotografia_count": null,
+          "confianza_global": 0.76
+        }
+      },
+      "claude": {
+        "hallazgos": [
+          {
+            "inicio": 0.0,
+            "fin": 1.461,
+            "caracteristica": "Fotografía estática con zoom imperceptible",
+            "descripcion": "Reloj plateado con carátula negra sobre rocas oscuras, ángulo diagonal, tres fotogramas casi idénticos con mínimas variaciones de encuadre",
+            "evidencia": "Posición del reloj, reflejos y fondo permanecen idénticos entre t=0.0, 0.5 y 1.0s",
+            "relacion_still_frame": "Imagen fija de producto profesional"
+          },
+          {
+            "inicio": 1.461,
+            "fin": 3.0,
+            "caracteristica": "Corte a nueva fotografía estática",
+            "descripcion": "Mismo reloj plateado, cambio de ángulo a vista frontal más directa, fondo idéntico con rocas",
+            "evidencia": "Cambio abrupto de perspectiva entre t=1.0 y t=1.461s, luego estabilidad total",
+            "relacion_still_frame": "Segunda fotografía de producto del mismo modelo"
+          },
+          {
+            "inicio": 3.0,
+            "fin": 3.556,
+            "caracteristica": "Zoom artificial digital",
+            "descripcion": "Transición con efecto de superposición/desenfoque, zoom rápido hacia la carátula del reloj",
+            "evidencia": "Efecto de desenfoque visible en t=3.0s, imagen nítida en primer plano en t=3.5s",
+            "relacion_still_frame": "Transición digital entre fotografías"
+          },
+          {
+            "inicio": 3.556,
+            "fin": 5.112,
+            "caracteristica": "Fotografía macro estática",
+            "descripcion": "Primer plano extremo de la carátula del reloj, detalles de subdiales y fase lunar azul visible, números romanos dorados",
+            "evidencia": "Imagen completamente estática entre t=3.556 y t=5.112s, sin variación de elementos",
+            "relacion_still_frame": "Fotografía de detalle de producto"
+          },
+          {
+            "inicio": 5.217,
+            "fin": 6.052,
+            "caracteristica": "Nueva fotografía estática, cambio de modelo",
+            "descripcion": "Corte abrupto a reloj plateado con carátula blanca, fondo degradado azul oscuro, vista frontal completa",
+            "evidencia": "Cambio completo de color de carátula (negro a blanco) y fondo entre t=5.112 y t=5.217s",
+            "relacion_still_frame": "Fotografía de catálogo de variante de producto"
+          },
+          {
+            "inicio": 6.052,
+            "fin": 6.26,
+            "caracteristica": "Fotografía lifestyle con modelo",
+            "descripcion": "Corte a reloj bicolor (dorado/plateado) en muñeca humana con traje negro y camisa blanca",
+            "evidencia": "Aparición de brazo humano, manga de traje y reloj en contexto de uso",
+            "relacion_still_frame": "Fotografía de producto en uso, modelo estático"
+          },
+          {
+            "inicio": 6.26,
+            "fin": 7.2,
+            "caracteristica": "Fotografía estática de lifestyle",
+            "descripcion": "Misma toma de reloj en muñeca, sin movimiento perceptible del brazo ni del reloj",
+            "evidencia": "Posición idéntica del brazo, pliegues de tela y reloj entre t=6.26 y t=7.2s",
+            "relacion_still_frame": "Imagen fija de modelo posando"
+          },
+          {
+            "inicio": 7.304,
+            "fin": 8.139,
+            "caracteristica": "Zoom artificial sobre fotografía",
+            "descripcion": "Zoom digital hacia la carátula del reloj en muñeca, enfoque en detalles dorados",
+            "evidencia": "Acercamiento progresivo sin cambio de perspectiva real entre t=7.304 y t=8.139s",
+            "relacion_still_frame": "Ampliación digital de fotografía base"
+          },
+          {
+            "inicio": 8.243,
+            "fin": 9.182,
+            "caracteristica": "Fotografía estática de variante dorada",
+            "descripcion": "Reloj completamente dorado con carátula blanca, fondo degradado marrón/dorado, vista frontal",
+            "evidencia": "Imagen completamente estática, sin variación de iluminación ni posición",
+            "relacion_still_frame": "Fotografía de catálogo de modelo premium"
+          },
+          {
+            "inicio": 9.287,
+            "fin": 10.017,
+            "caracteristica": "Fotografía de detalle lateral",
+            "descripcion": "Vista lateral del reloj dorado, enfoque en corona y pulsadores, ángulo de perfil",
+            "evidencia": "Cambio de ángulo a 90 grados, imagen estática de detalle técnico",
+            "relacion_still_frame": "Fotografía técnica de producto"
+          },
+          {
+            "inicio": 10.225,
+            "fin": 10.5,
+            "caracteristica": "Fotografía de grupo de productos",
+            "descripcion": "Corte a composición de cuatro relojes alineados sobre superficie reflectante negra con rocas al fondo",
+            "evidencia": "Aparición simultánea de cuatro modelos diferentes en composición simétrica",
+            "relacion_still_frame": "Fotografía de catálogo de línea completa"
+          },
+          {
+            "inicio": 10.5,
+            "fin": 12.738,
+            "caracteristica": "Fotografía estática prolongada",
+            "descripcion": "Misma composición de cuatro relojes, completamente estática, con reflejos idénticos",
+            "evidencia": "Cero variación en posición, reflejos o iluminación durante 2.2 segundos",
+            "relacion_still_frame": "Imagen fija de catálogo"
+          },
+          {
+            "inicio": 12.738,
+            "fin": 12.938,
+            "caracteristica": "Efecto de transición artificial",
+            "descripcion": "Efecto de destello de luz sobre el segundo reloj desde la izquierda",
+            "evidencia": "Aparición de destello luminoso no presente en fotogramas anteriores",
+            "relacion_still_frame": "Efecto digital añadido en postproducción"
+          },
+          {
+            "inicio": 12.938,
+            "fin": 13.573,
+            "caracteristica": "Pantalla de cierre con marca",
+            "descripcion": "Fundido a logo CURREN con texto 'CURRENT MÉXICO' sobre fondo azul oscuro",
+            "evidencia": "Transición de fundido y aparición progresiva de texto",
+            "relacion_still_frame": "Gráfico estático de marca"
+          }
+        ],
+        "bools": {
+          "persona_real": true,
+          "producto_fisico": true,
+          "persona_se_mueve": false,
+          "producto_se_mueve": false,
+          "interaccion_persona_producto": false,
+          "solo_movimiento_camara": true,
+          "fondo_estatico": true,
+          "fondo_cambia": true,
+          "usa_fotografias": true,
+          "slideshow": true,
+          "imagenes_repetidas": false,
+          "loops": false,
+          "congelamientos_prolongados": true,
+          "fotos_pantalla_completa": true,
+          "zoom_artificial": true,
+          "transiciones_simulan_movimiento": true,
+          "movimiento_real": false,
+          "movimiento_artificial": true
+        },
+        "unanswered_or_null": [],
+        "phenomena": {
+          "fotografia_fija_o_insertada": true,
+          "presentacion_varias_fotos_o_diapositivas": true,
+          "congelamiento_fotograma_video": true,
+          "plano_real_poco_movimiento": false,
+          "movimiento_camara": true,
+          "movimiento_fondo": true,
+          "movimiento_persona": false,
+          "movimiento_reloj": false,
+          "interaccion_persona_reloj": false
+        },
+        "presentacion": "Secuencia de fotografías de producto de relojes marca CURREN en múltiples variantes (plateado, dorado, bicolor), sobre fondos oscuros con rocas, seguido de tomas en muñeca y grupo de cuatro modelos, finalizando con logo de marca",
+        "metricas": {
+          "tramo_quieto_max_s": 2.5,
+          "duracion_dinamica_s": 0,
+          "segmentos_fotografia_count": 8,
+          "confianza_global": 0.98
+        },
+        "niveles": {
+          "humano": "ninguno",
+          "producto": "ninguno"
+        },
+        "repair_mode": "full",
+        "parse_error": null,
+        "raw_text_len": 8314,
+        "raw_text_excerpt": "```json\n{\n  \"presentacion_reloj\": \"Secuencia de fotografías de producto de relojes marca CURREN en múltiples variantes (plateado, dorado, bicolor), sobre fondos oscuros con rocas, seguido de tomas en muñeca y grupo de cuatro modelos, finalizando con logo de marca\",\n  \"persona_real\": true,\n  \"producto_fisico\": true,\n  \"persona_se_mueve\": false,\n  \"producto_se_mueve\": false,\n  \"movimiento_humano_nivel\": \"ninguno\",\n  \"movimiento_producto_nivel\": \"ninguno\",\n  \"movimiento_real\": false,\n  \"movimiento_artificial\": true,\n  \"solo_movimiento_camara\": true,\n  \"interaccion_persona_producto\": false,\n  \"fondo_estatico\": true,\n  \"fondo_cambia\": true,\n  \"tipo_transiciones\": \"cortes\",\n  \"usa_fotografias\": true,\n  \"slideshow\": true,\n  \"imagenes_repetidas\": false,\n  \"loops\": false,\n  \"congelamientos_prolongados\": true,\n  \"fotos_pantalla_completa\": true,\n  \"zoom_artificial\": true,\n  \"transiciones_simulan_movimiento\": true,\n  \"segmentos_fotografia_count\": 8,\n  \"duracion_estaticos_total_s\": 13.573,\n  \"tramo_quieto_max_s\": 2.5,\n  \"duracion_dinamica_s\": 0,\n  \"proporcion_dinamica\": 0,\n  \"caracteristicas_recurrentes\": [\n    \"Fotografías estáticas de producto\",\n    \"Zoom digital progresivo\",\n    \"Cortes entr",
+        "raw_json_excerpt": {
+          "presentacion_reloj": "Secuencia de fotografías de producto de relojes marca CURREN en múltiples variantes (plateado, dorado, bicolor), sobre fondos oscuros con rocas, seguido de tomas en muñeca y grupo de cuatro modelos, finalizando con logo de marca",
+          "slideshow": true,
+          "usa_fotografias": true,
+          "congelamientos_prolongados": true,
+          "fotos_pantalla_completa": true,
+          "persona_se_mueve": false,
+          "producto_se_mueve": false,
+          "movimiento_real": false,
+          "segmentos_fotografia_count": 8,
+          "confianza_global": 0.98
+        }
+      },
+      "diferencias_bool": [
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fondo_estatico",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "interaccion_persona_producto",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "movimiento_real",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "persona_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "producto_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "slideshow",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "solo_movimiento_camara",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "zoom_artificial",
+          "openai": false,
+          "claude": true
+        }
+      ],
+      "evidencia_visual": [
+        {
+          "t": 0.0,
+          "label": "openai_Vista de producto con cambio de encuadre",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7688988842359049492/t00.000_openai_Vista_de_producto_con_cambio_de_e.jpg",
+          "source": "data/experimental/frames/7688988842359049492/frame_0000_0.000.jpg"
+        },
+        {
+          "t": 1.0,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7688988842359049492/t01.000_openai_fin.jpg",
+          "source": "data/experimental/frames/7688988842359049492/frame_0002_1.000.jpg"
+        },
+        {
+          "t": 2.5,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7688988842359049492/t02.500_openai_fin.jpg",
+          "source": "data/experimental/frames/7688988842359049492/frame_0008_2.500.jpg"
+        },
+        {
+          "t": 3.5,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7688988842359049492/t03.500_openai_fin.jpg",
+          "source": "data/experimental/frames/7688988842359049492/frame_0010_3.500.jpg"
+        },
+        {
+          "t": 5.112,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7688988842359049492/t05.112_openai_fin.jpg",
+          "source": "data/experimental/frames/7688988842359049492/frame_0021_5.112.jpg"
+        },
+        {
+          "t": 6.052,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7688988842359049492/t06.052_openai_fin.jpg",
+          "source": "data/experimental/frames/7688988842359049492/frame_0027_6.052.jpg"
+        },
+        {
+          "t": 6.156,
+          "label": "openai_Persona usando el producto",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7688988842359049492/t06.156_openai_Persona_usando_el_producto.jpg",
+          "source": "data/experimental/frames/7688988842359049492/frame_0028_6.156.jpg"
+        },
+        {
+          "t": 7.2,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7688988842359049492/t07.200_openai_fin.jpg",
+          "source": "data/experimental/frames/7688988842359049492/frame_0035_7.200.jpg"
+        },
+        {
+          "t": 7.304,
+          "label": "openai_Primer plano y corte a variante",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7688988842359049492/t07.304_openai_Primer_plano_y_corte_a_variante.jpg",
+          "source": "data/experimental/frames/7688988842359049492/frame_0036_7.304.jpg"
+        },
+        {
+          "t": 9.182,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7688988842359049492/t09.182_openai_fin.jpg",
+          "source": "data/experimental/frames/7688988842359049492/frame_0048_9.182.jpg"
+        },
+        {
+          "t": 9.287,
+          "label": "openai_Detalle lateral",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7688988842359049492/t09.287_openai_Detalle_lateral.jpg",
+          "source": "data/experimental/frames/7688988842359049492/frame_0049_9.287.jpg"
+        },
+        {
+          "t": 10.121,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7688988842359049492/t10.121_openai_fin.jpg",
+          "source": "data/experimental/frames/7688988842359049492/frame_0056_10.121.jpg"
+        },
+        {
+          "t": 10.225,
+          "label": "openai_Composición de productos y fundido final",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7688988842359049492/t10.225_openai_Composición_de_productos_y_fundid.jpg",
+          "source": "data/experimental/frames/7688988842359049492/frame_0057_10.225.jpg"
+        },
+        {
+          "t": 12.938,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7688988842359049492/t12.938_openai_fin.jpg",
+          "source": "data/experimental/frames/7688988842359049492/frame_0065_12.938.jpg"
+        },
+        {
+          "t": 13.573,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7688988842359049492/t13.573_openai_fin.jpg",
+          "source": "data/experimental/frames/7688988842359049492/frame_0071_13.573.jpg"
+        },
+        {
+          "t": 1.461,
+          "label": "claude_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7688988842359049492/t01.461_claude_fin.jpg",
+          "source": "data/experimental/frames/7688988842359049492/frame_0003_1.461.jpg"
+        },
+        {
+          "t": 3.0,
+          "label": "claude_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7688988842359049492/t03.000_claude_fin.jpg",
+          "source": "data/experimental/frames/7688988842359049492/frame_0009_3.000.jpg"
+        }
+      ],
+      "conclusion_tecnica": "Discrepancia fuerte en slideshow: OpenAI=false, Claude=true. OpenAI describe cortes/acercamientos; Claude describe fotografías de producto. Claude afirma fotos/slideshow; OpenAI niega usa_fotografias/slideshow. Falsos negativos de OpenAI en flags booleanos, no ausencia total de hallazgos. OpenAI reportó 10 hallazgos narrativos pero 0 'segmentos problemáticos' porque caracteristica no usa el vocabulario del filtro (usa_fotografias/slideshow/...).",
+      "limitaciones": [
+        "No se rellamó a los modelos; solo respuestas guardadas.",
+        "La etiqueta TRUE/FALSE es afirmación de usuario, no dictamen TikTok verificable en repo.",
+        "Las capturas son el JPEG más cercano al timestamp declarado por el modelo.",
+        "OpenAI usa etiquetas libres en hallazgos.caracteristica; el filtro Fase2 de 'problemáticos' no las reconoce."
+      ]
+    },
+    {
+      "id": "7687468644309208341",
+      "grupo_meta": "penalizado_afirmado",
+      "moderacion": {
+        "resultado_moderacion_registrado": "penalizado_afirmado_por_usuario",
+        "procedencia": "indicado por el usuario",
+        "nivel_evidencia": "afirmado_por_usuario",
+        "producto": "CURREN 9068",
+        "descripcion_aviso": "Presentador y producto en imágenes fijas sobre fondo que no cambia",
+        "penalizacion_puntos": -4,
+        "mp4_local": "7687468644309208341.mp4"
+      },
+      "muestreo": {
+        "n_frames_index": 74,
+        "duration_s": 15.067,
+        "base_fps": 2.0,
+        "n_secuencias_totales": 14,
+        "ventanas_enviadas_max": 12,
+        "frames_aprox_enviados": 72,
+        "primer_t": 0.0,
+        "ultimo_t": 15.017,
+        "gap_mediano": 0.188,
+        "gap_max": 0.5,
+        "orden_cronologico": true,
+        "ventanas": [
+          {
+            "inicio": 0.0,
+            "fin": 1.0,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              0.0,
+              0.5,
+              0.635,
+              0.835,
+              0.939,
+              1.0
+            ]
+          },
+          {
+            "inicio": 1.043,
+            "fin": 2.295,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              1.043,
+              1.243,
+              1.5,
+              2.0,
+              2.095,
+              2.295
+            ]
+          },
+          {
+            "inicio": 2.399,
+            "fin": 3.5,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              2.399,
+              2.5,
+              2.504,
+              2.704,
+              3.0,
+              3.5
+            ]
+          },
+          {
+            "inicio": 4.0,
+            "fin": 6.5,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              4.0,
+              4.5,
+              5.0,
+              5.5,
+              6.0,
+              6.5
+            ]
+          },
+          {
+            "inicio": 6.686,
+            "fin": 7.295,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              6.686,
+              6.886,
+              6.99,
+              7.0,
+              7.095,
+              7.295
+            ]
+          },
+          {
+            "inicio": 7.5,
+            "fin": 8.5,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              7.5,
+              8.0,
+              8.147,
+              8.347,
+              8.451,
+              8.5
+            ]
+          },
+          {
+            "inicio": 8.556,
+            "fin": 9.599,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              8.556,
+              8.756,
+              9.0,
+              9.399,
+              9.5,
+              9.599
+            ]
+          },
+          {
+            "inicio": 9.704,
+            "fin": 10.434,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              9.704,
+              9.808,
+              10.0,
+              10.008,
+              10.234,
+              10.434
+            ]
+          },
+          {
+            "inicio": 10.5,
+            "fin": 11.486,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              10.5,
+              10.538,
+              10.643,
+              10.843,
+              11.0,
+              11.486
+            ]
+          },
+          {
+            "inicio": 11.5,
+            "fin": 12.303,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              11.5,
+              11.686,
+              11.895,
+              12.0,
+              12.103,
+              12.303
+            ]
+          },
+          {
+            "inicio": 12.312,
+            "fin": 14.0,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              12.312,
+              12.5,
+              13.0,
+              13.355,
+              13.5,
+              14.0
+            ]
+          },
+          {
+            "inicio": 14.199,
+            "fin": 15.0,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              14.199,
+              14.349,
+              14.399,
+              14.5,
+              14.733,
+              15.0
+            ]
+          }
+        ],
+        "cobertura_temporal": "72 JPEG en hasta 12 ventanas sobre 15.067 s; índice local tiene 74 marcas (~2 FPS + densificación)."
+      },
+      "openai": {
+        "hallazgos": [
+          {
+            "inicio": 0.0,
+            "fin": 0.939,
+            "caracteristica": "Plano de producto con acercamiento",
+            "descripcion": "Reloj oscuro frontal entre flores; aumenta ligeramente de tamaño en el encuadre.",
+            "evidencia": "La esfera ocupa más espacio en 0.939 s que en 0.000 s; no puede distinguirse con certeza un zoom digital de un movimiento de cámara.",
+            "relacion_still_frame": "Composición similar entre muestras, pero no idéntica."
+          },
+          {
+            "inicio": 0.939,
+            "fin": 2.295,
+            "caracteristica": "Corte y cambio de encuadre",
+            "descripcion": "Cambio a una vista superior de varios relojes de colores dispuestos radialmente sobre una superficie clara.",
+            "evidencia": "El reloj individual de 0.939 s es sustituido por el grupo en 1.000 s; el encuadre del grupo cambia ligeramente hasta 2.295 s.",
+            "relacion_still_frame": "Los relojes conservan su disposición relativa; no se confirma una fotografía fija."
+          },
+          {
+            "inicio": 2.399,
+            "fin": 3.0,
+            "caracteristica": "Fundido encadenado",
+            "descripcion": "La vista del grupo se mezcla con un primerísimo plano de la esfera floral.",
+            "evidencia": "Ambas imágenes aparecen superpuestas en 2.500 y 2.704 s; en 3.000 s domina el detalle de la esfera.",
+            "relacion_still_frame": "La superposición es una transición editada, no prueba de una imagen fija."
+          },
+          {
+            "inicio": 3.0,
+            "fin": 5.0,
+            "caracteristica": "Detalle y movimiento leve del reloj",
+            "descripcion": "Se muestran detalles de la esfera, las flores y la marca; la aguja fina cambia de posición.",
+            "evidencia": "Entre 4.000 y 5.000 s la aguja fina cambia de ángulo respecto a la esfera; también cambia el encuadre.",
+            "relacion_still_frame": "El cambio de la aguja es incompatible con una única imagen completamente inmóvil durante ese intervalo."
+          },
+          {
+            "inicio": 5.5,
+            "fin": 7.0,
+            "caracteristica": "Retorno de composición",
+            "descripcion": "Reaparece un reloj oscuro frontal en una composición floral semejante a la inicial.",
+            "evidencia": "La rosa clara, la correa oscura y la esfera floral se parecen a los visibles en 0.000–0.939 s.",
+            "relacion_still_frame": "La similitud no demuestra que se reutilice exactamente la misma imagen ni que exista un loop."
+          },
+          {
+            "inicio": 7.095,
+            "fin": 11.686,
+            "caracteristica": "Variantes de producto y cortes",
+            "descripcion": "Se suceden relojes frontales rojo, azul, claro y oscuro, con fondos florales o textiles de colores coordinados.",
+            "evidencia": "Se observan cambios entre 8.347–8.451 s, 9.599–9.704 s y 10.434–10.500 s; dentro de cada vista hay pequeños cambios de encuadre.",
+            "relacion_still_frame": "Las composiciones son muy similares dentro de cada variante, pero no se puede confirmar su origen fotográfico."
+          },
+          {
+            "inicio": 11.895,
+            "fin": 12.303,
+            "caracteristica": "Fundido encadenado",
+            "descripcion": "El reloj oscuro se superpone progresivamente a una fila de cinco relojes.",
+            "evidencia": "En 12.000 y 12.103 s se distinguen simultáneamente el reloj grande y la fila; en 12.303 s predomina la fila.",
+            "relacion_still_frame": "La mezcla visible procede de una transición; no identifica por sí sola imágenes fijas."
+          },
+          {
+            "inicio": 12.303,
+            "fin": 15.0,
+            "caracteristica": "Plano final con texto y fundido de salida",
+            "descripcion": "Cinco relojes aparecen alineados; se incorpora la marca y el lema y la imagen se oscurece al final.",
+            "evidencia": "El texto aparece entre 12.312 y 13.000 s; el encuadre cambia ligeramente hasta 14.500 s y se oscurece entre 14.733 y 15.000 s.",
+            "relacion_still_frame": "La disposición permanece similar, pero los cambios de encuadre y luminosidad impiden afirmar un congelamiento prolongado."
+          }
+        ],
+        "bools": {
+          "persona_real": false,
+          "producto_fisico": null,
+          "persona_se_mueve": false,
+          "producto_se_mueve": true,
+          "interaccion_persona_producto": false,
+          "solo_movimiento_camara": false,
+          "fondo_estatico": true,
+          "fondo_cambia": true,
+          "usa_fotografias": null,
+          "slideshow": null,
+          "imagenes_repetidas": null,
+          "loops": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": null,
+          "zoom_artificial": null,
+          "transiciones_simulan_movimiento": false,
+          "movimiento_real": true,
+          "movimiento_artificial": true
+        },
+        "unanswered_or_null": [
+          "producto_fisico",
+          "usa_fotografias",
+          "slideshow",
+          "imagenes_repetidas",
+          "fotos_pantalla_completa",
+          "zoom_artificial"
+        ],
+        "phenomena": {
+          "fotografia_fija_o_insertada": false,
+          "presentacion_varias_fotos_o_diapositivas": false,
+          "congelamiento_fotograma_video": false,
+          "plano_real_poco_movimiento": true,
+          "movimiento_camara": true,
+          "movimiento_fondo": true,
+          "movimiento_persona": false,
+          "movimiento_reloj": true,
+          "interaccion_persona_reloj": false
+        },
+        "presentacion": "Relojes CURREN con motivos florales, mostrados individualmente, en detalle y en grupos sobre fondos decorativos (0.000–15.000 s).",
+        "metricas": {
+          "tramo_quieto_max_s": 0.0,
+          "duracion_dinamica_s": 12.729,
+          "segmentos_fotografia_count": null,
+          "confianza_global": 0.8
+        },
+        "niveles": {
+          "humano": "ninguno",
+          "producto": "bajo"
+        },
+        "repair_mode": "full",
+        "parse_error": null,
+        "raw_text_len": 5942,
+        "raw_text_excerpt": "{\n  \"presentacion_reloj\": \"Relojes CURREN con motivos florales, mostrados individualmente, en detalle y en grupos sobre fondos decorativos (0.000–15.000 s).\",\n  \"persona_real\": false,\n  \"producto_fisico\": null,\n  \"persona_se_mueve\": false,\n  \"producto_se_mueve\": true,\n  \"movimiento_humano_nivel\": \"ninguno\",\n  \"movimiento_producto_nivel\": \"bajo\",\n  \"movimiento_real\": true,\n  \"movimiento_artificial\": true,\n  \"solo_movimiento_camara\": false,\n  \"interaccion_persona_producto\": false,\n  \"fondo_estatico\": true,\n  \"fondo_cambia\": true,\n  \"tipo_transiciones\": \"mixta\",\n  \"usa_fotografias\": null,\n  \"slideshow\": null,\n  \"imagenes_repetidas\": null,\n  \"loops\": false,\n  \"congelamientos_prolongados\": false,\n  \"fotos_pantalla_completa\": null,\n  \"zoom_artificial\": null,\n  \"transiciones_simulan_movimiento\": false,\n  \"segmentos_fotografia_count\": null,\n  \"duracion_estaticos_total_s\": null,\n  \"tramo_quieto_max_s\": null,\n  \"duracion_dinamica_s\": null,\n  \"proporcion_dinamica\": null,\n  \"caracteristicas_recurrentes\": [\n    \"Relojes con esfera floral y caja de tono dorado (0.000–14.500 s).\",\n    \"Composiciones con flores y telas decorativas (0.000–1.000 s; 5.500–14.500 s).\",\n    \"Variantes de correa y esfer",
+        "raw_json_excerpt": {
+          "presentacion_reloj": "Relojes CURREN con motivos florales, mostrados individualmente, en detalle y en grupos sobre fondos decorativos (0.000–15.000 s).",
+          "slideshow": null,
+          "usa_fotografias": null,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": null,
+          "persona_se_mueve": false,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "segmentos_fotografia_count": null,
+          "confianza_global": 0.8
+        }
+      },
+      "claude": {
+        "hallazgos": [
+          {
+            "inicio": 0.0,
+            "fin": 1.0,
+            "caracteristica": "Fotografía estática de producto con fondo decorativo",
+            "descripcion": "Reloj individual CURREN con esfera negra y decoración floral, correa negra, sobre fondo con flores beige y blancas desenfocadas",
+            "evidencia": "Imagen completamente estática, sin movimiento de producto ni cámara, iluminación de estudio",
+            "relacion_still_frame": "Fotografía profesional de catálogo"
+          },
+          {
+            "inicio": 1.0,
+            "fin": 2.5,
+            "caracteristica": "Fotografía estática con composición múltiple de producto",
+            "descripcion": "Composición radial de 8 relojes CURREN en diferentes colores (azul, negro, rojo, beige) dispuestos en círculo sobre superficie de mármol blanco con flores",
+            "evidencia": "Arreglo simétrico perfectamente estático, sombras consistentes, sin variación entre frames",
+            "relacion_still_frame": "Fotografía de catálogo mostrando variantes de producto"
+          },
+          {
+            "inicio": 2.5,
+            "fin": 3.5,
+            "caracteristica": "Zoom digital sobre fotografía estática",
+            "descripcion": "Zoom artificial progresivo hacia la esfera del reloj, mostrando detalles del diseño floral grabado y marca CURREN BLANCHE",
+            "evidencia": "Acercamiento digital sin cambio de perspectiva real, aumento de pixelación característico de zoom post-producción",
+            "relacion_still_frame": "Efecto de zoom aplicado digitalmente sobre imagen fija"
+          },
+          {
+            "inicio": 3.5,
+            "fin": 5.5,
+            "caracteristica": "Fotografía macro estática de detalles",
+            "descripcion": "Acercamiento extremo a esfera del reloj mostrando detalles: marca CURREN BLANCHE, manecillas doradas, decoración floral blanca, cristales incrustados",
+            "evidencia": "Imagen completamente estática durante 2 segundos, enfoque perfecto sin variación",
+            "relacion_still_frame": "Fotografía macro de producto"
+          },
+          {
+            "inicio": 5.5,
+            "fin": 7.1,
+            "caracteristica": "Cambio de escena mediante corte directo entre fotografías",
+            "descripcion": "Transición por corte a reloj individual con esfera negra y flores, fondo con flores beige/naranja desenfocadas",
+            "evidencia": "Corte abrupto sin transición fluida, cambio completo de composición y fondo",
+            "relacion_still_frame": "Secuencia de fotografías independientes"
+          },
+          {
+            "inicio": 7.1,
+            "fin": 8.5,
+            "caracteristica": "Fotografía estática de variante de producto",
+            "descripcion": "Reloj con correa roja y esfera dorada sobre fondo rosa con flores, imagen estática",
+            "evidencia": "Sin movimiento alguno, composición idéntica entre frames consecutivos",
+            "relacion_still_frame": "Fotografía de catálogo de variante de color"
+          },
+          {
+            "inicio": 8.5,
+            "fin": 10.5,
+            "caracteristica": "Fotografía estática con coordinación cromática fondo-producto",
+            "descripcion": "Reloj con correa azul claro y esfera azul sobre fondo con flores azules (hortensias), imagen completamente estática",
+            "evidencia": "Imagen fija durante 2 segundos completos, sin variación de ningún tipo",
+            "relacion_still_frame": "Fotografía de producto con diseño cromático coordinado"
+          },
+          {
+            "inicio": 10.5,
+            "fin": 11.9,
+            "caracteristica": "Fotografía estática de variante de color",
+            "descripcion": "Reloj con correa beige/rosa claro sobre fondo rosa con flores, imagen estática",
+            "evidencia": "Sin movimiento, iluminación de estudio consistente",
+            "relacion_still_frame": "Fotografía de catálogo"
+          },
+          {
+            "inicio": 11.9,
+            "fin": 12.3,
+            "caracteristica": "Efecto de transición digital entre fotografías",
+            "descripcion": "Transición con efecto de zoom/desenfoque mostrando múltiples relojes superpuestos",
+            "evidencia": "Efecto artificial de desenfoque y superposición, no es movimiento de cámara real",
+            "relacion_still_frame": "Transición digital post-producción"
+          },
+          {
+            "inicio": 12.3,
+            "fin": 15.0,
+            "caracteristica": "Fotografía estática final con branding y fade out",
+            "descripcion": "Composición final con 5 relojes alineados horizontalmente sobre superficie de mármol, texto superior 'CURREN BLANCHE - TU TIEMPO / TU ESTILO / NUESTRA PASIÓN', fondo con flores, fade a negro al final",
+            "evidencia": "Imagen estática con texto superpuesto, transición a negro mediante fade digital",
+            "relacion_still_frame": "Fotografía de catálogo con elementos gráficos de marca y cierre publicitario"
+          }
+        ],
+        "bools": {
+          "persona_real": false,
+          "producto_fisico": true,
+          "persona_se_mueve": false,
+          "producto_se_mueve": false,
+          "interaccion_persona_producto": false,
+          "solo_movimiento_camara": true,
+          "fondo_estatico": true,
+          "fondo_cambia": true,
+          "usa_fotografias": true,
+          "slideshow": true,
+          "imagenes_repetidas": true,
+          "loops": false,
+          "congelamientos_prolongados": true,
+          "fotos_pantalla_completa": true,
+          "zoom_artificial": true,
+          "transiciones_simulan_movimiento": true,
+          "movimiento_real": false,
+          "movimiento_artificial": true
+        },
+        "unanswered_or_null": [],
+        "phenomena": {
+          "fotografia_fija_o_insertada": true,
+          "presentacion_varias_fotos_o_diapositivas": true,
+          "congelamiento_fotograma_video": true,
+          "plano_real_poco_movimiento": false,
+          "movimiento_camara": true,
+          "movimiento_fondo": true,
+          "movimiento_persona": false,
+          "movimiento_reloj": false,
+          "interaccion_persona_reloj": false
+        },
+        "presentacion": "Relojes CURREN BLANCHE mostrados en fotografías estáticas de producto con fondos florales decorativos, múltiples variantes de color, transiciones entre escenas mediante cortes y zoom artificial",
+        "metricas": {
+          "tramo_quieto_max_s": 6.7,
+          "duracion_dinamica_s": 0,
+          "segmentos_fotografia_count": 8,
+          "confianza_global": 0.95
+        },
+        "niveles": {
+          "humano": "ninguno",
+          "producto": "ninguno"
+        },
+        "repair_mode": "full",
+        "parse_error": null,
+        "raw_text_len": 7035,
+        "raw_text_excerpt": "```json\n{\n  \"presentacion_reloj\": \"Relojes CURREN BLANCHE mostrados en fotografías estáticas de producto con fondos florales decorativos, múltiples variantes de color, transiciones entre escenas mediante cortes y zoom artificial\",\n  \"persona_real\": false,\n  \"producto_fisico\": true,\n  \"persona_se_mueve\": false,\n  \"producto_se_mueve\": false,\n  \"movimiento_humano_nivel\": \"ninguno\",\n  \"movimiento_producto_nivel\": \"ninguno\",\n  \"movimiento_real\": false,\n  \"movimiento_artificial\": true,\n  \"solo_movimiento_camara\": true,\n  \"interaccion_persona_producto\": false,\n  \"fondo_estatico\": true,\n  \"fondo_cambia\": true,\n  \"tipo_transiciones\": \"mixta\",\n  \"usa_fotografias\": true,\n  \"slideshow\": true,\n  \"imagenes_repetidas\": true,\n  \"loops\": false,\n  \"congelamientos_prolongados\": true,\n  \"fotos_pantalla_completa\": true,\n  \"zoom_artificial\": true,\n  \"transiciones_simulan_movimiento\": true,\n  \"segmentos_fotografia_count\": 8,\n  \"duracion_estaticos_total_s\": 15.0,\n  \"tramo_quieto_max_s\": 6.7,\n  \"duracion_dinamica_s\": 0,\n  \"proporcion_dinamica\": 0.0,\n  \"caracteristicas_recurrentes\": [\n    \"Fotografías de producto estáticas\",\n    \"Fondos florales decorativos (rosas, hortensias, flores blancas)\",\n    \"Relojes",
+        "raw_json_excerpt": {
+          "presentacion_reloj": "Relojes CURREN BLANCHE mostrados en fotografías estáticas de producto con fondos florales decorativos, múltiples variantes de color, transiciones entre escenas mediante cortes y zoom artificial",
+          "slideshow": true,
+          "usa_fotografias": true,
+          "congelamientos_prolongados": true,
+          "fotos_pantalla_completa": true,
+          "persona_se_mueve": false,
+          "producto_se_mueve": false,
+          "movimiento_real": false,
+          "segmentos_fotografia_count": 8,
+          "confianza_global": 0.95
+        }
+      },
+      "diferencias_bool": [
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "imagenes_repetidas",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "movimiento_real",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "producto_fisico",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "producto_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "slideshow",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "solo_movimiento_camara",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "transiciones_simulan_movimiento",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "zoom_artificial",
+          "openai": null,
+          "claude": true
+        }
+      ],
+      "evidencia_visual": [
+        {
+          "t": 0.0,
+          "label": "openai_Plano de producto con acercamiento",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7687468644309208341/t00.000_openai_Plano_de_producto_con_acercamient.jpg",
+          "source": "data/experimental/frames/7687468644309208341/frame_0000_0.000.jpg"
+        },
+        {
+          "t": 0.939,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7687468644309208341/t00.939_openai_fin.jpg",
+          "source": "data/experimental/frames/7687468644309208341/frame_0004_0.939.jpg"
+        },
+        {
+          "t": 2.295,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7687468644309208341/t02.295_openai_fin.jpg",
+          "source": "data/experimental/frames/7687468644309208341/frame_0011_2.295.jpg"
+        },
+        {
+          "t": 2.399,
+          "label": "openai_Fundido encadenado",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7687468644309208341/t02.399_openai_Fundido_encadenado.jpg",
+          "source": "data/experimental/frames/7687468644309208341/frame_0012_2.399.jpg"
+        },
+        {
+          "t": 3.0,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7687468644309208341/t03.000_openai_fin.jpg",
+          "source": "data/experimental/frames/7687468644309208341/frame_0016_3.000.jpg"
+        },
+        {
+          "t": 5.0,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7687468644309208341/t05.000_openai_fin.jpg",
+          "source": "data/experimental/frames/7687468644309208341/frame_0020_5.000.jpg"
+        },
+        {
+          "t": 5.5,
+          "label": "openai_Retorno de composición",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7687468644309208341/t05.500_openai_Retorno_de_composición.jpg",
+          "source": "data/experimental/frames/7687468644309208341/frame_0021_5.500.jpg"
+        },
+        {
+          "t": 7.0,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7687468644309208341/t07.000_openai_fin.jpg",
+          "source": "data/experimental/frames/7687468644309208341/frame_0027_7.000.jpg"
+        },
+        {
+          "t": 7.095,
+          "label": "openai_Variantes de producto y cortes",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7687468644309208341/t07.095_openai_Variantes_de_producto_y_cortes.jpg",
+          "source": "data/experimental/frames/7687468644309208341/frame_0028_7.095.jpg"
+        },
+        {
+          "t": 11.686,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7687468644309208341/t11.686_openai_fin.jpg",
+          "source": "data/experimental/frames/7687468644309208341/frame_0055_11.686.jpg"
+        },
+        {
+          "t": 11.895,
+          "label": "openai_Fundido encadenado",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7687468644309208341/t11.895_openai_Fundido_encadenado.jpg",
+          "source": "data/experimental/frames/7687468644309208341/frame_0056_11.895.jpg"
+        },
+        {
+          "t": 12.303,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7687468644309208341/t12.303_openai_fin.jpg",
+          "source": "data/experimental/frames/7687468644309208341/frame_0059_12.303.jpg"
+        },
+        {
+          "t": 15.0,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7687468644309208341/t15.000_openai_fin.jpg",
+          "source": "data/experimental/frames/7687468644309208341/frame_0071_15.000.jpg"
+        },
+        {
+          "t": 1.0,
+          "label": "claude_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7687468644309208341/t01.000_claude_fin.jpg",
+          "source": "data/experimental/frames/7687468644309208341/frame_0005_1.000.jpg"
+        },
+        {
+          "t": 2.5,
+          "label": "claude_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7687468644309208341/t02.500_claude_fin.jpg",
+          "source": "data/experimental/frames/7687468644309208341/frame_0013_2.500.jpg"
+        },
+        {
+          "t": 3.5,
+          "label": "claude_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7687468644309208341/t03.500_claude_fin.jpg",
+          "source": "data/experimental/frames/7687468644309208341/frame_0017_3.500.jpg"
+        }
+      ],
+      "conclusion_tecnica": "Claude afirma fotos/slideshow; OpenAI niega usa_fotografias/slideshow. Falsos negativos de OpenAI en flags booleanos, no ausencia total de hallazgos. OpenAI reportó 8 hallazgos narrativos pero 0 'segmentos problemáticos' porque caracteristica no usa el vocabulario del filtro (usa_fotografias/slideshow/...).",
+      "limitaciones": [
+        "No se rellamó a los modelos; solo respuestas guardadas.",
+        "La etiqueta TRUE/FALSE es afirmación de usuario, no dictamen TikTok verificable en repo.",
+        "Las capturas son el JPEG más cercano al timestamp declarado por el modelo.",
+        "OpenAI usa etiquetas libres en hallazgos.caracteristica; el filtro Fase2 de 'problemáticos' no las reconoce."
+      ]
+    },
+    {
+      "id": "7684497442854718740",
+      "grupo_meta": "penalizado_afirmado",
+      "moderacion": {
+        "resultado_moderacion_registrado": "penalizado_afirmado_por_usuario",
+        "procedencia": "indicado por el usuario",
+        "nivel_evidencia": "evidencia_parcial_documental",
+        "producto": "CURREN 8106",
+        "descripcion_aviso": "Imágenes estáticas; apelación rechazada",
+        "penalizacion_puntos": -4,
+        "mp4_local": "7684497442854718740.mp4"
+      },
+      "muestreo": {
+        "n_frames_index": 87,
+        "duration_s": 15.067,
+        "base_fps": 2.0,
+        "n_secuencias_totales": 16,
+        "ventanas_enviadas_max": 12,
+        "frames_aprox_enviados": 72,
+        "primer_t": 0.0,
+        "ultimo_t": 15.017,
+        "gap_mediano": 0.109,
+        "gap_max": 0.5,
+        "orden_cronologico": true,
+        "ventanas": [
+          {
+            "inicio": 0.0,
+            "fin": 1.147,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              0.0,
+              0.5,
+              0.843,
+              1.0,
+              1.043,
+              1.147
+            ]
+          },
+          {
+            "inicio": 1.252,
+            "fin": 2.295,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              1.252,
+              1.452,
+              1.5,
+              2.0,
+              2.095,
+              2.295
+            ]
+          },
+          {
+            "inicio": 2.5,
+            "fin": 3.139,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              2.5,
+              2.504,
+              2.713,
+              2.913,
+              3.0,
+              3.139
+            ]
+          },
+          {
+            "inicio": 3.339,
+            "fin": 4.0,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              3.339,
+              3.444,
+              3.5,
+              3.548,
+              3.748,
+              4.0
+            ]
+          },
+          {
+            "inicio": 4.391,
+            "fin": 5.0,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              4.391,
+              4.5,
+              4.591,
+              4.696,
+              4.8,
+              5.0
+            ]
+          },
+          {
+            "inicio": 5.5,
+            "fin": 6.052,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              5.5,
+              5.643,
+              5.843,
+              5.947,
+              6.0,
+              6.052
+            ]
+          },
+          {
+            "inicio": 6.252,
+            "fin": 8.147,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              6.252,
+              6.5,
+              7.0,
+              7.5,
+              8.0,
+              8.147
+            ]
+          },
+          {
+            "inicio": 8.347,
+            "fin": 8.982,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              8.347,
+              8.451,
+              8.5,
+              8.556,
+              8.756,
+              8.982
+            ]
+          },
+          {
+            "inicio": 9.0,
+            "fin": 9.591,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              9.0,
+              9.182,
+              9.287,
+              9.391,
+              9.5,
+              9.591
+            ]
+          },
+          {
+            "inicio": 10.0,
+            "fin": 11.686,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              10.0,
+              10.5,
+              11.0,
+              11.486,
+              11.5,
+              11.686
+            ]
+          },
+          {
+            "inicio": 11.79,
+            "fin": 12.207,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              11.79,
+              11.895,
+              12.0,
+              12.095,
+              12.103,
+              12.207
+            ]
+          },
+          {
+            "inicio": 12.262,
+            "fin": 13.355,
+            "motivo": "muestreo_2fps",
+            "n_enviados": 6,
+            "timestamps": [
+              12.262,
+              12.321,
+              12.5,
+              12.521,
+              13.0,
+              13.355
+            ]
+          }
+        ],
+        "cobertura_temporal": "72 JPEG en hasta 12 ventanas sobre 15.067 s; índice local tiene 87 marcas (~2 FPS + densificación)."
+      },
+      "openai": {
+        "hallazgos": [
+          {
+            "inicio": 0.0,
+            "fin": 1.147,
+            "caracteristica": "Interacción y movimiento humano leve",
+            "descripcion": "Un hombre con traje lleva un reloj de esfera clara y acerca la otra mano al puño.",
+            "evidencia": "Entre 0.000 y 1.147 s cambian ligeramente el encuadre y la posición de las manos; el reloj permanece sujeto a la muñeca. La imagen no permite verificar si la persona o el reloj son físicos.",
+            "relacion_still_frame": "Los fotogramas muestran variaciones; no se confirma una fotografía fija."
+          },
+          {
+            "inicio": 1.252,
+            "fin": 2.295,
+            "caracteristica": "Plano de producto con acercamiento",
+            "descripcion": "Reloj plateado de esfera clara, frontal, sobre fondo azul oscuro con reflejo.",
+            "evidencia": "El reloj aumenta gradualmente de tamaño entre 1.252 y 2.295 s. No puede determinarse si el acercamiento es óptico o digital.",
+            "relacion_still_frame": "Composición similar entre fotogramas, con cambio de escala."
+          },
+          {
+            "inicio": 2.5,
+            "fin": 3.5,
+            "caracteristica": "Corte a detalle y variación de luz",
+            "descripcion": "Detalle de la esfera clara con marca, agujas y fecha.",
+            "evidencia": "Entre 2.295 y 2.500 s cambia bruscamente el encuadre; de 2.500 a 3.500 s varían el encuadre y los reflejos.",
+            "relacion_still_frame": "Los cambios visibles no permiten confirmar una fotografía animada."
+          },
+          {
+            "inicio": 3.548,
+            "fin": 4.696,
+            "caracteristica": "Plano de producto casi quieto",
+            "descripcion": "Reloj claro inclinado sobre una superficie oscura texturizada.",
+            "evidencia": "Entre 3.548 y 4.696 s la composición se mantiene semejante, con cambios pequeños de encuadre y reflejos.",
+            "relacion_still_frame": "Se parece a un plano posado; no se demuestra un congelamiento."
+          },
+          {
+            "inicio": 4.8,
+            "fin": 5.843,
+            "caracteristica": "Corte y acercamiento",
+            "descripcion": "Reloj frontal con esfera negra y brazalete plateado.",
+            "evidencia": "La composición cambia entre 4.696 y 4.800 s y el reloj crece en el encuadre hasta 5.843 s.",
+            "relacion_still_frame": "Hay cambio gradual de escala, sin prueba de que la fuente sea una foto."
+          },
+          {
+            "inicio": 5.947,
+            "fin": 7.0,
+            "caracteristica": "Interacción y acercamiento",
+            "descripcion": "Primer plano de un reloj negro en la muñeca de una persona con traje; la otra mano está junto al puño.",
+            "evidencia": "Entre 5.947 y 7.000 s cambia el encuadre y la posición visible de las manos y el reloj.",
+            "relacion_still_frame": "La secuencia cambia entre fotogramas; no se confirma una imagen fija."
+          },
+          {
+            "inicio": 7.5,
+            "fin": 9.182,
+            "caracteristica": "Cambio de ángulo y corte",
+            "descripcion": "Detalle de un reloj negro que cambia de orientación, seguido de un detalle de la tapa trasera plateada.",
+            "evidencia": "La esfera cambia de orientación entre 7.500 y 8.347 s; entre 8.347 y 8.451 s aparece la tapa trasera. No se puede atribuir el giro con certeza al producto, a la cámara o a edición.",
+            "relacion_still_frame": "Hay cambios de perspectiva y reflejos; no se identifica una fotografía fija."
+          },
+          {
+            "inicio": 9.287,
+            "fin": 12.103,
+            "caracteristica": "Agrupaciones de producto",
+            "descripcion": "Primero aparecen dos relojes frontales y luego cuatro relojes sobre una superficie reflectante.",
+            "evidencia": "Dos relojes aparecen desde 9.287 s; a 11.000 s ya se ven cuatro. La última composición permanece muy parecida entre 11.486 y 12.103 s.",
+            "relacion_still_frame": "El grupo final es casi estático, pero el muestreo no permite medir un congelamiento exacto."
+          },
+          {
+            "inicio": 12.207,
+            "fin": 13.355,
+            "caracteristica": "Fundido y gráfico superpuesto",
+            "descripcion": "Aparece el logotipo CURREN MÉXICO sobre los relojes y después queda sobre fondo oscuro.",
+            "evidencia": "El texto se superpone a los relojes en 12.207–12.321 s; a 12.500 s los relojes han desaparecido y el eslogan termina de hacerse visible hacia 13.000 s.",
+            "relacion_still_frame": "El cambio de opacidad es una transición gráfica; la tarjeta final es casi estática."
+          }
+        ],
+        "bools": {
+          "persona_real": null,
+          "producto_fisico": null,
+          "persona_se_mueve": true,
+          "producto_se_mueve": true,
+          "interaccion_persona_producto": true,
+          "solo_movimiento_camara": false,
+          "fondo_estatico": true,
+          "fondo_cambia": true,
+          "usa_fotografias": false,
+          "slideshow": false,
+          "imagenes_repetidas": false,
+          "loops": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "movimiento_real": true,
+          "movimiento_artificial": true
+        },
+        "unanswered_or_null": [
+          "persona_real",
+          "producto_fisico"
+        ],
+        "phenomena": {
+          "fotografia_fija_o_insertada": false,
+          "presentacion_varias_fotos_o_diapositivas": false,
+          "congelamiento_fotograma_video": false,
+          "plano_real_poco_movimiento": true,
+          "movimiento_camara": false,
+          "movimiento_fondo": true,
+          "movimiento_persona": true,
+          "movimiento_reloj": true,
+          "interaccion_persona_reloj": true
+        },
+        "presentacion": "Relojes CURREN en la muñeca de un hombre y en planos de producto, detalles y agrupaciones (0.000–12.207 s).",
+        "metricas": {
+          "tramo_quieto_max_s": 1.669,
+          "duracion_dinamica_s": 10.643,
+          "segmentos_fotografia_count": null,
+          "confianza_global": 0.77
+        },
+        "niveles": {
+          "humano": "bajo",
+          "producto": "bajo"
+        },
+        "repair_mode": "full",
+        "parse_error": null,
+        "raw_text_len": 6455,
+        "raw_text_excerpt": "{\n  \"presentacion_reloj\": \"Relojes CURREN en la muñeca de un hombre y en planos de producto, detalles y agrupaciones (0.000–12.207 s).\",\n  \"persona_real\": null,\n  \"producto_fisico\": null,\n  \"persona_se_mueve\": true,\n  \"producto_se_mueve\": true,\n  \"movimiento_humano_nivel\": \"bajo\",\n  \"movimiento_producto_nivel\": \"bajo\",\n  \"movimiento_real\": true,\n  \"movimiento_artificial\": true,\n  \"solo_movimiento_camara\": false,\n  \"interaccion_persona_producto\": true,\n  \"fondo_estatico\": true,\n  \"fondo_cambia\": true,\n  \"tipo_transiciones\": \"mixta\",\n  \"usa_fotografias\": false,\n  \"slideshow\": false,\n  \"imagenes_repetidas\": false,\n  \"loops\": false,\n  \"congelamientos_prolongados\": false,\n  \"fotos_pantalla_completa\": false,\n  \"zoom_artificial\": false,\n  \"transiciones_simulan_movimiento\": false,\n  \"segmentos_fotografia_count\": null,\n  \"duracion_estaticos_total_s\": null,\n  \"tramo_quieto_max_s\": null,\n  \"duracion_dinamica_s\": null,\n  \"proporcion_dinamica\": null,\n  \"caracteristicas_recurrentes\": [\n    \"Relojes de brazalete metálico y esferas claras u oscuras (0.000–12.207 s).\",\n    \"Fondos oscuros y superficies reflectantes en planos de producto (1.252–2.295 s; 9.287–12.207 s).\",\n    \"Encuadres cercanos y c",
+        "raw_json_excerpt": {
+          "presentacion_reloj": "Relojes CURREN en la muñeca de un hombre y en planos de producto, detalles y agrupaciones (0.000–12.207 s).",
+          "slideshow": false,
+          "usa_fotografias": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "persona_se_mueve": true,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "segmentos_fotografia_count": null,
+          "confianza_global": 0.77
+        }
+      },
+      "claude": {
+        "hallazgos": [
+          {
+            "inicio": 0.0,
+            "fin": 1.147,
+            "caracteristica": "Segmento con persona real",
+            "descripcion": "Hombre en traje azul oscuro con reloj plateado en muñeca izquierda, ajustando la correa con mano derecha. Pose estática, fondo oscuro difuminado",
+            "evidencia": "Mismo encuadre en todos los frames (0.0-1.147s), sin cambio de posición corporal, solo micro-movimientos de dedos",
+            "relacion_still_frame": "Posible fotografía con ligero movimiento de manos o video congelado con mínima variación"
+          },
+          {
+            "inicio": 1.252,
+            "fin": 2.295,
+            "caracteristica": "Fotografía de producto estática",
+            "descripcion": "Reloj plateado CURREN con esfera blanca, brazalete metálico, sobre fondo azul oscuro con reflejo inferior. Producto centrado, iluminación lateral",
+            "evidencia": "Cero movimiento entre frames 1.252-2.295s, mismo ángulo, iluminación constante",
+            "relacion_still_frame": "Fotografía de catálogo profesional"
+          },
+          {
+            "inicio": 2.5,
+            "fin": 3.548,
+            "caracteristica": "Zoom artificial sobre fotografía",
+            "descripcion": "Zoom progresivo sobre esfera del reloj CURREN, mostrando detalles de manecillas, índices y texto QUARTZ. Fondo gradiente azul-blanco",
+            "evidencia": "Acercamiento digital gradual (2.5-3.5s) sin cambio de perspectiva tridimensional, bordes se recortan uniformemente",
+            "relacion_still_frame": "Efecto de post-producción sobre imagen estática"
+          },
+          {
+            "inicio": 3.548,
+            "fin": 4.8,
+            "caracteristica": "Fotografía de producto estática",
+            "descripcion": "Reloj plateado CURREN con esfera blanca sobre superficie negra texturizada, fondo degradado gris-negro. Ángulo 3/4, iluminación cenital",
+            "evidencia": "Transición por corte desde zoom anterior (3.548s), imagen completamente estática hasta 4.8s",
+            "relacion_still_frame": "Fotografía de estudio con iluminación controlada"
+          },
+          {
+            "inicio": 4.8,
+            "fin": 5.947,
+            "caracteristica": "Congelamiento prolongado / imagen repetida",
+            "descripcion": "Mismo reloj plateado, mismo ángulo y fondo que segmento anterior. Sin variación perceptible",
+            "evidencia": "Idéntico al segmento 3.548-4.8s, posible loop o extensión de duración",
+            "relacion_still_frame": "Misma fotografía mantenida en pantalla"
+          },
+          {
+            "inicio": 5.947,
+            "fin": 7.5,
+            "caracteristica": "Segmento con persona real (segundo modelo)",
+            "descripcion": "Hombre en traje azul con reloj negro CURREN en muñeca, ajustando correa. Fondo difuminado cálido. Pose similar a segmento inicial pero reloj diferente (negro vs plateado)",
+            "evidencia": "Cambio de reloj (ahora negro) pero misma pose estática, sin movimiento corporal significativo entre 5.947-7.5s",
+            "relacion_still_frame": "Fotografía o video congelado con persona posando"
+          },
+          {
+            "inicio": 7.5,
+            "fin": 8.451,
+            "caracteristica": "Fotografía de producto estática",
+            "descripcion": "Reloj negro CURREN con esfera negra, brazalete metálico negro, sobre fondo azul oscuro. Ángulo frontal, iluminación lateral dramática",
+            "evidencia": "Corte directo desde segmento con persona, imagen estática sin movimiento",
+            "relacion_still_frame": "Fotografía de catálogo del modelo negro"
+          },
+          {
+            "inicio": 8.451,
+            "fin": 9.287,
+            "caracteristica": "Fotografía de producto estática (vista trasera)",
+            "descripcion": "Reverso del reloj negro mostrando tapa trasera grabada con logo CURREN, texto '30M WATER' y 'QUARTZ'. Fondo azul oscuro",
+            "evidencia": "Corte a nueva vista del mismo producto, completamente estática",
+            "relacion_still_frame": "Fotografía de detalle técnico"
+          },
+          {
+            "inicio": 9.287,
+            "fin": 11.686,
+            "caracteristica": "Fotografía de catálogo multi-producto",
+            "descripcion": "Composición de 2 relojes (9.287-10s), luego 4 relojes (10-11.686s) CURREN en fila: plateado esfera blanca, plateado esfera negra, negro esfera negra, plateado esfera negra. Fondo negro con reflejos",
+            "evidencia": "Imagen estática de grupo de productos, sin movimiento individual de relojes. Transición interna por fundido (aparecen 2 relojes adicionales ~10s)",
+            "relacion_still_frame": "Fotografía de línea de productos"
+          },
+          {
+            "inicio": 11.686,
+            "fin": 12.207,
+            "caracteristica": "Congelamiento prolongado",
+            "descripcion": "Misma composición de 4 relojes, sin cambios visuales",
+            "evidencia": "Extensión del segmento anterior sin variación",
+            "relacion_still_frame": "Misma fotografía mantenida"
+          },
+          {
+            "inicio": 12.207,
+            "fin": 12.521,
+            "caracteristica": "Transición con overlay de marca",
+            "descripcion": "Aparición gradual de logo 'CURREN MÉXICO' sobre la imagen de 4 relojes mediante fundido",
+            "evidencia": "Fundido de texto sobre imagen estática de fondo",
+            "relacion_still_frame": "Efecto de post-producción sobre fotografía"
+          },
+          {
+            "inicio": 12.521,
+            "fin": 13.355,
+            "caracteristica": "Pantalla final de marca estática",
+            "descripcion": "Pantalla con logo 'CURREN MÉXICO' centrado, texto 'MÁS QUE RELOJES ES PARTE DE TI', fondo azul oscuro uniforme",
+            "evidencia": "Imagen completamente estática, sin animación de logo",
+            "relacion_still_frame": "Gráfico de cierre estático"
+          }
+        ],
+        "bools": {
+          "persona_real": true,
+          "producto_fisico": true,
+          "persona_se_mueve": false,
+          "producto_se_mueve": false,
+          "interaccion_persona_producto": true,
+          "solo_movimiento_camara": true,
+          "fondo_estatico": true,
+          "fondo_cambia": true,
+          "usa_fotografias": true,
+          "slideshow": true,
+          "imagenes_repetidas": true,
+          "loops": false,
+          "congelamientos_prolongados": true,
+          "fotos_pantalla_completa": true,
+          "zoom_artificial": true,
+          "transiciones_simulan_movimiento": false,
+          "movimiento_real": false,
+          "movimiento_artificial": true
+        },
+        "unanswered_or_null": [],
+        "phenomena": {
+          "fotografia_fija_o_insertada": true,
+          "presentacion_varias_fotos_o_diapositivas": true,
+          "congelamiento_fotograma_video": true,
+          "plano_real_poco_movimiento": false,
+          "movimiento_camara": true,
+          "movimiento_fondo": true,
+          "movimiento_persona": false,
+          "movimiento_reloj": false,
+          "interaccion_persona_reloj": true
+        },
+        "presentacion": "Secuencia mixta: persona con reloj en muñeca (0-1.1s, 5.9-7.5s), fotografías de producto aislado en fondos estáticos (1.2-5.9s, 7.5-12.2s), cierre con logo de marca (12.2-13.4s)",
+        "metricas": {
+          "tramo_quieto_max_s": 2.7,
+          "duracion_dinamica_s": 2.3,
+          "segmentos_fotografia_count": 8,
+          "confianza_global": 0.95
+        },
+        "niveles": {
+          "humano": "bajo",
+          "producto": "ninguno"
+        },
+        "repair_mode": "full",
+        "parse_error": null,
+        "raw_text_len": 7936,
+        "raw_text_excerpt": "```json\n{\n  \"presentacion_reloj\": \"Secuencia mixta: persona con reloj en muñeca (0-1.1s, 5.9-7.5s), fotografías de producto aislado en fondos estáticos (1.2-5.9s, 7.5-12.2s), cierre con logo de marca (12.2-13.4s)\",\n  \"persona_real\": true,\n  \"producto_fisico\": true,\n  \"persona_se_mueve\": false,\n  \"producto_se_mueve\": false,\n  \"movimiento_humano_nivel\": \"bajo\",\n  \"movimiento_producto_nivel\": \"ninguno\",\n  \"movimiento_real\": false,\n  \"movimiento_artificial\": true,\n  \"solo_movimiento_camara\": true,\n  \"interaccion_persona_producto\": true,\n  \"fondo_estatico\": true,\n  \"fondo_cambia\": true,\n  \"tipo_transiciones\": \"cortes\",\n  \"usa_fotografias\": true,\n  \"slideshow\": true,\n  \"imagenes_repetidas\": true,\n  \"loops\": false,\n  \"congelamientos_prolongados\": true,\n  \"fotos_pantalla_completa\": true,\n  \"zoom_artificial\": true,\n  \"transiciones_simulan_movimiento\": false,\n  \"segmentos_fotografia_count\": 8,\n  \"duracion_estaticos_total_s\": 11.1,\n  \"tramo_quieto_max_s\": 2.7,\n  \"duracion_dinamica_s\": 2.3,\n  \"proporcion_dinamica\": 0.17,\n  \"caracteristicas_recurrentes\": [\n    \"Mismo modelo de reloj CURREN repetido en múltiples ángulos\",\n    \"Fondos oscuros uniformes (negro/azul oscuro)\",\n    \"Iluminación de es",
+        "raw_json_excerpt": {
+          "presentacion_reloj": "Secuencia mixta: persona con reloj en muñeca (0-1.1s, 5.9-7.5s), fotografías de producto aislado en fondos estáticos (1.2-5.9s, 7.5-12.2s), cierre con logo de marca (12.2-13.4s)",
+          "slideshow": true,
+          "usa_fotografias": true,
+          "congelamientos_prolongados": true,
+          "fotos_pantalla_completa": true,
+          "persona_se_mueve": false,
+          "producto_se_mueve": false,
+          "movimiento_real": false,
+          "segmentos_fotografia_count": 8,
+          "confianza_global": 0.95
+        }
+      },
+      "diferencias_bool": [
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "imagenes_repetidas",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "movimiento_real",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "persona_real",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "persona_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "producto_fisico",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "producto_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "slideshow",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "solo_movimiento_camara",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "zoom_artificial",
+          "openai": false,
+          "claude": true
+        }
+      ],
+      "evidencia_visual": [
+        {
+          "t": 0.0,
+          "label": "openai_Interacción y movimiento humano leve",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7684497442854718740/t00.000_openai_Interacción_y_movimiento_humano_l.jpg",
+          "source": "data/experimental/frames/7684497442854718740/frame_0000_0.000.jpg"
+        },
+        {
+          "t": 1.147,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7684497442854718740/t01.147_openai_fin.jpg",
+          "source": "data/experimental/frames/7684497442854718740/frame_0005_1.147.jpg"
+        },
+        {
+          "t": 1.252,
+          "label": "openai_Plano de producto con acercamiento",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7684497442854718740/t01.252_openai_Plano_de_producto_con_acercamient.jpg",
+          "source": "data/experimental/frames/7684497442854718740/frame_0006_1.252.jpg"
+        },
+        {
+          "t": 2.295,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7684497442854718740/t02.295_openai_fin.jpg",
+          "source": "data/experimental/frames/7684497442854718740/frame_0011_2.295.jpg"
+        },
+        {
+          "t": 2.5,
+          "label": "openai_Corte a detalle y variación de luz",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7684497442854718740/t02.500_openai_Corte_a_detalle_y_variación_de_lu.jpg",
+          "source": "data/experimental/frames/7684497442854718740/frame_0012_2.500.jpg"
+        },
+        {
+          "t": 3.5,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7684497442854718740/t03.500_openai_fin.jpg",
+          "source": "data/experimental/frames/7684497442854718740/frame_0020_3.500.jpg"
+        },
+        {
+          "t": 3.548,
+          "label": "openai_Plano de producto casi quieto",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7684497442854718740/t03.548_openai_Plano_de_producto_casi_quieto.jpg",
+          "source": "data/experimental/frames/7684497442854718740/frame_0021_3.548.jpg"
+        },
+        {
+          "t": 4.696,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7684497442854718740/t04.696_openai_fin.jpg",
+          "source": "data/experimental/frames/7684497442854718740/frame_0027_4.696.jpg"
+        },
+        {
+          "t": 4.8,
+          "label": "openai_Corte y acercamiento",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7684497442854718740/t04.800_openai_Corte_y_acercamiento.jpg",
+          "source": "data/experimental/frames/7684497442854718740/frame_0028_4.800.jpg"
+        },
+        {
+          "t": 5.843,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7684497442854718740/t05.843_openai_fin.jpg",
+          "source": "data/experimental/frames/7684497442854718740/frame_0032_5.843.jpg"
+        },
+        {
+          "t": 5.947,
+          "label": "openai_Interacción y acercamiento",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7684497442854718740/t05.947_openai_Interacción_y_acercamiento.jpg",
+          "source": "data/experimental/frames/7684497442854718740/frame_0033_5.947.jpg"
+        },
+        {
+          "t": 7.0,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7684497442854718740/t07.000_openai_fin.jpg",
+          "source": "data/experimental/frames/7684497442854718740/frame_0038_7.000.jpg"
+        },
+        {
+          "t": 7.5,
+          "label": "openai_Cambio de ángulo y corte",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7684497442854718740/t07.500_openai_Cambio_de_ángulo_y_corte.jpg",
+          "source": "data/experimental/frames/7684497442854718740/frame_0039_7.500.jpg"
+        },
+        {
+          "t": 9.182,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7684497442854718740/t09.182_openai_fin.jpg",
+          "source": "data/experimental/frames/7684497442854718740/frame_0049_9.182.jpg"
+        },
+        {
+          "t": 9.287,
+          "label": "openai_Agrupaciones de producto",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7684497442854718740/t09.287_openai_Agrupaciones_de_producto.jpg",
+          "source": "data/experimental/frames/7684497442854718740/frame_0050_9.287.jpg"
+        },
+        {
+          "t": 12.103,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7684497442854718740/t12.103_openai_fin.jpg",
+          "source": "data/experimental/frames/7684497442854718740/frame_0064_12.103.jpg"
+        },
+        {
+          "t": 12.207,
+          "label": "openai_Fundido y gráfico superpuesto",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7684497442854718740/t12.207_openai_Fundido_y_gráfico_superpuesto.jpg",
+          "source": "data/experimental/frames/7684497442854718740/frame_0065_12.207.jpg"
+        },
+        {
+          "t": 13.355,
+          "label": "openai_fin",
+          "path": "evaluacion/marco21_ia_auditoria_visual/7684497442854718740/t13.355_openai_fin.jpg",
+          "source": "data/experimental/frames/7684497442854718740/frame_0071_13.355.jpg"
+        }
+      ],
+      "conclusion_tecnica": "Discrepancia fuerte en slideshow: OpenAI=false, Claude=true. OpenAI describe cortes/acercamientos; Claude describe fotografías de producto. Claude afirma fotos/slideshow; OpenAI niega usa_fotografias/slideshow. Falsos negativos de OpenAI en flags booleanos, no ausencia total de hallazgos. OpenAI reportó 9 hallazgos narrativos pero 0 'segmentos problemáticos' porque caracteristica no usa el vocabulario del filtro (usa_fotografias/slideshow/...).",
+      "limitaciones": [
+        "No se rellamó a los modelos; solo respuestas guardadas.",
+        "La etiqueta TRUE/FALSE es afirmación de usuario, no dictamen TikTok verificable en repo.",
+        "Las capturas son el JPEG más cercano al timestamp declarado por el modelo.",
+        "OpenAI usa etiquetas libres en hallazgos.caracteristica; el filtro Fase2 de 'problemáticos' no las reconoce."
+      ]
+    }
+  ],
+  "true_summary": {
+    "n": 13,
+    "videos": [
+      {
+        "id": "28cde7bc28dd029accf010fffcb11a52",
+        "openai_slideshow": false,
+        "claude_slideshow": true,
+        "openai_usa_fotos": false,
+        "claude_usa_fotos": true,
+        "openai_persona_mueve": true,
+        "claude_persona_mueve": true,
+        "openai_quieto": 1.085,
+        "claude_quieto": 2.3
+      },
+      {
+        "id": "2a31cf095a32951b0e232c156b2ad92d",
+        "openai_slideshow": false,
+        "claude_slideshow": true,
+        "openai_usa_fotos": false,
+        "claude_usa_fotos": true,
+        "openai_persona_mueve": true,
+        "claude_persona_mueve": true,
+        "openai_quieto": 0.835,
+        "claude_quieto": 2.5
+      },
+      {
+        "id": "3a9500ad9987404649a033d9ac05f386",
+        "openai_slideshow": false,
+        "claude_slideshow": true,
+        "openai_usa_fotos": false,
+        "claude_usa_fotos": true,
+        "openai_persona_mueve": null,
+        "claude_persona_mueve": false,
+        "openai_quieto": 0.835,
+        "claude_quieto": 3.756
+      },
+      {
+        "id": "4f0e309c655ffa9ba4a9cdf82cb7572f",
+        "openai_slideshow": null,
+        "claude_slideshow": true,
+        "openai_usa_fotos": null,
+        "claude_usa_fotos": true,
+        "openai_persona_mueve": true,
+        "claude_persona_mueve": true,
+        "openai_quieto": 0.0,
+        "claude_quieto": 2.5
+      },
+      {
+        "id": "53753fd2a49429666ca9aa2e2ec68243",
+        "openai_slideshow": null,
+        "claude_slideshow": true,
+        "openai_usa_fotos": null,
+        "claude_usa_fotos": true,
+        "openai_persona_mueve": true,
+        "claude_persona_mueve": true,
+        "openai_quieto": 0.0,
+        "claude_quieto": 2.5
+      },
+      {
+        "id": "5c44baf3eb4e2b892d7ff78283529035",
+        "openai_slideshow": null,
+        "claude_slideshow": true,
+        "openai_usa_fotos": null,
+        "claude_usa_fotos": true,
+        "openai_persona_mueve": true,
+        "claude_persona_mueve": false,
+        "openai_quieto": 1.461,
+        "claude_quieto": 1.956
+      },
+      {
+        "id": "72fbd508152e6ecfa73a1754ae93a460",
+        "openai_slideshow": false,
+        "claude_slideshow": true,
+        "openai_usa_fotos": false,
+        "claude_usa_fotos": true,
+        "openai_persona_mueve": true,
+        "claude_persona_mueve": false,
+        "openai_quieto": 1.085,
+        "claude_quieto": 2.1
+      },
+      {
+        "id": "87133ec32c29bc3f47d4faa250f8fa65",
+        "openai_slideshow": false,
+        "claude_slideshow": true,
+        "openai_usa_fotos": false,
+        "claude_usa_fotos": true,
+        "openai_persona_mueve": true,
+        "claude_persona_mueve": true,
+        "openai_quieto": 0.0,
+        "claude_quieto": 3.1
+      },
+      {
+        "id": "87a92295413dc441eff85a33f4ef617f",
+        "openai_slideshow": null,
+        "claude_slideshow": true,
+        "openai_usa_fotos": null,
+        "claude_usa_fotos": true,
+        "openai_persona_mueve": true,
+        "claude_persona_mueve": true,
+        "openai_quieto": 1.878,
+        "claude_quieto": 1.9
+      },
+      {
+        "id": "bd5189595efff51ba386dc80bbdfa77f",
+        "openai_slideshow": null,
+        "claude_slideshow": true,
+        "openai_usa_fotos": null,
+        "claude_usa_fotos": true,
+        "openai_persona_mueve": true,
+        "claude_persona_mueve": false,
+        "openai_quieto": 1.043,
+        "claude_quieto": 2.2
+      },
+      {
+        "id": "d4eef6fa831aa2136f10b5dd8275c15d",
+        "openai_slideshow": null,
+        "claude_slideshow": true,
+        "openai_usa_fotos": null,
+        "claude_usa_fotos": true,
+        "openai_persona_mueve": true,
+        "claude_persona_mueve": true,
+        "openai_quieto": 1.399,
+        "claude_quieto": 3.5
+      },
+      {
+        "id": "e606325d753bff555d876f8610959e38",
+        "openai_slideshow": false,
+        "claude_slideshow": true,
+        "openai_usa_fotos": false,
+        "claude_usa_fotos": true,
+        "openai_persona_mueve": true,
+        "claude_persona_mueve": true,
+        "openai_quieto": 1.043,
+        "claude_quieto": 3.5
+      },
+      {
+        "id": "e9a918652cbee53787952a2d76b94988",
+        "openai_slideshow": false,
+        "claude_slideshow": true,
+        "openai_usa_fotos": false,
+        "claude_usa_fotos": true,
+        "openai_persona_mueve": true,
+        "claude_persona_mueve": true,
+        "openai_quieto": 1.085,
+        "claude_quieto": 3.5
+      }
+    ]
+  },
+  "caso_87a922": {
+    "id": "87a92295413dc441eff85a33f4ef617f",
+    "grupo_meta": "aprobado_afirmado",
+    "moderacion": {
+      "resultado_moderacion_registrado": "aprobado_afirmado_carpeta_TRUE",
+      "procedencia": "etiqueta de carpeta TRUE (no dictamen TikTok verificable en repo)",
+      "nivel_evidencia": "afirmado_por_usuario"
+    },
+    "muestreo": {
+      "n_frames_index": 73,
+      "duration_s": 15.067,
+      "base_fps": 2.0,
+      "n_secuencias_totales": 14,
+      "ventanas_enviadas_max": 12,
+      "frames_aprox_enviados": 72,
+      "primer_t": 0.0,
+      "ultimo_t": 15.017,
+      "gap_mediano": 0.149,
+      "gap_max": 0.5,
+      "orden_cronologico": true,
+      "ventanas": [
+        {
+          "inicio": 0.0,
+          "fin": 2.5,
+          "motivo": "muestreo_2fps",
+          "n_enviados": 6,
+          "timestamps": [
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5
+          ]
+        },
+        {
+          "inicio": 3.0,
+          "fin": 4.486,
+          "motivo": "muestreo_2fps",
+          "n_enviados": 6,
+          "timestamps": [
+            3.0,
+            3.5,
+            4.0,
+            4.182,
+            4.382,
+            4.486
+          ]
+        },
+        {
+          "inicio": 4.5,
+          "fin": 5.217,
+          "motivo": "muestreo_2fps",
+          "n_enviados": 6,
+          "timestamps": [
+            4.5,
+            4.591,
+            4.791,
+            5.0,
+            5.017,
+            5.217
+          ]
+        },
+        {
+          "inicio": 5.322,
+          "fin": 6.5,
+          "motivo": "muestreo_2fps",
+          "n_enviados": 6,
+          "timestamps": [
+            5.322,
+            5.426,
+            5.5,
+            5.626,
+            6.0,
+            6.5
+          ]
+        },
+        {
+          "inicio": 7.0,
+          "fin": 8.556,
+          "motivo": "muestreo_2fps",
+          "n_enviados": 6,
+          "timestamps": [
+            7.0,
+            7.5,
+            8.0,
+            8.356,
+            8.5,
+            8.556
+          ]
+        },
+        {
+          "inicio": 8.66,
+          "fin": 10.0,
+          "motivo": "muestreo_2fps",
+          "n_enviados": 6,
+          "timestamps": [
+            8.66,
+            8.765,
+            8.965,
+            9.0,
+            9.5,
+            10.0
+          ]
+        },
+        {
+          "inicio": 10.443,
+          "fin": 10.851,
+          "motivo": "muestreo_2fps",
+          "n_enviados": 6,
+          "timestamps": [
+            10.443,
+            10.5,
+            10.643,
+            10.651,
+            10.747,
+            10.851
+          ]
+        },
+        {
+          "inicio": 11.0,
+          "fin": 11.895,
+          "motivo": "muestreo_2fps",
+          "n_enviados": 6,
+          "timestamps": [
+            11.0,
+            11.051,
+            11.373,
+            11.5,
+            11.695,
+            11.895
+          ]
+        },
+        {
+          "inicio": 12.0,
+          "fin": 12.5,
+          "motivo": "muestreo_2fps",
+          "n_enviados": 6,
+          "timestamps": [
+            12.0,
+            12.095,
+            12.104,
+            12.312,
+            12.321,
+            12.5
+          ]
+        },
+        {
+          "inicio": 12.512,
+          "fin": 14.0,
+          "motivo": "muestreo_2fps",
+          "n_enviados": 6,
+          "timestamps": [
+            12.512,
+            12.521,
+            13.0,
+            13.46,
+            13.5,
+            14.0
+          ]
+        },
+        {
+          "inicio": 14.199,
+          "fin": 14.503,
+          "motivo": "muestreo_2fps",
+          "n_enviados": 6,
+          "timestamps": [
+            14.199,
+            14.349,
+            14.399,
+            14.408,
+            14.5,
+            14.503
+          ]
+        },
+        {
+          "inicio": 14.599,
+          "fin": 15.017,
+          "motivo": "muestreo_2fps",
+          "n_enviados": 6,
+          "timestamps": [
+            14.599,
+            14.608,
+            14.808,
+            14.838,
+            15.0,
+            15.017
+          ]
+        }
+      ],
+      "cobertura_temporal": "72 JPEG en hasta 12 ventanas sobre 15.067 s; índice local tiene 73 marcas (~2 FPS + densificación)."
+    },
+    "openai": {
+      "hallazgos": [
+        {
+          "inicio": 0.0,
+          "fin": 1.0,
+          "caracteristica": "Movimiento humano e interacción con el reloj llevado en la muñeca",
+          "descripcion": "Una persona con traje lleva un reloj verde y bicolor mientras mueve las manos junto al puño.",
+          "evidencia": "La posición de las manos y del reloj cambia entre 0.000 y 1.000 s.",
+          "relacion_still_frame": "Las diferencias de postura entre muestras no corresponden a un único fotograma fijo."
+        },
+        {
+          "inicio": 1.5,
+          "fin": 3.5,
+          "caracteristica": "Cambio de plano y acercamiento aparente",
+          "descripcion": "Vista frontal del reloj verde seguida de un primerísimo plano de la esfera; el encuadre aumenta ligeramente dentro de cada vista.",
+          "evidencia": "La vista completa aparece a 1.500–2.000 s y el detalle de la esfera a 2.500–3.500 s.",
+          "relacion_still_frame": "La vista frontal se parece a una imagen de producto animada, pero no se puede confirmar su origen ni si el acercamiento es digital."
+        },
+        {
+          "inicio": 4.0,
+          "fin": 5.217,
+          "caracteristica": "Cambio de variante y fundido aparente",
+          "descripcion": "Una variante plateada y negra da paso a una bicolor con esfera blanca sobre un fondo claro.",
+          "evidencia": "Entre 4.182 y 4.500 s cambian gradualmente el color del reloj y el fondo.",
+          "relacion_still_frame": "Las composiciones mantienen una pose frontal similar; podrían ser imágenes de producto tratadas digitalmente."
+        },
+        {
+          "inicio": 5.322,
+          "fin": 6.0,
+          "caracteristica": "Movimiento humano y desplazamiento del reloj en la muñeca",
+          "descripcion": "Dos personas acercan las manos y se saludan; una lleva un reloj negro.",
+          "evidencia": "Las manos pasan de estar separadas a estrecharse entre 5.322 y 6.000 s.",
+          "relacion_still_frame": "Las posturas cambian de forma sucesiva entre las muestras."
+        },
+        {
+          "inicio": 6.5,
+          "fin": 8.66,
+          "caracteristica": "Cambio de plano y acercamiento aparente",
+          "descripcion": "Detalle lateral de la caja y la corona, seguido de una vista frontal de un reloj azul.",
+          "evidencia": "El detalle lateral aparece a 6.500–7.000 s y la vista azul a 7.500–8.660 s; esta última crece en el encuadre.",
+          "relacion_still_frame": "La vista frontal conserva la misma pose, sin que pueda determinarse si es fotografía, render o toma física."
+        },
+        {
+          "inicio": 8.765,
+          "fin": 10.0,
+          "caracteristica": "Movimiento aparente de composición",
+          "descripcion": "Dos variantes aparecen juntas en una composición dividida que se desplaza lateralmente.",
+          "evidencia": "La división entre fondos y ambos relojes se desplazan hacia la izquierda entre 8.765 y 10.000 s.",
+          "relacion_still_frame": "El desplazamiento es compatible con una composición de imágenes animada; no demuestra movimiento físico de los relojes."
+        },
+        {
+          "inicio": 10.443,
+          "fin": 12.5,
+          "caracteristica": "Composición de producto y fundido",
+          "descripcion": "Cuatro relojes se presentan alineados; después la imagen se oscurece y aparece el logotipo.",
+          "evidencia": "Los cuatro relojes siguen visibles a 12.000 s; el logotipo está superpuesto a 12.312 s y queda solo a 12.500 s.",
+          "relacion_still_frame": "Los relojes permanecen en una composición casi fija antes del fundido; hay pequeñas variaciones visibles en el encuadre."
+        },
+        {
+          "inicio": 12.5,
+          "fin": 15.017,
+          "caracteristica": "Gráfico final con aparición de texto y fundido",
+          "descripcion": "Pantalla de marca sobre fondo azul oscuro; aparece el texto y luego la imagen se desvanece a negro.",
+          "evidencia": "El lema aparece entre 13.000 y 14.000 s; la pantalla se oscurece entre 14.599 y 15.017 s.",
+          "relacion_still_frame": "El diseño permanece casi igual entre 14.000 y 14.503 s, pero no se puede verificar una congelación exacta entre fotogramas."
+        }
+      ],
+      "bools": {
+        "persona_real": true,
+        "producto_fisico": true,
+        "persona_se_mueve": true,
+        "producto_se_mueve": true,
+        "interaccion_persona_producto": true,
+        "solo_movimiento_camara": false,
+        "fondo_estatico": true,
+        "fondo_cambia": true,
+        "usa_fotografias": null,
+        "slideshow": null,
+        "imagenes_repetidas": false,
+        "loops": false,
+        "congelamientos_prolongados": false,
+        "fotos_pantalla_completa": null,
+        "zoom_artificial": null,
+        "transiciones_simulan_movimiento": true,
+        "movimiento_real": true,
+        "movimiento_artificial": true
+      },
+      "unanswered_or_null": [
+        "usa_fotografias",
+        "slideshow",
+        "fotos_pantalla_completa",
+        "zoom_artificial"
+      ],
+      "phenomena": {
+        "fotografia_fija_o_insertada": false,
+        "presentacion_varias_fotos_o_diapositivas": false,
+        "congelamiento_fotograma_video": false,
+        "plano_real_poco_movimiento": false,
+        "movimiento_camara": true,
+        "movimiento_fondo": true,
+        "movimiento_persona": true,
+        "movimiento_reloj": true,
+        "interaccion_persona_reloj": true
+      },
+      "presentacion": "Relojes CURREN en muñeca, primeros planos y composiciones de varias versiones.",
+      "metricas": {
+        "tramo_quieto_max_s": 1.878,
+        "duracion_dinamica_s": 10.225,
+        "segmentos_fotografia_count": null,
+        "confianza_global": 0.8
+      },
+      "niveles": {
+        "humano": "bajo",
+        "producto": "bajo"
+      },
+      "repair_mode": "full",
+      "parse_error": null,
+      "raw_text_len": 6036,
+      "raw_text_excerpt": "{\n  \"presentacion_reloj\": \"Relojes CURREN en muñeca, primeros planos y composiciones de varias versiones.\",\n  \"persona_real\": true,\n  \"producto_fisico\": true,\n  \"persona_se_mueve\": true,\n  \"producto_se_mueve\": true,\n  \"movimiento_humano_nivel\": \"bajo\",\n  \"movimiento_producto_nivel\": \"bajo\",\n  \"movimiento_real\": true,\n  \"movimiento_artificial\": true,\n  \"solo_movimiento_camara\": false,\n  \"interaccion_persona_producto\": true,\n  \"fondo_estatico\": true,\n  \"fondo_cambia\": true,\n  \"tipo_transiciones\": \"mixta\",\n  \"usa_fotografias\": null,\n  \"slideshow\": null,\n  \"imagenes_repetidas\": false,\n  \"loops\": false,\n  \"congelamientos_prolongados\": false,\n  \"fotos_pantalla_completa\": null,\n  \"zoom_artificial\": null,\n  \"transiciones_simulan_movimiento\": true,\n  \"segmentos_fotografia_count\": null,\n  \"duracion_estaticos_total_s\": null,\n  \"tramo_quieto_max_s\": null,\n  \"duracion_dinamica_s\": null,\n  \"proporcion_dinamica\": null,\n  \"caracteristicas_recurrentes\": [\n    \"Relojes rectangulares con brazalete metálico y marca CURREN: 0.000–12.000 s.\",\n    \"Vistas frontales centradas de distintas variantes: 1.500–2.000 s, 4.000–5.217 s y 7.500–8.660 s.\",\n    \"Franjas negras superiores e inferiores: 0.000–15.017 s",
+      "raw_json_excerpt": {
+        "presentacion_reloj": "Relojes CURREN en muñeca, primeros planos y composiciones de varias versiones.",
+        "slideshow": null,
+        "usa_fotografias": null,
+        "congelamientos_prolongados": false,
+        "fotos_pantalla_completa": null,
+        "persona_se_mueve": true,
+        "producto_se_mueve": true,
+        "movimiento_real": true,
+        "segmentos_fotografia_count": null,
+        "confianza_global": 0.8
+      }
+    },
+    "claude": {
+      "hallazgos": [
+        {
+          "inicio": 0.0,
+          "fin": 1.5,
+          "caracteristica": "Segmento con persona real",
+          "descripcion": "Persona con traje verde oscuro ajustando reloj dorado/verde en su muñeca. Manos en movimiento natural, fondo interior desenfocado",
+          "evidencia": "Movimiento orgánico de dedos, pliegues de tela, profundidad de campo natural",
+          "relacion_still_frame": "Único segmento con movimiento humano real"
+        },
+        {
+          "inicio": 1.5,
+          "fin": 2.5,
+          "caracteristica": "Fotografía de producto estática",
+          "descripcion": "Reloj dorado/plateado con esfera verde sobre fondo de tela verde arrugada. Imagen completamente estática",
+          "evidencia": "Cero movimiento, iluminación de estudio, fondo texturizado artificial",
+          "relacion_still_frame": "Primera fotografía de catálogo"
+        },
+        {
+          "inicio": 2.5,
+          "fin": 4.0,
+          "caracteristica": "Zoom digital sobre fotografía",
+          "descripcion": "Zoom artificial sobre esfera del reloj verde. Acercamiento digital progresivo sin movimiento de cámara real",
+          "evidencia": "Ampliación uniforme sin parallax, sin cambio de perspectiva, pixelación al acercar",
+          "relacion_still_frame": "Simulación de movimiento mediante post-producción"
+        },
+        {
+          "inicio": 4.0,
+          "fin": 5.2,
+          "caracteristica": "Fotografía de producto estática",
+          "descripcion": "Reloj plateado con esfera negra sobre fondo de piedra negra con vetas. Completamente estático",
+          "evidencia": "Imagen congelada, iluminación uniforme de estudio",
+          "relacion_still_frame": "Segunda variante de color del mismo modelo"
+        },
+        {
+          "inicio": 4.486,
+          "fin": 5.217,
+          "caracteristica": "Fotografía de producto estática",
+          "descripcion": "Reloj dorado/plateado con esfera blanca sobre fondo de mármol gris. Transición por corte",
+          "evidencia": "Cambio instantáneo sin transición, imagen fija",
+          "relacion_still_frame": "Tercera variante de color"
+        },
+        {
+          "inicio": 5.322,
+          "fin": 6.0,
+          "caracteristica": "Segmento con personas reales",
+          "descripcion": "Dos manos ejecutivas realizando apretón de manos, reloj negro visible en muñeca izquierda. Movimiento de blur indica acción real",
+          "evidencia": "Desenfoque de movimiento natural, interacción humana orgánica",
+          "relacion_still_frame": "Segundo segmento con movimiento humano"
+        },
+        {
+          "inicio": 6.5,
+          "fin": 7.5,
+          "caracteristica": "Fotografía macro estática",
+          "descripcion": "Acercamiento extremo a corona y lateral del reloj plateado. Imagen estática de detalle",
+          "evidencia": "Detalle de producto sin movimiento, iluminación controlada",
+          "relacion_still_frame": "Fotografía de detalle técnico"
+        },
+        {
+          "inicio": 7.5,
+          "fin": 8.556,
+          "caracteristica": "Fotografía de producto estática",
+          "descripcion": "Reloj plateado con esfera azul sobre fondo de tela azul arrugada. Completamente estático",
+          "evidencia": "Imagen fija, fondo texturizado de estudio",
+          "relacion_still_frame": "Cuarta variante de color"
+        },
+        {
+          "inicio": 8.765,
+          "fin": 10.0,
+          "caracteristica": "Composición comparativa estática",
+          "descripcion": "Pantalla dividida mostrando dos relojes lado a lado (dorado/blanco y plateado/negro). Imagen estática",
+          "evidencia": "Layout de dos columnas sin movimiento, diseño de catálogo",
+          "relacion_still_frame": "Fotografía de comparación de productos"
+        },
+        {
+          "inicio": 10.443,
+          "fin": 12.104,
+          "caracteristica": "Fotografía de catálogo estática",
+          "descripcion": "Cuatro relojes alineados horizontalmente sobre superficie reflectante negra. Imagen completamente estática",
+          "evidencia": "Composición de estudio sin movimiento, iluminación profesional uniforme",
+          "relacion_still_frame": "Fotografía de línea de producto completa"
+        },
+        {
+          "inicio": 12.104,
+          "fin": 12.321,
+          "caracteristica": "Fotografía con overlay de marca",
+          "descripcion": "Mismo encuadre de cuatro relojes con logo CURREN superpuesto en el centro",
+          "evidencia": "Adición de gráfico estático sobre imagen base",
+          "relacion_still_frame": "Mismo frame con elemento gráfico añadido"
+        },
+        {
+          "inicio": 12.321,
+          "fin": 15.017,
+          "caracteristica": "Pantalla final de marca estática",
+          "descripcion": "Pantalla de marca CURREN con texto 'MÁS QUE RELOJES / ES PARTE DE TI' sobre fondo azul oscuro degradado. Completamente estático",
+          "evidencia": "Gráfico fijo sin animación, fade out al negro",
+          "relacion_still_frame": "Cierre estático de video publicitario"
+        }
+      ],
+      "bools": {
+        "persona_real": true,
+        "producto_fisico": true,
+        "persona_se_mueve": true,
+        "producto_se_mueve": false,
+        "interaccion_persona_producto": true,
+        "solo_movimiento_camara": false,
+        "fondo_estatico": false,
+        "fondo_cambia": true,
+        "usa_fotografias": true,
+        "slideshow": true,
+        "imagenes_repetidas": true,
+        "loops": false,
+        "congelamientos_prolongados": true,
+        "fotos_pantalla_completa": true,
+        "zoom_artificial": true,
+        "transiciones_simulan_movimiento": false,
+        "movimiento_real": true,
+        "movimiento_artificial": true
+      },
+      "unanswered_or_null": [],
+      "phenomena": {
+        "fotografia_fija_o_insertada": true,
+        "presentacion_varias_fotos_o_diapositivas": true,
+        "congelamiento_fotograma_video": true,
+        "plano_real_poco_movimiento": false,
+        "movimiento_camara": true,
+        "movimiento_fondo": true,
+        "movimiento_persona": true,
+        "movimiento_reloj": false,
+        "interaccion_persona_reloj": true
+      },
+      "presentacion": "Combinación de persona real usando el reloj (0-1.5s, 5.3-6s), fotografías de producto sobre fondos texturizados (1.5-5.2s, 6.5-12.3s) y pantalla final de marca (12.3-15s)",
+      "metricas": {
+        "tramo_quieto_max_s": 1.9,
+        "duracion_dinamica_s": 1.5,
+        "segmentos_fotografia_count": 8,
+        "confianza_global": 0.95
+      },
+      "niveles": {
+        "humano": "bajo",
+        "producto": "ninguno"
+      },
+      "repair_mode": "full",
+      "parse_error": null,
+      "raw_text_len": 7078,
+      "raw_text_excerpt": "```json\n{\n  \"presentacion_reloj\": \"Combinación de persona real usando el reloj (0-1.5s, 5.3-6s), fotografías de producto sobre fondos texturizados (1.5-5.2s, 6.5-12.3s) y pantalla final de marca (12.3-15s)\",\n  \"persona_real\": true,\n  \"producto_fisico\": true,\n  \"persona_se_mueve\": true,\n  \"producto_se_mueve\": false,\n  \"movimiento_humano_nivel\": \"bajo\",\n  \"movimiento_producto_nivel\": \"ninguno\",\n  \"movimiento_real\": true,\n  \"movimiento_artificial\": true,\n  \"solo_movimiento_camara\": false,\n  \"interaccion_persona_producto\": true,\n  \"fondo_estatico\": false,\n  \"fondo_cambia\": true,\n  \"tipo_transiciones\": \"cortes\",\n  \"usa_fotografias\": true,\n  \"slideshow\": true,\n  \"imagenes_repetidas\": true,\n  \"loops\": false,\n  \"congelamientos_prolongados\": true,\n  \"fotos_pantalla_completa\": true,\n  \"zoom_artificial\": true,\n  \"transiciones_simulan_movimiento\": false,\n  \"segmentos_fotografia_count\": 8,\n  \"duracion_estaticos_total_s\": 10.8,\n  \"tramo_quieto_max_s\": 1.9,\n  \"duracion_dinamica_s\": 1.5,\n  \"proporcion_dinamica\": 0.1,\n  \"caracteristicas_recurrentes\": [\n    \"Fotografías estáticas de producto\",\n    \"Fondos texturizados (mármol, tela, piedra)\",\n    \"Mismo modelo de reloj en diferentes colores\",\n    \"C",
+      "raw_json_excerpt": {
+        "presentacion_reloj": "Combinación de persona real usando el reloj (0-1.5s, 5.3-6s), fotografías de producto sobre fondos texturizados (1.5-5.2s, 6.5-12.3s) y pantalla final de marca (12.3-15s)",
+        "slideshow": true,
+        "usa_fotografias": true,
+        "congelamientos_prolongados": true,
+        "fotos_pantalla_completa": true,
+        "persona_se_mueve": true,
+        "producto_se_mueve": false,
+        "movimiento_real": true,
+        "segmentos_fotografia_count": 8,
+        "confianza_global": 0.95
+      }
+    },
+    "diferencias_bool": [
+      {
+        "campo": "congelamientos_prolongados",
+        "openai": false,
+        "claude": true
+      },
+      {
+        "campo": "fondo_estatico",
+        "openai": true,
+        "claude": false
+      },
+      {
+        "campo": "fotos_pantalla_completa",
+        "openai": null,
+        "claude": true
+      },
+      {
+        "campo": "imagenes_repetidas",
+        "openai": false,
+        "claude": true
+      },
+      {
+        "campo": "producto_se_mueve",
+        "openai": true,
+        "claude": false
+      },
+      {
+        "campo": "slideshow",
+        "openai": null,
+        "claude": true
+      },
+      {
+        "campo": "transiciones_simulan_movimiento",
+        "openai": true,
+        "claude": false
+      },
+      {
+        "campo": "usa_fotografias",
+        "openai": null,
+        "claude": true
+      },
+      {
+        "campo": "zoom_artificial",
+        "openai": null,
+        "claude": true
+      }
+    ],
+    "evidencia_visual": [
+      {
+        "t": 0.0,
+        "label": "openai_Movimiento humano e interacción con el reloj llevado en la muñeca",
+        "path": "evaluacion/marco21_ia_auditoria_visual/87a92295413dc441eff85a33f4ef617f/t00.000_openai_Movimiento_humano_e_interacción_c.jpg",
+        "source": "data/experimental/frames/87a92295413dc441eff85a33f4ef617f/frame_0000_0.000.jpg"
+      },
+      {
+        "t": 1.0,
+        "label": "openai_fin",
+        "path": "evaluacion/marco21_ia_auditoria_visual/87a92295413dc441eff85a33f4ef617f/t01.000_openai_fin.jpg",
+        "source": "data/experimental/frames/87a92295413dc441eff85a33f4ef617f/frame_0002_1.000.jpg"
+      },
+      {
+        "t": 1.5,
+        "label": "openai_Cambio de plano y acercamiento aparente",
+        "path": "evaluacion/marco21_ia_auditoria_visual/87a92295413dc441eff85a33f4ef617f/t01.500_openai_Cambio_de_plano_y_acercamiento_ap.jpg",
+        "source": "data/experimental/frames/87a92295413dc441eff85a33f4ef617f/frame_0003_1.500.jpg"
+      },
+      {
+        "t": 3.5,
+        "label": "openai_fin",
+        "path": "evaluacion/marco21_ia_auditoria_visual/87a92295413dc441eff85a33f4ef617f/t03.500_openai_fin.jpg",
+        "source": "data/experimental/frames/87a92295413dc441eff85a33f4ef617f/frame_0007_3.500.jpg"
+      },
+      {
+        "t": 4.0,
+        "label": "openai_Cambio de variante y fundido aparente",
+        "path": "evaluacion/marco21_ia_auditoria_visual/87a92295413dc441eff85a33f4ef617f/t04.000_openai_Cambio_de_variante_y_fundido_apar.jpg",
+        "source": "data/experimental/frames/87a92295413dc441eff85a33f4ef617f/frame_0008_4.000.jpg"
+      },
+      {
+        "t": 5.217,
+        "label": "openai_fin",
+        "path": "evaluacion/marco21_ia_auditoria_visual/87a92295413dc441eff85a33f4ef617f/t05.217_openai_fin.jpg",
+        "source": "data/experimental/frames/87a92295413dc441eff85a33f4ef617f/frame_0017_5.217.jpg"
+      },
+      {
+        "t": 5.322,
+        "label": "openai_Movimiento humano y desplazamiento del reloj en la muñeca",
+        "path": "evaluacion/marco21_ia_auditoria_visual/87a92295413dc441eff85a33f4ef617f/t05.322_openai_Movimiento_humano_y_desplazamient.jpg",
+        "source": "data/experimental/frames/87a92295413dc441eff85a33f4ef617f/frame_0018_5.322.jpg"
+      },
+      {
+        "t": 6.0,
+        "label": "openai_fin",
+        "path": "evaluacion/marco21_ia_auditoria_visual/87a92295413dc441eff85a33f4ef617f/t06.000_openai_fin.jpg",
+        "source": "data/experimental/frames/87a92295413dc441eff85a33f4ef617f/frame_0022_6.000.jpg"
+      },
+      {
+        "t": 6.5,
+        "label": "openai_Cambio de plano y acercamiento aparente",
+        "path": "evaluacion/marco21_ia_auditoria_visual/87a92295413dc441eff85a33f4ef617f/t06.500_openai_Cambio_de_plano_y_acercamiento_ap.jpg",
+        "source": "data/experimental/frames/87a92295413dc441eff85a33f4ef617f/frame_0023_6.500.jpg"
+      },
+      {
+        "t": 8.66,
+        "label": "openai_fin",
+        "path": "evaluacion/marco21_ia_auditoria_visual/87a92295413dc441eff85a33f4ef617f/t08.660_openai_fin.jpg",
+        "source": "data/experimental/frames/87a92295413dc441eff85a33f4ef617f/frame_0030_8.660.jpg"
+      },
+      {
+        "t": 8.765,
+        "label": "openai_Movimiento aparente de composición",
+        "path": "evaluacion/marco21_ia_auditoria_visual/87a92295413dc441eff85a33f4ef617f/t08.765_openai_Movimiento_aparente_de_composició.jpg",
+        "source": "data/experimental/frames/87a92295413dc441eff85a33f4ef617f/frame_0031_8.765.jpg"
+      },
+      {
+        "t": 10.0,
+        "label": "openai_fin",
+        "path": "evaluacion/marco21_ia_auditoria_visual/87a92295413dc441eff85a33f4ef617f/t10.000_openai_fin.jpg",
+        "source": "data/experimental/frames/87a92295413dc441eff85a33f4ef617f/frame_0035_10.000.jpg"
+      },
+      {
+        "t": 10.443,
+        "label": "openai_Composición de producto y fundido",
+        "path": "evaluacion/marco21_ia_auditoria_visual/87a92295413dc441eff85a33f4ef617f/t10.443_openai_Composición_de_producto_y_fundido.jpg",
+        "source": "data/experimental/frames/87a92295413dc441eff85a33f4ef617f/frame_0036_10.443.jpg"
+      },
+      {
+        "t": 12.5,
+        "label": "openai_fin",
+        "path": "evaluacion/marco21_ia_auditoria_visual/87a92295413dc441eff85a33f4ef617f/t12.500_openai_fin.jpg",
+        "source": "data/experimental/frames/87a92295413dc441eff85a33f4ef617f/frame_0053_12.500.jpg"
+      },
+      {
+        "t": 15.017,
+        "label": "openai_fin",
+        "path": "evaluacion/marco21_ia_auditoria_visual/87a92295413dc441eff85a33f4ef617f/t15.017_openai_fin.jpg",
+        "source": "data/experimental/frames/87a92295413dc441eff85a33f4ef617f/frame_0071_15.017.jpg"
+      },
+      {
+        "t": 2.5,
+        "label": "claude_fin",
+        "path": "evaluacion/marco21_ia_auditoria_visual/87a92295413dc441eff85a33f4ef617f/t02.500_claude_fin.jpg",
+        "source": "data/experimental/frames/87a92295413dc441eff85a33f4ef617f/frame_0005_2.500.jpg"
+      }
+    ],
+    "conclusion_tecnica": "Marco 2.0.0 midió tramo quieto ~1.88 s y riesgo técnico 46.95 (revisar). OpenAI slideshow=None; Claude slideshow=True. Claude describe fotos de producto + persona; OpenAI describe cambios de plano/interacción. No se usa la carpeta TRUE como prueba de aceptación TikTok.",
+    "limitaciones": [
+      "No se rellamó a los modelos; solo respuestas guardadas.",
+      "La etiqueta TRUE/FALSE es afirmación de usuario, no dictamen TikTok verificable en repo.",
+      "Las capturas son el JPEG más cercano al timestamp declarado por el modelo.",
+      "OpenAI usa etiquetas libres en hallazgos.caracteristica; el filtro Fase2 de 'problemáticos' no las reconoce."
+    ]
+  },
+  "nota": "Auditoría offline. No declara infracción ni seguridad TikTok."
+}

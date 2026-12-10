@@ -1,0 +1,239 @@
+# Marco
+
+Aplicación local para revisar un video de relojes antes de publicarlo en TikTok Shop México. Mide fotogramas fijos, cortes de plano, texto en pantalla, silencio y diferencias con las fotos del producto.
+
+No aprueba videos y no habla en nombre de TikTok.
+
+## Qué necesitas
+
+- Python 3.12
+- Node.js 20
+- FFmpeg y ffprobe
+- Tesseract con español, o el script de instalación local
+
+En esta máquina FFmpeg ya está en el sistema. Tesseract puede no estar: el proyecto incluye `scripts/install_tesseract_local.sh`, que lo deja en `tools/tesseract` sin permisos de administrador.
+
+## Instalación
+
+```bash
+cd /ruta/a/testvideos
+python3 -m venv .venv
+.venv/bin/pip install -r backend/requirements.txt
+cp .env.example .env
+chmod +x scripts/*.sh
+./scripts/install_tesseract_local.sh
+cd frontend && npm install --legacy-peer-deps && cd ..
+```
+
+## Ejecutar
+
+Un solo proceso, solo en esta máquina:
+
+```bash
+./scripts/run.sh
+```
+
+Abre http://127.0.0.1:8000
+
+Para desarrollar la interfaz con recarga (backend + frontend juntos):
+
+```bash
+./scripts/dev.sh
+```
+
+Backend en http://127.0.0.1:8000 y frontend en http://127.0.0.1:5173 (envía `/api` al puerto 8000). Ctrl+C detiene ambos.
+
+## Pruebas
+
+```bash
+cd backend && ../.venv/bin/python -m pytest
+cd frontend && npm test
+```
+
+Las pruebas de video generan MP4 reales con FFmpeg. Cubren una foto sostenida, movimiento continuo, una presentación de fotos, cambios de plano, una pantalla final, un tramo negro, un archivo sin audio, un reloj que cambia de color y un archivo corrupto.
+
+También hay dos perfiles de regresión, construidos aquí y no con los archivos de la cuenta. Uno mantiene una pantalla final corta y un salto de color en el centro. El otro es movimiento continuo más el texto «WATER REEISTANT». No se usan para ajustar los umbrales.
+
+## Puntuación
+
+Hay tres cifras distintas:
+
+- **Gravedad técnica** de un hallazgo visual: `min(100, duración del tramo / sat_hold_s × 100)`. Con el valor por defecto de 4 s, un tramo de 1,67 s queda cerca de 42. Describe ese tramo.
+- **Confianza del detector**: calidad del muestreo y acuerdo entre MAD y flujo. No es la probabilidad de una sanción.
+- **Riesgo global estimado**: el máximo entre el promedio ponderado de los módulos y la gravedad técnica visual más alta.
+
+Antes, el riesgo global era solo el promedio. Un cierre casi estático de 12,52 s a 14,19 s (1,67 s) quedaba por debajo de los 3 s que suben la categoría visual, aportaba unos 15 puntos por duración y unos 6 por proporción, y al mezclarlo con módulos bajos el informe podía mostrar cerca de 19/100. El hallazgo existía, pero el promedio lo tapaba. El piso nuevo impide que el promedio baje de la gravedad de ese hallazgo. La categoría sigue usando la suma de componentes, el patrón de presentación y `high_hold_s`. Un tramo más corto que ese umbral permanece en «revisar». No se bajó el umbral para que ese video coincidiera con la sanción.
+
+El resultado de moderación se anota a mano en el informe y queda en el historial: `pendiente`, `sancionado` o `sin_sancion_conocida`. Marco no consulta a TikTok. El informe medido y el archivo original no se reescriben al guardar esa etiqueta. Cada análisis nuevo guarda la versión del detector (`2.0.0`); los informes anteriores se dejan como estaban.
+
+Un texto que coincide con el léxico sigue siendo una afirmación a verificar, no una frase falsa. Un parecido de una o dos letras, como «WATER REEISTANT» frente a «water resistant», es una alerta de posible error de texto y no suma los 20 puntos de una afirmación exacta.
+
+Dos ejemplos etiquetados no bastan para entrenar ni para validar un predictor de sanciones. Los umbrales se calibran a mano en Ajustes cuando haya más resultados anotados. El informe avisa y ayuda a corregir. No aprueba un video y no garantiza que TikTok no lo vaya a sancionar.
+
+## Flujo unificado (pestaña Video)
+
+Al pulsar **Analizar** en Video, Marco ejecuta el pipeline unificado:
+
+1. Motor técnico **2.0.0** (OpenCV, FFmpeg, OCR, producto).
+2. Muestreo fresco de fotogramas para IA (nuevo por cada `analysis_id`; no reutiliza el batch experimental).
+3. OpenAI y Claude segmentados **2.1.1-exp**, solo si en Ajustes está «Permitir enviar fotogramas» y hay claves.
+4. Informe con métricas separadas (cumplimiento visual, riesgo técnico, confianza, similitud con penalizados), segmentos, contradicciones y recomendaciones.
+
+Ningún score es probabilidad de aprobación o sanción de TikTok. Los umbrales de producción no se retunean automáticamente. El laboratorio «2.1 exp» sigue siendo para validación humana y comparaciones batch.
+
+## Marco 2.1 experimental (laboratorio)
+
+Versión experimental `2.1.1-exp` (esquema por segmento + coherencia narrativa). No sustituye el detector de producción `2.0.0` ni cambia umbrales. Las corridas multimodales previas en disco pueden figurar como `2.1.0-exp`.
+
+### Investigación visual con IA (corriente)
+
+La corrida anterior con `opencv_proxy` **no fue multimodal**. Esos artefactos están en `evaluacion/archivo_opencv_proxy/` y `data/experimental/archivo_opencv_proxy/`. No se usan como evidencia de IA.
+
+Orden de investigación:
+
+1. 13 TRUE con OpenAI multimodal (mismo muestreo/prompt/schema, ciego a etiquetas)
+2. 5 FALSE disponibles con el mismo OpenAI
+3. Comparación de perfiles IA
+4. OpenAI vs Claude sobre los mismos fotogramas
+
+Sin fallback silencioso a OpenCV: si falta clave, el runner aborta.
+
+```bash
+# Precondiciones: AI_PROVIDER=openai|both, OPENAI_API_KEY, y para Fase 4 ANTHROPIC_API_KEY
+.venv/bin/python backend/scripts/run_marco21_ia.py
+# Solo hasta comparación:
+.venv/bin/python backend/scripts/run_marco21_ia.py --skip-dual
+```
+
+Salidas: `evaluacion/marco21_ia_*`, `data/experimental/ia/`, usage en `data/experimental/ia/usage/{openai|claude}/`. UI `/experimental/informe`, API `/api/experimental/...`.
+
+Si el comparador salió vacío (`solo_apr=[]`, `acuerdo=None`) por JSON truncado, **no** rellames a la API: reprocesa offline:
+
+```bash
+.venv/bin/python backend/scripts/reprocess_marco21_ia.py
+```
+
+Lee `evaluacion/marco21_ia_diagnostico.md`. El tope de tokens del proveedor ya se subió a 4096 para la próxima corrida.
+
+Auditoría de discrepancias OpenAI vs Claude (offline, sin rellamar APIs):
+
+```bash
+.venv/bin/python backend/scripts/auditar_discrepancias_marco21.py
+```
+
+Informe: `evaluacion/marco21_ia_auditoria_discrepancias.md` · capturas: `evaluacion/marco21_ia_auditoria_visual/`.
+
+### Marco 2.1.1-exp — esquema segmentado (offline)
+
+Corrige el booleano global `slideshow` y el filtro de Fase 2 por vocabulario libre. Reutiliza respuestas ya guardadas; no llama a OpenAI ni Claude.
+
+```bash
+.venv/bin/python backend/scripts/reprocess_marco21_v211.py
+```
+
+Salidas: `evaluacion/marco21_v211_informe.md`, `marco21_v211_antes_despues.json`, `marco21_v211_conteos_fenomenos.json`, `marco21_v211_inconsistencias.json`, derivados en `data/experimental/ia/analyses_v211/`. Los JSON originales en `analyses/` no se modifican. No establece umbrales de sanción ni predice moderación TikTok.
+
+### Registro de avisos (Fase 0)
+
+```bash
+.venv/bin/python backend/scripts/registrar_casos_tiktok.py
+```
+
+El script legado `run_marco21.py` (proxy OpenCV) queda solo como archivo histórico; no lo uses para investigación IA.
+
+## Proveedor de IA
+
+Por defecto no se envía nada fuera del equipo. El comentario de secuencia sale de las métricas de OpenCV y lo dice en el informe.
+
+Para usar un modelo multimodal:
+
+1. En `.env`, `AI_PROVIDER=openai` y `OPENAI_API_KEY` con la clave. La clave solo la lee el backend.
+2. Reinicia el servidor.
+3. En Ajustes, activa «Permitir enviar fotogramas». Hasta ese interruptor, no se sube nada aunque la clave exista.
+4. El informe dirá cuántos JPEG se enviaron. Son fotogramas sueltos con su segundo, no el video continuo.
+
+OpenAI cobra por tokens de imagen según el modelo de `OPENAI_VISION_MODEL`. Consulta el precio vigente antes de activarlo. Con el interruptor apagado el coste externo es cero.
+
+Transcripción:
+
+- `WHISPER_PROVIDER=faster_whisper` usa un modelo local. Hay que instalar el paquete `faster-whisper`. La primera ejecución descarga el modelo indicado en `WHISPER_MODEL`.
+- `WHISPER_PROVIDER=openai` envía el audio a OpenAI y cobra por minuto. También exige el interruptor de transcripción externa en Ajustes.
+- `none` deja la transcripción como no disponible. El silencio y la ausencia de pista sí se miden.
+
+No hay identificador de música. El informe lo dice y no inventa una pista.
+
+## Carpetas TRUE y FALSE
+
+`TRUE/` y `FALSE/` son etiquetas asignadas en este equipo. No se tratan como una aprobación o un rechazo oficial de TikTok.
+
+```bash
+.venv/bin/python backend/scripts/evaluar_dataset.py
+```
+
+El script solo lee los videos. Escribe el inventario, las métricas, la matriz y la propuesta de umbrales en `evaluacion/`. No cambia los archivos originales ni los umbrales de Ajustes. La página TRUE / FALSE compara el detector actual con esa regla sombra.
+
+## Informe de ejemplo
+
+`ejemplos/informe_video_de_prueba.md` se obtuvo analizando `ejemplos/video_de_prueba_presentacion.mp4`. El video es una presentación sintética renderizada en este equipo el 22 de octubre de 2026. No es un anuncio de Seedance ni un caso de la cuenta. Para regenerarlo:
+
+```bash
+.venv/bin/python backend/scripts/ejemplo_informe.py
+```
+
+## Qué está implementado
+
+- Carga de MP4, MOV y WebM, reproducción, duración, resolución, relación de aspecto, fps y pista de audio.
+- Miniaturas y línea de tiempo. El original no se reescribe.
+- Detector de foto sostenida, fotograma congelado, variación casi nula, zoom digital, bucle, pantalla negra, pantalla final y presentación de fotos separada de un corte con movimiento real.
+- Fórmulas visibles en el informe. Gravedad técnica, confianza del detector y riesgo estimado van aparte. El promedio de módulos no puede ocultar el hallazgo visual más grave.
+- Historial con métricas, puntuación, versión del detector y resultado de moderación anotado a mano.
+- Alerta de posible error de texto, separada de una afirmación comercial exacta.
+- Capturas de los hallazgos, informe, historial, borrado y comparación entre una versión y la corregida.
+- OCR con Tesseract si el binario está disponible. Las afirmaciones de agua, material, garantía, precio o superioridad se marcan para verificar, no como falsas.
+- Silencio con FFmpeg. Un video sin voz no sube solo a riesgo alto.
+- Comparación por histograma HSV con fotos del reloj, y salto de color en el centro con el entorno quieto.
+- Adaptadores reales para OpenAI visión y para transcripción, apagados hasta que se configuren.
+- Fichas de política con URL y fecha de consulta. Ninguna se marca cumplida.
+- Umbrales editables. Límite de tamaño y de duración.
+
+## Qué queda pendiente
+
+- Identificar la música de fondo. Hace falta una base de huellas con licencia.
+- Instalar y descargar `faster-whisper` si quieres transcripción local. No viene en el `requirements.txt` por el tamaño del modelo.
+- Detector de rostros. No hay un modelo de personas en esta instalación, así que no se afirma que haya un modelo generado.
+- Lectura automática del Seller Center el día de la publicación. Las fichas tienen fecha y hay que volver a abrirlas.
+- Autenticidad del reloj. La similitud de color no la demuestra.
+- Reparar el video. Marco no lo edita.
+
+## Despliegue privado
+
+La aplicación no tiene cuentas de usuario. No la publiques en internet.
+
+En un servidor propio:
+
+```bash
+docker build -t marco .
+docker run --rm -p 127.0.0.1:8000:8000 -v marco-data:/data --env-file .env marco
+```
+
+El `-p 127.0.0.1:8000:8000` evita que el puerto quede abierto en la red. Para usarla desde otro equipo, entra por un túnel SSH:
+
+```bash
+ssh -L 8000:127.0.0.1:8000 usuario@servidor
+```
+
+Opcional: define `APP_TOKEN` en `.env` y el mismo valor en `VITE_APP_TOKEN` antes de `npm run build`. Es una cerradura local, no un sistema de cuentas.
+
+Los videos quedan en el volumen `/data`. Bórralos desde Ajustes o eliminando el volumen. No se suben a un proveedor salvo los interruptores de visión o transcripción.
+
+## Políticas que usa el informe
+
+Las fichas viven en `backend/app/data/policies.json`. Las que tienen fecha de consulta se redactaron el 22 de octubre de 2026 a partir de estas páginas:
+
+- Content Policy de TikTok Shop México, página fechada el 10 de agosto de 2026: https://seller-mx.tiktok.com/university/essay?knowledge_id=8289533054535425
+- Product Listing Policy, página fechada el 14 de octubre de 2026: https://seller-mx.tiktok.com/university/essay?knowledge_id=8357469202794241
+- Normas de integridad y autenticidad de TikTok, vigentes desde el 24 de septiembre de 2026: https://www.tiktok.com/community-guidelines/en/integrity-authenticity
+
+Hay una ficha de Estados Unidos sobre fotogramas fijos que el informe marca como otro mercado. No se aplica como regla de México. El criterio de imágenes estáticas de esta cuenta está guardado como experiencia propia, no como cita oficial.
+
+TikTok puede cambiar esas páginas. Antes de publicar, ábrelas otra vez.

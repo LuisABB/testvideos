@@ -1,0 +1,1398 @@
+{
+  "version_experimental": "2.1.0-exp",
+  "fase": 4,
+  "n_videos": 18,
+  "campos_comparados": 276,
+  "campos_de_acuerdo": 162,
+  "tasa_acuerdo_campos": 0.587,
+  "comparaciones": [
+    {
+      "case_id": "28cde7bc28dd029accf010fffcb11a52",
+      "archivo": "28cde7bc28dd029accf010fffcb11a52.mp4",
+      "grupo_meta": "aprobado_afirmado",
+      "desacuerdos_campos": [
+        {
+          "campo": "usa_fotografias",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "slideshow",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "zoom_artificial",
+          "openai": false,
+          "claude": true
+        }
+      ],
+      "n_desacuerdos": 5,
+      "openai_usage": {
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "frames_sent": 72,
+        "prompt_tokens": 38475,
+        "completion_tokens": 1915,
+        "total_tokens": 40390,
+        "usd_estimado": 0.00692,
+        "message_keys": [
+          "role",
+          "content",
+          "refusal",
+          "annotations"
+        ]
+      },
+      "claude_usage": {
+        "provider": "claude",
+        "model": "claude-sonnet-4-5",
+        "frames_sent": 72,
+        "prompt_tokens": 43973,
+        "completion_tokens": 2418,
+        "total_tokens": 46391,
+        "usd_estimado": 0.168189
+      }
+    },
+    {
+      "case_id": "2a31cf095a32951b0e232c156b2ad92d",
+      "archivo": "2a31cf095a32951b0e232c156b2ad92d.mp4",
+      "grupo_meta": "aprobado_afirmado",
+      "desacuerdos_campos": [
+        {
+          "campo": "producto_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "fondo_estatico",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "slideshow",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "zoom_artificial",
+          "openai": null,
+          "claude": true
+        }
+      ],
+      "n_desacuerdos": 7,
+      "openai_usage": {
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "frames_sent": 72,
+        "prompt_tokens": 38475,
+        "completion_tokens": 2098,
+        "total_tokens": 40573,
+        "usd_estimado": 0.00703,
+        "message_keys": [
+          "role",
+          "content",
+          "refusal",
+          "annotations"
+        ]
+      },
+      "claude_usage": {
+        "provider": "claude",
+        "model": "claude-sonnet-4-5",
+        "frames_sent": 72,
+        "prompt_tokens": 43973,
+        "completion_tokens": 2240,
+        "total_tokens": 46213,
+        "usd_estimado": 0.165519
+      }
+    },
+    {
+      "case_id": "3a9500ad9987404649a033d9ac05f386",
+      "archivo": "3a9500ad9987404649a033d9ac05f386.mp4",
+      "grupo_meta": "aprobado_afirmado",
+      "desacuerdos_campos": [
+        {
+          "campo": "persona_se_mueve",
+          "openai": null,
+          "claude": false
+        },
+        {
+          "campo": "producto_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "movimiento_real",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "solo_movimiento_camara",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "interaccion_persona_producto",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "slideshow",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "imagenes_repetidas",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "zoom_artificial",
+          "openai": false,
+          "claude": true
+        }
+      ],
+      "n_desacuerdos": 11,
+      "openai_usage": {
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "frames_sent": 72,
+        "prompt_tokens": 38475,
+        "completion_tokens": 2015,
+        "total_tokens": 40490,
+        "usd_estimado": 0.00698,
+        "message_keys": [
+          "role",
+          "content",
+          "refusal",
+          "annotations"
+        ]
+      },
+      "claude_usage": {
+        "provider": "claude",
+        "model": "claude-sonnet-4-5",
+        "frames_sent": 72,
+        "prompt_tokens": 43973,
+        "completion_tokens": 2231,
+        "total_tokens": 46204,
+        "usd_estimado": 0.165384
+      }
+    },
+    {
+      "case_id": "4f0e309c655ffa9ba4a9cdf82cb7572f",
+      "archivo": "4f0e309c655ffa9ba4a9cdf82cb7572f.mp4",
+      "grupo_meta": "aprobado_afirmado",
+      "desacuerdos_campos": [
+        {
+          "campo": "producto_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "fondo_estatico",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "slideshow",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "zoom_artificial",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "transiciones_simulan_movimiento",
+          "openai": false,
+          "claude": true
+        }
+      ],
+      "n_desacuerdos": 8,
+      "openai_usage": {
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "frames_sent": 69,
+        "prompt_tokens": 36903,
+        "completion_tokens": 1878,
+        "total_tokens": 38781,
+        "usd_estimado": 0.006662,
+        "message_keys": [
+          "role",
+          "content",
+          "refusal",
+          "annotations"
+        ]
+      },
+      "claude_usage": {
+        "provider": "claude",
+        "model": "claude-sonnet-4-5",
+        "frames_sent": 69,
+        "prompt_tokens": 42179,
+        "completion_tokens": 2047,
+        "total_tokens": 44226,
+        "usd_estimado": 0.157242
+      }
+    },
+    {
+      "case_id": "53753fd2a49429666ca9aa2e2ec68243",
+      "archivo": "53753fd2a49429666ca9aa2e2ec68243.mp4",
+      "grupo_meta": "aprobado_afirmado",
+      "desacuerdos_campos": [
+        {
+          "campo": "persona_real",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "producto_fisico",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "producto_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "fondo_estatico",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "slideshow",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "imagenes_repetidas",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "zoom_artificial",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "transiciones_simulan_movimiento",
+          "openai": null,
+          "claude": true
+        }
+      ],
+      "n_desacuerdos": 11,
+      "openai_usage": {
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "frames_sent": 68,
+        "prompt_tokens": 36379,
+        "completion_tokens": 1986,
+        "total_tokens": 38365,
+        "usd_estimado": 0.006648,
+        "message_keys": [
+          "role",
+          "content",
+          "refusal",
+          "annotations"
+        ]
+      },
+      "claude_usage": {
+        "provider": "claude",
+        "model": "claude-sonnet-4-5",
+        "frames_sent": 68,
+        "prompt_tokens": 41581,
+        "completion_tokens": 2852,
+        "total_tokens": 44433,
+        "usd_estimado": 0.167523
+      }
+    },
+    {
+      "case_id": "5c44baf3eb4e2b892d7ff78283529035",
+      "archivo": "5c44baf3eb4e2b892d7ff78283529035.mp4",
+      "grupo_meta": "aprobado_afirmado",
+      "desacuerdos_campos": [
+        {
+          "campo": "persona_real",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "producto_fisico",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "persona_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "producto_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "movimiento_real",
+          "openai": null,
+          "claude": false
+        },
+        {
+          "campo": "solo_movimiento_camara",
+          "openai": null,
+          "claude": false
+        },
+        {
+          "campo": "interaccion_persona_producto",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "slideshow",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "zoom_artificial",
+          "openai": null,
+          "claude": false
+        }
+      ],
+      "n_desacuerdos": 12,
+      "openai_usage": {
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "frames_sent": 72,
+        "prompt_tokens": 38475,
+        "completion_tokens": 2143,
+        "total_tokens": 40618,
+        "usd_estimado": 0.007057,
+        "message_keys": [
+          "role",
+          "content",
+          "refusal",
+          "annotations"
+        ]
+      },
+      "claude_usage": {
+        "provider": "claude",
+        "model": "claude-sonnet-4-5",
+        "frames_sent": 72,
+        "prompt_tokens": 43973,
+        "completion_tokens": 2087,
+        "total_tokens": 46060,
+        "usd_estimado": 0.163224
+      }
+    },
+    {
+      "case_id": "72fbd508152e6ecfa73a1754ae93a460",
+      "archivo": "72fbd508152e6ecfa73a1754ae93a460.mp4",
+      "grupo_meta": "aprobado_afirmado",
+      "desacuerdos_campos": [
+        {
+          "campo": "persona_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "solo_movimiento_camara",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fondo_estatico",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "slideshow",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "imagenes_repetidas",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "loops",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": false,
+          "claude": true
+        }
+      ],
+      "n_desacuerdos": 9,
+      "openai_usage": {
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "frames_sent": 55,
+        "prompt_tokens": 29520,
+        "completion_tokens": 1881,
+        "total_tokens": 31401,
+        "usd_estimado": 0.005557,
+        "message_keys": [
+          "role",
+          "content",
+          "refusal",
+          "annotations"
+        ]
+      },
+      "claude_usage": {
+        "provider": "claude",
+        "model": "claude-sonnet-4-5",
+        "frames_sent": 55,
+        "prompt_tokens": 33755,
+        "completion_tokens": 2358,
+        "total_tokens": 36113,
+        "usd_estimado": 0.136635
+      }
+    },
+    {
+      "case_id": "87133ec32c29bc3f47d4faa250f8fa65",
+      "archivo": "87133ec32c29bc3f47d4faa250f8fa65.mp4",
+      "grupo_meta": "aprobado_afirmado",
+      "desacuerdos_campos": [
+        {
+          "campo": "fondo_estatico",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "slideshow",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "zoom_artificial",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "transiciones_simulan_movimiento",
+          "openai": false,
+          "claude": true
+        }
+      ],
+      "n_desacuerdos": 6,
+      "openai_usage": {
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "frames_sent": 46,
+        "prompt_tokens": 24763,
+        "completion_tokens": 1650,
+        "total_tokens": 26413,
+        "usd_estimado": 0.004704,
+        "message_keys": [
+          "role",
+          "content",
+          "refusal",
+          "annotations"
+        ]
+      },
+      "claude_usage": {
+        "provider": "claude",
+        "model": "claude-sonnet-4-5",
+        "frames_sent": 46,
+        "prompt_tokens": 28325,
+        "completion_tokens": 2476,
+        "total_tokens": 30801,
+        "usd_estimado": 0.122115
+      }
+    },
+    {
+      "case_id": "87a92295413dc441eff85a33f4ef617f",
+      "archivo": "87a92295413dc441eff85a33f4ef617f.mp4",
+      "grupo_meta": "aprobado_afirmado",
+      "desacuerdos_campos": [
+        {
+          "campo": "producto_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "fondo_estatico",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "slideshow",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "imagenes_repetidas",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "zoom_artificial",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "transiciones_simulan_movimiento",
+          "openai": true,
+          "claude": false
+        }
+      ],
+      "n_desacuerdos": 9,
+      "openai_usage": {
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "frames_sent": 72,
+        "prompt_tokens": 52443,
+        "completion_tokens": 1985,
+        "total_tokens": 54428,
+        "usd_estimado": 0.009057,
+        "message_keys": [
+          "role",
+          "content",
+          "refusal",
+          "annotations"
+        ]
+      },
+      "claude_usage": {
+        "provider": "claude",
+        "model": "claude-sonnet-4-5",
+        "frames_sent": 72,
+        "prompt_tokens": 57581,
+        "completion_tokens": 2438,
+        "total_tokens": 60019,
+        "usd_estimado": 0.209313
+      }
+    },
+    {
+      "case_id": "bd5189595efff51ba386dc80bbdfa77f",
+      "archivo": "bd5189595efff51ba386dc80bbdfa77f.mp4",
+      "grupo_meta": "aprobado_afirmado",
+      "desacuerdos_campos": [
+        {
+          "campo": "persona_real",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "producto_fisico",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "persona_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "producto_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "movimiento_real",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "interaccion_persona_producto",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "fondo_estatico",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "slideshow",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "zoom_artificial",
+          "openai": null,
+          "claude": false
+        }
+      ],
+      "n_desacuerdos": 12,
+      "openai_usage": {
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "frames_sent": 72,
+        "prompt_tokens": 38475,
+        "completion_tokens": 1966,
+        "total_tokens": 40441,
+        "usd_estimado": 0.006951,
+        "message_keys": [
+          "role",
+          "content",
+          "refusal",
+          "annotations"
+        ]
+      },
+      "claude_usage": {
+        "provider": "claude",
+        "model": "claude-sonnet-4-5",
+        "frames_sent": 72,
+        "prompt_tokens": 43973,
+        "completion_tokens": 1898,
+        "total_tokens": 45871,
+        "usd_estimado": 0.160389
+      }
+    },
+    {
+      "case_id": "d4eef6fa831aa2136f10b5dd8275c15d",
+      "archivo": "d4eef6fa831aa2136f10b5dd8275c15d.mp4",
+      "grupo_meta": "aprobado_afirmado",
+      "desacuerdos_campos": [
+        {
+          "campo": "producto_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "slideshow",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "imagenes_repetidas",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "zoom_artificial",
+          "openai": null,
+          "claude": true
+        }
+      ],
+      "n_desacuerdos": 7,
+      "openai_usage": {
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "frames_sent": 72,
+        "prompt_tokens": 38475,
+        "completion_tokens": 2048,
+        "total_tokens": 40523,
+        "usd_estimado": 0.007,
+        "message_keys": [
+          "role",
+          "content",
+          "refusal",
+          "annotations"
+        ]
+      },
+      "claude_usage": {
+        "provider": "claude",
+        "model": "claude-sonnet-4-5",
+        "frames_sent": 72,
+        "prompt_tokens": 43973,
+        "completion_tokens": 2673,
+        "total_tokens": 46646,
+        "usd_estimado": 0.172014
+      }
+    },
+    {
+      "case_id": "e606325d753bff555d876f8610959e38",
+      "archivo": "e606325d753bff555d876f8610959e38.mp4",
+      "grupo_meta": "aprobado_afirmado",
+      "desacuerdos_campos": [
+        {
+          "campo": "persona_real",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "producto_fisico",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "producto_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "slideshow",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "zoom_artificial",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "transiciones_simulan_movimiento",
+          "openai": false,
+          "claude": true
+        }
+      ],
+      "n_desacuerdos": 9,
+      "openai_usage": {
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "frames_sent": 72,
+        "prompt_tokens": 38475,
+        "completion_tokens": 2148,
+        "total_tokens": 40623,
+        "usd_estimado": 0.00706,
+        "message_keys": [
+          "role",
+          "content",
+          "refusal",
+          "annotations"
+        ]
+      },
+      "claude_usage": {
+        "provider": "claude",
+        "model": "claude-sonnet-4-5",
+        "frames_sent": 72,
+        "prompt_tokens": 43973,
+        "completion_tokens": 2775,
+        "total_tokens": 46748,
+        "usd_estimado": 0.173544
+      }
+    },
+    {
+      "case_id": "e9a918652cbee53787952a2d76b94988",
+      "archivo": "e9a918652cbee53787952a2d76b94988.mp4",
+      "grupo_meta": "aprobado_afirmado",
+      "desacuerdos_campos": [
+        {
+          "campo": "producto_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "solo_movimiento_camara",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "slideshow",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": false,
+          "claude": true
+        }
+      ],
+      "n_desacuerdos": 6,
+      "openai_usage": {
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "frames_sent": 72,
+        "prompt_tokens": 38475,
+        "completion_tokens": 2061,
+        "total_tokens": 40536,
+        "usd_estimado": 0.007008,
+        "message_keys": [
+          "role",
+          "content",
+          "refusal",
+          "annotations"
+        ]
+      },
+      "claude_usage": {
+        "provider": "claude",
+        "model": "claude-sonnet-4-5",
+        "frames_sent": 72,
+        "prompt_tokens": 43973,
+        "completion_tokens": 2487,
+        "total_tokens": 46460,
+        "usd_estimado": 0.169224
+      }
+    },
+    {
+      "case_id": "7696010953292303637",
+      "archivo": "7696010953292303637.mp4",
+      "grupo_meta": "penalizado_afirmado",
+      "desacuerdos_campos": [
+        {
+          "campo": "imagenes_repetidas",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "loops",
+          "openai": false,
+          "claude": true
+        }
+      ],
+      "n_desacuerdos": 2,
+      "openai_usage": {
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "frames_sent": 61,
+        "prompt_tokens": 32686,
+        "completion_tokens": 1540,
+        "total_tokens": 34226,
+        "usd_estimado": 0.005827,
+        "message_keys": [
+          "role",
+          "content",
+          "refusal",
+          "annotations"
+        ]
+      },
+      "claude_usage": {
+        "provider": "claude",
+        "model": "claude-sonnet-4-5",
+        "frames_sent": 61,
+        "prompt_tokens": 37368,
+        "completion_tokens": 2180,
+        "total_tokens": 39548,
+        "usd_estimado": 0.144804
+      }
+    },
+    {
+      "case_id": "7694527491192540436",
+      "archivo": "7694527491192540436.mp4",
+      "grupo_meta": "penalizado_afirmado",
+      "desacuerdos_campos": [
+        {
+          "campo": "persona_real",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "producto_fisico",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "persona_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "producto_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "movimiento_real",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "solo_movimiento_camara",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "interaccion_persona_producto",
+          "openai": true,
+          "claude": null
+        },
+        {
+          "campo": "fondo_estatico",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "slideshow",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "loops",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "zoom_artificial",
+          "openai": false,
+          "claude": true
+        }
+      ],
+      "n_desacuerdos": 14,
+      "openai_usage": {
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "frames_sent": 65,
+        "prompt_tokens": 34782,
+        "completion_tokens": 1668,
+        "total_tokens": 36450,
+        "usd_estimado": 0.006218,
+        "message_keys": [
+          "role",
+          "content",
+          "refusal",
+          "annotations"
+        ]
+      },
+      "claude_usage": {
+        "provider": "claude",
+        "model": "claude-sonnet-4-5",
+        "frames_sent": 65,
+        "prompt_tokens": 39760,
+        "completion_tokens": 2547,
+        "total_tokens": 42307,
+        "usd_estimado": 0.157485
+      }
+    },
+    {
+      "case_id": "7688988842359049492",
+      "archivo": "7688988842359049492.mp4",
+      "grupo_meta": "penalizado_afirmado",
+      "desacuerdos_campos": [
+        {
+          "campo": "persona_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "producto_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "movimiento_real",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "solo_movimiento_camara",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "interaccion_persona_producto",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "fondo_estatico",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "slideshow",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "zoom_artificial",
+          "openai": false,
+          "claude": true
+        }
+      ],
+      "n_desacuerdos": 11,
+      "openai_usage": {
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "frames_sent": 72,
+        "prompt_tokens": 38475,
+        "completion_tokens": 2089,
+        "total_tokens": 40564,
+        "usd_estimado": 0.007025,
+        "message_keys": [
+          "role",
+          "content",
+          "refusal",
+          "annotations"
+        ]
+      },
+      "claude_usage": {
+        "provider": "claude",
+        "model": "claude-sonnet-4-5",
+        "frames_sent": 72,
+        "prompt_tokens": 43973,
+        "completion_tokens": 2868,
+        "total_tokens": 46841,
+        "usd_estimado": 0.174939
+      }
+    },
+    {
+      "case_id": "7687468644309208341",
+      "archivo": "7687468644309208341.mp4",
+      "grupo_meta": "penalizado_afirmado",
+      "desacuerdos_campos": [
+        {
+          "campo": "producto_fisico",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "producto_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "movimiento_real",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "solo_movimiento_camara",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "slideshow",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "imagenes_repetidas",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "zoom_artificial",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "transiciones_simulan_movimiento",
+          "openai": false,
+          "claude": true
+        }
+      ],
+      "n_desacuerdos": 11,
+      "openai_usage": {
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "frames_sent": 72,
+        "prompt_tokens": 38475,
+        "completion_tokens": 1937,
+        "total_tokens": 40412,
+        "usd_estimado": 0.006933,
+        "message_keys": [
+          "role",
+          "content",
+          "refusal",
+          "annotations"
+        ]
+      },
+      "claude_usage": {
+        "provider": "claude",
+        "model": "claude-sonnet-4-5",
+        "frames_sent": 72,
+        "prompt_tokens": 43973,
+        "completion_tokens": 2344,
+        "total_tokens": 46317,
+        "usd_estimado": 0.167079
+      }
+    },
+    {
+      "case_id": "7684497442854718740",
+      "archivo": "7684497442854718740.mp4",
+      "grupo_meta": "penalizado_afirmado",
+      "desacuerdos_campos": [
+        {
+          "campo": "persona_real",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "producto_fisico",
+          "openai": null,
+          "claude": true
+        },
+        {
+          "campo": "persona_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "producto_se_mueve",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "movimiento_real",
+          "openai": true,
+          "claude": false
+        },
+        {
+          "campo": "solo_movimiento_camara",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "usa_fotografias",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "slideshow",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "imagenes_repetidas",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "congelamientos_prolongados",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "fotos_pantalla_completa",
+          "openai": false,
+          "claude": true
+        },
+        {
+          "campo": "zoom_artificial",
+          "openai": false,
+          "claude": true
+        }
+      ],
+      "n_desacuerdos": 12,
+      "openai_usage": {
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "frames_sent": 72,
+        "prompt_tokens": 38475,
+        "completion_tokens": 2012,
+        "total_tokens": 40487,
+        "usd_estimado": 0.006978,
+        "message_keys": [
+          "role",
+          "content",
+          "refusal",
+          "annotations"
+        ]
+      },
+      "claude_usage": {
+        "provider": "claude",
+        "model": "claude-sonnet-4-5",
+        "frames_sent": 72,
+        "prompt_tokens": 43973,
+        "completion_tokens": 2769,
+        "total_tokens": 46742,
+        "usd_estimado": 0.173454
+      }
+    }
+  ],
+  "nota": "Desacuerdos OpenAI vs Claude sobre los mismos fotogramas. No se declara un proveedor ganador sin estas métricas.",
+  "ganador": null
+}

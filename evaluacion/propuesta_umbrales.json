@@ -1,0 +1,10 @@
+{
+  "detector_version": "2.0.0",
+  "semilla": 20261022,
+  "aplicado_a_produccion": false,
+  "nota": "Moda de las reglas elegidas en los pliegues de entrenamiento. No sustituye los umbrales guardados en Ajustes.",
+  "alerta_sombra_si": "presentacion, o tramo_quieto_max_s >= umbral, o proporcion_baja_variacion >= umbral. No es una probabilidad de sanción.",
+  "tramo_quieto_max_s": 1.6,
+  "proporcion_baja_variacion": 0.35,
+  "origen": "Moda de las reglas elegidas en los pliegues de entrenamiento. No sustituye los umbrales guardados en Ajustes."
+}

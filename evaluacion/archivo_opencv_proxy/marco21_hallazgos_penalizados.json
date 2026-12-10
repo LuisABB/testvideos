@@ -1,0 +1,600 @@
+{
+  "version_experimental": "2.1.0-exp",
+  "fase": "A",
+  "nota": "Solo los 5 MP4 disponibles. Los 2 sin fuente no se analizan.",
+  "resultados": [
+    {
+      "id_tiktok": "7696010953292303637",
+      "estado": "analizado",
+      "analisis": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "case_id": "7696010953292303637",
+        "archivo": "7696010953292303637.mp4",
+        "ruta": "/home/luis/Documentos/testvideos/FALSE/False/7696010953292303637.mp4",
+        "asserted_group_meta": "penalizado_afirmado",
+        "modo_analisis": "opencv_proxy",
+        "proveedor_status": {
+          "available": false,
+          "provider": "none",
+          "detail": "AI_PROVIDER=none. Se usará el proxy OpenCV local (no multimodal)."
+        },
+        "frames_index": "data/experimental/frames/7696010953292303637/index.json",
+        "n_frames": 55,
+        "duration_s": 15.067,
+        "motion_summary": {
+          "real_motion_s": 14.232,
+          "low_variation_s": 0,
+          "longest_low_variation_s": 0.0,
+          "cut_count": 4,
+          "slideshow": false,
+          "loop": true,
+          "risk_score": 31.3,
+          "technical_severity_peak": 31.3,
+          "category": "revisar"
+        },
+        "findings_motion": [
+          {
+            "type": "loop",
+            "start_s": 7.095,
+            "end_s": 8.347,
+            "title": "Secuencia visual repetida"
+          }
+        ],
+        "loop_observation": {
+          "start_s": 7.095,
+          "end_s": 8.347,
+          "duration_s": 1.252,
+          "period_s": 0.626,
+          "mean_hamming": 1.667,
+          "entra_en_hallazgo": true,
+          "motivo_si_no_entra": ""
+        },
+        "features": {
+          "persona_se_mueve": null,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "fondo_estatico": false,
+          "congelamientos_prolongados": false,
+          "usa_fotografias": false,
+          "slideshow": false,
+          "loops": true,
+          "solo_movimiento_camara": null,
+          "interaccion_persona_producto": null,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "movimiento_artificial": true,
+          "imagenes_repetidas": true,
+          "duracion_dinamica_s": 14.232,
+          "proporcion_dinamica": 0.9446,
+          "tramo_quieto_max_s": 0.0,
+          "riesgo_tecnico": 31.3,
+          "gravedad_tecnica": 31.3,
+          "confianza_global": 0.55,
+          "hallazgos": [
+            {
+              "timestamp_inicio": 7.095,
+              "timestamp_fin": 8.347,
+              "duracion_s": 1.252,
+              "descripcion_visual": "Secuencia visual repetida",
+              "caracteristica": "loop",
+              "nivel_confianza": 0.6,
+              "evidencia": "medición OpenCV local; no es un dictamen de TikTok",
+              "relacion_still_frame": "hipótesis experimental a partir de baja variación o bucle"
+            }
+          ]
+        },
+        "multimodal_raw": {
+          "proveedor": "opencv_proxy",
+          "persona_real": null,
+          "producto_fisico": null,
+          "persona_se_mueve": null,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "movimiento_artificial": true,
+          "solo_movimiento_camara": null,
+          "fondo_estatico": false,
+          "usa_fotografias": false,
+          "slideshow": false,
+          "imagenes_repetidas": true,
+          "loops": true,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "interaccion_persona_producto": null,
+          "duracion_dinamica_s": 14.232,
+          "proporcion_dinamica": 0.9446,
+          "tramo_quieto_max_s": 0.0,
+          "riesgo_tecnico": 31.3,
+          "gravedad_tecnica": 31.3,
+          "hallazgos": [
+            {
+              "timestamp_inicio": 7.095,
+              "timestamp_fin": 8.347,
+              "duracion_s": 1.252,
+              "descripcion_visual": "Secuencia visual repetida",
+              "caracteristica": "loop",
+              "nivel_confianza": 0.6,
+              "evidencia": "medición OpenCV local; no es un dictamen de TikTok",
+              "relacion_still_frame": "hipótesis experimental a partir de baja variación o bucle"
+            }
+          ],
+          "nota": "Proxy local OpenCV para reproducibilidad sin API. No sustituye el análisis multimodal y no afirma una infracción."
+        },
+        "usage": null,
+        "nota_ceguera": "El proveedor no recibió carpeta TRUE/FALSE ni resultado TikTok. asserted_group_meta solo se usa en agregados posteriores."
+      }
+    },
+    {
+      "id_tiktok": "7694527491192540436",
+      "estado": "analizado",
+      "analisis": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "case_id": "7694527491192540436",
+        "archivo": "7694527491192540436.mp4",
+        "ruta": "/home/luis/Documentos/testvideos/FALSE/False/7694527491192540436.mp4",
+        "asserted_group_meta": "penalizado_afirmado",
+        "modo_analisis": "opencv_proxy",
+        "proveedor_status": {
+          "available": false,
+          "provider": "none",
+          "detail": "AI_PROVIDER=none. Se usará el proxy OpenCV local (no multimodal)."
+        },
+        "frames_index": "data/experimental/frames/7694527491192540436/index.json",
+        "n_frames": 59,
+        "duration_s": 15.033,
+        "motion_summary": {
+          "real_motion_s": 13.833,
+          "low_variation_s": 0,
+          "longest_low_variation_s": 0.0,
+          "cut_count": 6,
+          "slideshow": false,
+          "loop": true,
+          "risk_score": 55.0,
+          "technical_severity_peak": 55.0,
+          "category": "revisar"
+        },
+        "findings_motion": [
+          {
+            "type": "loop",
+            "start_s": 12.4,
+            "end_s": 14.6,
+            "title": "Secuencia visual repetida"
+          }
+        ],
+        "loop_observation": {
+          "start_s": 12.4,
+          "end_s": 14.6,
+          "duration_s": 2.2,
+          "period_s": 0.6,
+          "mean_hamming": 1.091,
+          "entra_en_hallazgo": true,
+          "motivo_si_no_entra": ""
+        },
+        "features": {
+          "persona_se_mueve": null,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "fondo_estatico": false,
+          "congelamientos_prolongados": false,
+          "usa_fotografias": false,
+          "slideshow": false,
+          "loops": true,
+          "solo_movimiento_camara": null,
+          "interaccion_persona_producto": null,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "movimiento_artificial": true,
+          "imagenes_repetidas": true,
+          "duracion_dinamica_s": 13.833,
+          "proporcion_dinamica": 0.9202,
+          "tramo_quieto_max_s": 0.0,
+          "riesgo_tecnico": 55.0,
+          "gravedad_tecnica": 55.0,
+          "confianza_global": 0.55,
+          "hallazgos": [
+            {
+              "timestamp_inicio": 12.4,
+              "timestamp_fin": 14.6,
+              "duracion_s": 2.2,
+              "descripcion_visual": "Secuencia visual repetida",
+              "caracteristica": "loop",
+              "nivel_confianza": 0.6,
+              "evidencia": "medición OpenCV local; no es un dictamen de TikTok",
+              "relacion_still_frame": "hipótesis experimental a partir de baja variación o bucle"
+            }
+          ]
+        },
+        "multimodal_raw": {
+          "proveedor": "opencv_proxy",
+          "persona_real": null,
+          "producto_fisico": null,
+          "persona_se_mueve": null,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "movimiento_artificial": true,
+          "solo_movimiento_camara": null,
+          "fondo_estatico": false,
+          "usa_fotografias": false,
+          "slideshow": false,
+          "imagenes_repetidas": true,
+          "loops": true,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "interaccion_persona_producto": null,
+          "duracion_dinamica_s": 13.833,
+          "proporcion_dinamica": 0.9202,
+          "tramo_quieto_max_s": 0.0,
+          "riesgo_tecnico": 55.0,
+          "gravedad_tecnica": 55.0,
+          "hallazgos": [
+            {
+              "timestamp_inicio": 12.4,
+              "timestamp_fin": 14.6,
+              "duracion_s": 2.2,
+              "descripcion_visual": "Secuencia visual repetida",
+              "caracteristica": "loop",
+              "nivel_confianza": 0.6,
+              "evidencia": "medición OpenCV local; no es un dictamen de TikTok",
+              "relacion_still_frame": "hipótesis experimental a partir de baja variación o bucle"
+            }
+          ],
+          "nota": "Proxy local OpenCV para reproducibilidad sin API. No sustituye el análisis multimodal y no afirma una infracción."
+        },
+        "usage": null,
+        "nota_ceguera": "El proveedor no recibió carpeta TRUE/FALSE ni resultado TikTok. asserted_group_meta solo se usa en agregados posteriores."
+      }
+    },
+    {
+      "id_tiktok": "7694173201353510165",
+      "estado": "sin_video_fuente",
+      "analisis": null
+    },
+    {
+      "id_tiktok": "7693796420020620564",
+      "estado": "sin_video_fuente",
+      "analisis": null
+    },
+    {
+      "id_tiktok": "7688988842359049492",
+      "estado": "analizado",
+      "analisis": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "case_id": "7688988842359049492",
+        "archivo": "7688988842359049492.mp4",
+        "ruta": "/home/luis/Documentos/testvideos/FALSE/False/7688988842359049492.mp4",
+        "asserted_group_meta": "penalizado_afirmado",
+        "modo_analisis": "opencv_proxy",
+        "proveedor_status": {
+          "available": false,
+          "provider": "none",
+          "detail": "AI_PROVIDER=none. Se usará el proxy OpenCV local (no multimodal)."
+        },
+        "frames_index": "data/experimental/frames/7688988842359049492/index.json",
+        "n_frames": 87,
+        "duration_s": 15.067,
+        "motion_summary": {
+          "real_motion_s": 11.895,
+          "low_variation_s": 0,
+          "longest_low_variation_s": 0.0,
+          "cut_count": 8,
+          "slideshow": false,
+          "loop": true,
+          "risk_score": 5.0,
+          "technical_severity_peak": 0.0,
+          "category": "sin_alertas_importantes"
+        },
+        "findings_motion": [],
+        "loop_observation": {
+          "start_s": 1.461,
+          "end_s": 2.295,
+          "duration_s": 0.835,
+          "period_s": 0.626,
+          "mean_hamming": 1.25,
+          "entra_en_hallazgo": false,
+          "motivo_si_no_entra": "La duración 0.835 s es menor que min_finding_s (1.2 s). El riesgo de producción no usa este intervalo como hallazgo."
+        },
+        "features": {
+          "persona_se_mueve": null,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "fondo_estatico": false,
+          "congelamientos_prolongados": false,
+          "usa_fotografias": false,
+          "slideshow": false,
+          "loops": true,
+          "solo_movimiento_camara": null,
+          "interaccion_persona_producto": null,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "movimiento_artificial": true,
+          "imagenes_repetidas": true,
+          "duracion_dinamica_s": 11.895,
+          "proporcion_dinamica": 0.7895,
+          "tramo_quieto_max_s": 0.0,
+          "riesgo_tecnico": 5.0,
+          "gravedad_tecnica": 0.0,
+          "confianza_global": 0.55,
+          "hallazgos": []
+        },
+        "multimodal_raw": {
+          "proveedor": "opencv_proxy",
+          "persona_real": null,
+          "producto_fisico": null,
+          "persona_se_mueve": null,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "movimiento_artificial": true,
+          "solo_movimiento_camara": null,
+          "fondo_estatico": false,
+          "usa_fotografias": false,
+          "slideshow": false,
+          "imagenes_repetidas": true,
+          "loops": true,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "interaccion_persona_producto": null,
+          "duracion_dinamica_s": 11.895,
+          "proporcion_dinamica": 0.7895,
+          "tramo_quieto_max_s": 0.0,
+          "riesgo_tecnico": 5.0,
+          "gravedad_tecnica": 0.0,
+          "hallazgos": [],
+          "nota": "Proxy local OpenCV para reproducibilidad sin API. No sustituye el análisis multimodal y no afirma una infracción."
+        },
+        "usage": null,
+        "nota_ceguera": "El proveedor no recibió carpeta TRUE/FALSE ni resultado TikTok. asserted_group_meta solo se usa en agregados posteriores."
+      }
+    },
+    {
+      "id_tiktok": "7687468644309208341",
+      "estado": "analizado",
+      "analisis": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "case_id": "7687468644309208341",
+        "archivo": "7687468644309208341.mp4",
+        "ruta": "/home/luis/Documentos/testvideos/FALSE/False/7687468644309208341.mp4",
+        "asserted_group_meta": "penalizado_afirmado",
+        "modo_analisis": "opencv_proxy",
+        "proveedor_status": {
+          "available": false,
+          "provider": "none",
+          "detail": "AI_PROVIDER=none. Se usará el proxy OpenCV local (no multimodal)."
+        },
+        "frames_index": "data/experimental/frames/7687468644309208341/index.json",
+        "n_frames": 74,
+        "duration_s": 15.067,
+        "motion_summary": {
+          "real_motion_s": 12.729,
+          "low_variation_s": 0,
+          "longest_low_variation_s": 0.0,
+          "cut_count": 8,
+          "slideshow": false,
+          "loop": true,
+          "risk_score": 52.17,
+          "technical_severity_peak": 52.17,
+          "category": "revisar"
+        },
+        "findings_motion": [
+          {
+            "type": "loop",
+            "start_s": 12.312,
+            "end_s": 14.399,
+            "title": "Secuencia visual repetida"
+          }
+        ],
+        "loop_observation": {
+          "start_s": 12.312,
+          "end_s": 14.399,
+          "duration_s": 2.087,
+          "period_s": 0.626,
+          "mean_hamming": 1.9,
+          "entra_en_hallazgo": true,
+          "motivo_si_no_entra": ""
+        },
+        "features": {
+          "persona_se_mueve": null,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "fondo_estatico": false,
+          "congelamientos_prolongados": false,
+          "usa_fotografias": false,
+          "slideshow": false,
+          "loops": true,
+          "solo_movimiento_camara": null,
+          "interaccion_persona_producto": null,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "movimiento_artificial": true,
+          "imagenes_repetidas": true,
+          "duracion_dinamica_s": 12.729,
+          "proporcion_dinamica": 0.8448,
+          "tramo_quieto_max_s": 0.0,
+          "riesgo_tecnico": 52.17,
+          "gravedad_tecnica": 52.17,
+          "confianza_global": 0.55,
+          "hallazgos": [
+            {
+              "timestamp_inicio": 12.312,
+              "timestamp_fin": 14.399,
+              "duracion_s": 2.087,
+              "descripcion_visual": "Secuencia visual repetida",
+              "caracteristica": "loop",
+              "nivel_confianza": 0.6,
+              "evidencia": "medición OpenCV local; no es un dictamen de TikTok",
+              "relacion_still_frame": "hipótesis experimental a partir de baja variación o bucle"
+            }
+          ]
+        },
+        "multimodal_raw": {
+          "proveedor": "opencv_proxy",
+          "persona_real": null,
+          "producto_fisico": null,
+          "persona_se_mueve": null,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "movimiento_artificial": true,
+          "solo_movimiento_camara": null,
+          "fondo_estatico": false,
+          "usa_fotografias": false,
+          "slideshow": false,
+          "imagenes_repetidas": true,
+          "loops": true,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "interaccion_persona_producto": null,
+          "duracion_dinamica_s": 12.729,
+          "proporcion_dinamica": 0.8448,
+          "tramo_quieto_max_s": 0.0,
+          "riesgo_tecnico": 52.17,
+          "gravedad_tecnica": 52.17,
+          "hallazgos": [
+            {
+              "timestamp_inicio": 12.312,
+              "timestamp_fin": 14.399,
+              "duracion_s": 2.087,
+              "descripcion_visual": "Secuencia visual repetida",
+              "caracteristica": "loop",
+              "nivel_confianza": 0.6,
+              "evidencia": "medición OpenCV local; no es un dictamen de TikTok",
+              "relacion_still_frame": "hipótesis experimental a partir de baja variación o bucle"
+            }
+          ],
+          "nota": "Proxy local OpenCV para reproducibilidad sin API. No sustituye el análisis multimodal y no afirma una infracción."
+        },
+        "usage": null,
+        "nota_ceguera": "El proveedor no recibió carpeta TRUE/FALSE ni resultado TikTok. asserted_group_meta solo se usa en agregados posteriores."
+      }
+    },
+    {
+      "id_tiktok": "7684497442854718740",
+      "estado": "analizado",
+      "analisis": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "case_id": "7684497442854718740",
+        "archivo": "7684497442854718740.mp4",
+        "ruta": "/home/luis/Documentos/testvideos/FALSE/False/7684497442854718740.mp4",
+        "asserted_group_meta": "penalizado_afirmado",
+        "modo_analisis": "opencv_proxy",
+        "proveedor_status": {
+          "available": false,
+          "provider": "none",
+          "detail": "AI_PROVIDER=none. Se usará el proxy OpenCV local (no multimodal)."
+        },
+        "frames_index": "data/experimental/frames/7684497442854718740/index.json",
+        "n_frames": 87,
+        "duration_s": 15.067,
+        "motion_summary": {
+          "real_motion_s": 10.643,
+          "low_variation_s": 1.669,
+          "longest_low_variation_s": 1.669,
+          "cut_count": 8,
+          "slideshow": false,
+          "loop": false,
+          "risk_score": 41.74,
+          "technical_severity_peak": 41.74,
+          "category": "revisar"
+        },
+        "findings_motion": [
+          {
+            "type": "end_card",
+            "start_s": 12.521,
+            "end_s": 14.19,
+            "title": "Posible pantalla final estática"
+          }
+        ],
+        "loop_observation": null,
+        "features": {
+          "persona_se_mueve": null,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "fondo_estatico": true,
+          "congelamientos_prolongados": true,
+          "usa_fotografias": true,
+          "slideshow": false,
+          "loops": false,
+          "solo_movimiento_camara": null,
+          "interaccion_persona_producto": null,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "movimiento_artificial": false,
+          "imagenes_repetidas": false,
+          "duracion_dinamica_s": 10.643,
+          "proporcion_dinamica": 0.7064,
+          "tramo_quieto_max_s": 1.669,
+          "riesgo_tecnico": 41.74,
+          "gravedad_tecnica": 41.74,
+          "confianza_global": 0.55,
+          "hallazgos": [
+            {
+              "timestamp_inicio": 12.521,
+              "timestamp_fin": 14.19,
+              "duracion_s": 1.669,
+              "descripcion_visual": "Posible pantalla final estática",
+              "caracteristica": "end_card",
+              "nivel_confianza": 0.6,
+              "evidencia": "medición OpenCV local; no es un dictamen de TikTok",
+              "relacion_still_frame": "hipótesis experimental a partir de baja variación o bucle"
+            }
+          ]
+        },
+        "multimodal_raw": {
+          "proveedor": "opencv_proxy",
+          "persona_real": null,
+          "producto_fisico": null,
+          "persona_se_mueve": null,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "movimiento_artificial": false,
+          "solo_movimiento_camara": null,
+          "fondo_estatico": true,
+          "usa_fotografias": true,
+          "slideshow": false,
+          "imagenes_repetidas": false,
+          "loops": false,
+          "congelamientos_prolongados": true,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "interaccion_persona_producto": null,
+          "duracion_dinamica_s": 10.643,
+          "proporcion_dinamica": 0.7064,
+          "tramo_quieto_max_s": 1.669,
+          "riesgo_tecnico": 41.74,
+          "gravedad_tecnica": 41.74,
+          "hallazgos": [
+            {
+              "timestamp_inicio": 12.521,
+              "timestamp_fin": 14.19,
+              "duracion_s": 1.669,
+              "descripcion_visual": "Posible pantalla final estática",
+              "caracteristica": "end_card",
+              "nivel_confianza": 0.6,
+              "evidencia": "medición OpenCV local; no es un dictamen de TikTok",
+              "relacion_still_frame": "hipótesis experimental a partir de baja variación o bucle"
+            }
+          ],
+          "nota": "Proxy local OpenCV para reproducibilidad sin API. No sustituye el análisis multimodal y no afirma una infracción."
+        },
+        "usage": null,
+        "nota_ceguera": "El proveedor no recibió carpeta TRUE/FALSE ni resultado TikTok. asserted_group_meta solo se usa en agregados posteriores."
+      }
+    }
+  ]
+}

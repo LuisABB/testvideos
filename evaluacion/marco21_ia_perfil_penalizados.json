@@ -1,0 +1,1672 @@
+{
+  "version_experimental": "2.1.0-exp",
+  "fase": 2,
+  "proveedor": "openai",
+  "nota": "5 FALSE disponibles con el mismo OpenAI/prompt/schema. 2 sin fuente = N/A.",
+  "perfil_grupo": {
+    "n": 5,
+    "tasas_booleanas": {
+      "persona_real": {
+        "n": 3,
+        "tasa": 0.6667
+      },
+      "producto_fisico": {
+        "n": 2,
+        "tasa": 1.0
+      },
+      "persona_se_mueve": {
+        "n": 5,
+        "tasa": 0.8
+      },
+      "producto_se_mueve": {
+        "n": 5,
+        "tasa": 1.0
+      },
+      "movimiento_real": {
+        "n": 5,
+        "tasa": 1.0
+      },
+      "movimiento_artificial": {
+        "n": 5,
+        "tasa": 1.0
+      },
+      "solo_movimiento_camara": {
+        "n": 5,
+        "tasa": 0.0
+      },
+      "interaccion_persona_producto": {
+        "n": 5,
+        "tasa": 0.8
+      },
+      "fondo_estatico": {
+        "n": 5,
+        "tasa": 0.4
+      },
+      "fondo_cambia": {
+        "n": 5,
+        "tasa": 1.0
+      },
+      "usa_fotografias": {
+        "n": 4,
+        "tasa": 0.0
+      },
+      "slideshow": {
+        "n": 4,
+        "tasa": 0.0
+      },
+      "imagenes_repetidas": {
+        "n": 4,
+        "tasa": 0.0
+      },
+      "loops": {
+        "n": 5,
+        "tasa": 0.0
+      },
+      "congelamientos_prolongados": {
+        "n": 5,
+        "tasa": 0.0
+      },
+      "fotos_pantalla_completa": {
+        "n": 4,
+        "tasa": 0.0
+      },
+      "zoom_artificial": {
+        "n": 4,
+        "tasa": 0.0
+      },
+      "transiciones_simulan_movimiento": {
+        "n": 5,
+        "tasa": 0.2
+      }
+    },
+    "medias": {
+      "tramo_quieto_max_s": {
+        "n": 5,
+        "media": 0.3338
+      },
+      "duracion_dinamica_s": {
+        "n": 5,
+        "media": 12.6664
+      },
+      "proporcion_dinamica": {
+        "n": 5,
+        "media": 0.8411
+      },
+      "duracion_estaticos_total_s": {
+        "n": 0,
+        "media": null
+      }
+    },
+    "caracteristicas_recurrentes_conteo": {
+      "Primeros planos de esferas y brazaletes metálicos entre 0.000 y 10.000 s.": 1,
+      "Fondos oscuros y reflejos de estudio entre 0.000 y 15.017 s.": 1,
+      "Variantes de color del reloj entre 3.756 y 14.500 s.": 1,
+      "Esferas redondas con números romanos y caja dorada (1.7–15.0 s).": 1,
+      "Fondos cálidos, flores y superficies con aspecto de mármol (1.7–15.0 s).": 1,
+      "Variantes de correa y esfera en distintos colores (1.7–3.8 s y 12.4–15.0 s).": 1,
+      "Cambios suaves de encuadre en planos de producto; no se puede determinar si se realizaron con cámara o digitalmente (1.7–10.0 s).": 1,
+      "Planos cercanos de esferas con números romanos y brazaletes metálicos (0.000–10.121 s).": 1,
+      "Vistas frontales centradas de distintas variantes del reloj (1.461–2.500 s, 5.217–6.052 s y 8.243–9.182 s).": 1,
+      "Cambios de encuadre graduales; no puede determinarse si son zoom digital o movimiento de cámara (1.461–2.500 s y 3.965–5.112 s).": 1,
+      "Los fotogramas disponibles no permiten confirmar que las vistas de producto procedan de fotografías fijas (0.000–12.738 s).": 1,
+      "Relojes con esfera floral y caja de tono dorado (0.000–14.500 s).": 1,
+      "Composiciones con flores y telas decorativas (0.000–1.000 s; 5.500–14.500 s).": 1,
+      "Variantes de correa y esfera en distintos colores (1.000–2.295 s; 7.095–14.500 s).": 1,
+      "Encuadres de producto sin personas visibles (0.000–15.000 s).": 1,
+      "Relojes de brazalete metálico y esferas claras u oscuras (0.000–12.207 s).": 1,
+      "Fondos oscuros y superficies reflectantes en planos de producto (1.252–2.295 s; 9.287–12.207 s).": 1,
+      "Encuadres cercanos y cambios graduales de escala o ángulo (1.252–2.295 s; 7.500–8.347 s).": 1,
+      "Cortes entre composiciones de producto y fundido final hacia la marca (2.295–2.500 s; 12.207–12.500 s).": 1
+    }
+  },
+  "resultados": [
+    {
+      "id_tiktok": "7696010953292303637",
+      "estado": "analizado",
+      "segmentos_problematicos": [],
+      "analisis": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "investigacion": "ia_multimodal",
+        "case_id": "7696010953292303637",
+        "archivo": "7696010953292303637.mp4",
+        "ruta": "/home/luis/Documentos/testvideos/FALSE/False/7696010953292303637.mp4",
+        "asserted_group_meta": "penalizado_afirmado",
+        "modo_analisis": "openai",
+        "proveedor": "openai",
+        "proveedor_status": {
+          "available": true,
+          "provider": "openai"
+        },
+        "frames_index": "data/experimental/frames/7696010953292303637/index.json",
+        "n_frames": 55,
+        "duration_s": 15.067,
+        "motion_summary": {
+          "real_motion_s": 14.232,
+          "low_variation_s": 0,
+          "longest_low_variation_s": 0.0,
+          "cut_count": 4,
+          "slideshow": false,
+          "loop": true,
+          "risk_score": 31.3,
+          "technical_severity_peak": 31.3,
+          "category": "revisar"
+        },
+        "findings_motion": [
+          {
+            "type": "loop",
+            "start_s": 7.095,
+            "end_s": 8.347,
+            "title": "Secuencia visual repetida"
+          }
+        ],
+        "loop_observation": {
+          "start_s": 7.095,
+          "end_s": 8.347,
+          "duration_s": 1.252,
+          "period_s": 0.626,
+          "mean_hamming": 1.667,
+          "entra_en_hallazgo": true,
+          "motivo_si_no_entra": ""
+        },
+        "features": {
+          "persona_real": true,
+          "producto_fisico": true,
+          "persona_se_mueve": true,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "movimiento_artificial": true,
+          "solo_movimiento_camara": false,
+          "interaccion_persona_producto": true,
+          "fondo_estatico": false,
+          "fondo_cambia": true,
+          "usa_fotografias": false,
+          "slideshow": false,
+          "imagenes_repetidas": false,
+          "loops": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "presentacion_reloj": "Primeros planos de varias versiones del reloj, sobre soportes y en una muñeca; al final aparecen alineados.",
+          "movimiento_humano_nivel": "medio",
+          "movimiento_producto_nivel": "medio",
+          "tipo_transiciones": "mixta",
+          "segmentos_fotografia_count": null,
+          "duracion_estaticos_total_s": null,
+          "caracteristicas_recurrentes": [
+            "Primeros planos de esferas y brazaletes metálicos entre 0.000 y 10.000 s.",
+            "Fondos oscuros y reflejos de estudio entre 0.000 y 15.017 s.",
+            "Variantes de color del reloj entre 3.756 y 14.500 s."
+          ],
+          "duracion_dinamica_s": 14.232,
+          "proporcion_dinamica": 0.9446,
+          "tramo_quieto_max_s": 0.0,
+          "riesgo_tecnico": 31.3,
+          "gravedad_tecnica": 31.3,
+          "confianza_global": 0.84,
+          "hallazgos": [
+            {
+              "timestamp_inicio": 0.0,
+              "timestamp_fin": 1.357,
+              "duracion_s": 1.357,
+              "descripcion_visual": "Reloj azul y de tono oro rosado apoyado sobre superficies oscuras; aumenta su tamaño en el encuadre.",
+              "caracteristica": "Acercamiento",
+              "nivel_confianza": 0.95,
+              "evidencia": "La esfera y el brazalete ocupan más espacio a 1.357 s que a 0.000 s.",
+              "relacion_still_frame": "No se puede determinar si el acercamiento es óptico o digital ni confirmar una fotografía de origen."
+            },
+            {
+              "timestamp_inicio": 1.357,
+              "timestamp_fin": 3.652,
+              "duracion_s": 2.295,
+              "descripcion_visual": "Cambio de plano a una muñeca con el reloj azul; la muñeca gira y deja ver la esfera.",
+              "caracteristica": "Corte y movimiento humano",
+              "nivel_confianza": 0.98,
+              "evidencia": "A 1.461 s se ve principalmente el cierre; a 2.500 s se ve la esfera de frente.",
+              "relacion_still_frame": "Los cambios de orientación entre fotogramas son compatibles con movimiento real."
+            },
+            {
+              "timestamp_inicio": 3.652,
+              "timestamp_fin": 5.634,
+              "duracion_s": 1.982,
+              "descripcion_visual": "Cambio a un reloj negro sobre un soporte; su ángulo cambia gradualmente.",
+              "caracteristica": "Corte y giro aparente del producto",
+              "nivel_confianza": 0.93,
+              "evidencia": "Entre 3.756 y 5.634 s la esfera pasa de una vista oblicua a una más frontal.",
+              "relacion_still_frame": "El cambio de perspectiva sugiere movimiento físico, posiblemente del soporte; no se confirma el mecanismo."
+            },
+            {
+              "timestamp_inicio": 5.634,
+              "timestamp_fin": 7.0,
+              "duracion_s": 1.366,
+              "descripcion_visual": "Cambio a un reloj plateado de esfera azul en una muñeca, con variaciones leves de posición.",
+              "caracteristica": "Corte e interacción persona-producto",
+              "nivel_confianza": 0.96,
+              "evidencia": "El reloj aparece sujeto a la muñeca desde 5.739 s y cambia ligeramente de encuadre hasta 7.000 s.",
+              "relacion_still_frame": "Los fotogramas son similares, pero no permiten confirmar un congelamiento."
+            },
+            {
+              "timestamp_inicio": 7.0,
+              "timestamp_fin": 8.5,
+              "duracion_s": 1.5,
+              "descripcion_visual": "Cambio a un reloj plateado y dorado de esfera blanca sobre un soporte oscuro; aumenta ligeramente de tamaño.",
+              "caracteristica": "Corte y acercamiento",
+              "nivel_confianza": 0.95,
+              "evidencia": "A 7.095 s aparece el nuevo reloj y a 8.500 s ocupa más espacio en el encuadre.",
+              "relacion_still_frame": "No se puede establecer si se usa una fotografía o un zoom digital."
+            },
+            {
+              "timestamp_inicio": 8.5,
+              "timestamp_fin": 10.5,
+              "duracion_s": 2.0,
+              "descripcion_visual": "Aparece una variante bicolor de esfera negra sobre un entorno oscuro con accesorios; después cambia a una fila de relojes.",
+              "caracteristica": "Cambios de plano",
+              "nivel_confianza": 0.94,
+              "evidencia": "La esfera es blanca a 8.500 s y negra a 9.000 s; a 10.500 s aparecen varios relojes.",
+              "relacion_still_frame": "Los cambios de tamaño y encuadre no demuestran el uso de fotografías."
+            },
+            {
+              "timestamp_inicio": 10.5,
+              "timestamp_fin": 15.017,
+              "duracion_s": 4.517,
+              "descripcion_visual": "Una fila de cinco relojes se encuadra progresivamente más lejos; aparece el logotipo CURREN y la imagen se oscurece al final.",
+              "caracteristica": "Alejamiento y efecto gráfico",
+              "nivel_confianza": 0.97,
+              "evidencia": "La fila ocupa menos ancho entre 10.500 y 14.500 s; el logotipo aparece hacia 13.000 s y los relojes se oscurecen a 15.017 s.",
+              "relacion_still_frame": "Hay composición gráfica y fundido final; no se puede confirmar un zoom digital ni una imagen fija de origen."
+            }
+          ]
+        },
+        "multimodal_raw": {
+          "presentacion_reloj": "Primeros planos de varias versiones del reloj, sobre soportes y en una muñeca; al final aparecen alineados.",
+          "persona_real": true,
+          "producto_fisico": true,
+          "persona_se_mueve": true,
+          "producto_se_mueve": true,
+          "movimiento_humano_nivel": "medio",
+          "movimiento_producto_nivel": "medio",
+          "movimiento_real": true,
+          "movimiento_artificial": true,
+          "solo_movimiento_camara": false,
+          "interaccion_persona_producto": true,
+          "fondo_estatico": false,
+          "fondo_cambia": true,
+          "tipo_transiciones": "mixta",
+          "usa_fotografias": false,
+          "slideshow": false,
+          "imagenes_repetidas": false,
+          "loops": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "segmentos_fotografia_count": null,
+          "duracion_estaticos_total_s": null,
+          "tramo_quieto_max_s": null,
+          "duracion_dinamica_s": null,
+          "proporcion_dinamica": null,
+          "caracteristicas_recurrentes": [
+            "Primeros planos de esferas y brazaletes metálicos entre 0.000 y 10.000 s.",
+            "Fondos oscuros y reflejos de estudio entre 0.000 y 15.017 s.",
+            "Variantes de color del reloj entre 3.756 y 14.500 s."
+          ],
+          "confianza_global": 0.84,
+          "hallazgos": [
+            {
+              "timestamp_inicio": 0.0,
+              "timestamp_fin": 1.357,
+              "duracion_s": 1.357,
+              "descripcion_visual": "Reloj azul y de tono oro rosado apoyado sobre superficies oscuras; aumenta su tamaño en el encuadre.",
+              "caracteristica": "Acercamiento",
+              "nivel_confianza": 0.95,
+              "evidencia": "La esfera y el brazalete ocupan más espacio a 1.357 s que a 0.000 s.",
+              "relacion_still_frame": "No se puede determinar si el acercamiento es óptico o digital ni confirmar una fotografía de origen."
+            },
+            {
+              "timestamp_inicio": 1.357,
+              "timestamp_fin": 3.652,
+              "duracion_s": 2.295,
+              "descripcion_visual": "Cambio de plano a una muñeca con el reloj azul; la muñeca gira y deja ver la esfera.",
+              "caracteristica": "Corte y movimiento humano",
+              "nivel_confianza": 0.98,
+              "evidencia": "A 1.461 s se ve principalmente el cierre; a 2.500 s se ve la esfera de frente.",
+              "relacion_still_frame": "Los cambios de orientación entre fotogramas son compatibles con movimiento real."
+            },
+            {
+              "timestamp_inicio": 3.652,
+              "timestamp_fin": 5.634,
+              "duracion_s": 1.982,
+              "descripcion_visual": "Cambio a un reloj negro sobre un soporte; su ángulo cambia gradualmente.",
+              "caracteristica": "Corte y giro aparente del producto",
+              "nivel_confianza": 0.93,
+              "evidencia": "Entre 3.756 y 5.634 s la esfera pasa de una vista oblicua a una más frontal.",
+              "relacion_still_frame": "El cambio de perspectiva sugiere movimiento físico, posiblemente del soporte; no se confirma el mecanismo."
+            },
+            {
+              "timestamp_inicio": 5.634,
+              "timestamp_fin": 7.0,
+              "duracion_s": 1.366,
+              "descripcion_visual": "Cambio a un reloj plateado de esfera azul en una muñeca, con variaciones leves de posición.",
+              "caracteristica": "Corte e interacción persona-producto",
+              "nivel_confianza": 0.96,
+              "evidencia": "El reloj aparece sujeto a la muñeca desde 5.739 s y cambia ligeramente de encuadre hasta 7.000 s.",
+              "relacion_still_frame": "Los fotogramas son similares, pero no permiten confirmar un congelamiento."
+            },
+            {
+              "timestamp_inicio": 7.0,
+              "timestamp_fin": 8.5,
+              "duracion_s": 1.5,
+              "descripcion_visual": "Cambio a un reloj plateado y dorado de esfera blanca sobre un soporte oscuro; aumenta ligeramente de tamaño.",
+              "caracteristica": "Corte y acercamiento",
+              "nivel_confianza": 0.95,
+              "evidencia": "A 7.095 s aparece el nuevo reloj y a 8.500 s ocupa más espacio en el encuadre.",
+              "relacion_still_frame": "No se puede establecer si se usa una fotografía o un zoom digital."
+            },
+            {
+              "timestamp_inicio": 8.5,
+              "timestamp_fin": 10.5,
+              "duracion_s": 2.0,
+              "descripcion_visual": "Aparece una variante bicolor de esfera negra sobre un entorno oscuro con accesorios; después cambia a una fila de relojes.",
+              "caracteristica": "Cambios de plano",
+              "nivel_confianza": 0.94,
+              "evidencia": "La esfera es blanca a 8.500 s y negra a 9.000 s; a 10.500 s aparecen varios relojes.",
+              "relacion_still_frame": "Los cambios de tamaño y encuadre no demuestran el uso de fotografías."
+            },
+            {
+              "timestamp_inicio": 10.5,
+              "timestamp_fin": 15.017,
+              "duracion_s": 4.517,
+              "descripcion_visual": "Una fila de cinco relojes se encuadra progresivamente más lejos; aparece el logotipo CURREN y la imagen se oscurece al final.",
+              "caracteristica": "Alejamiento y efecto gráfico",
+              "nivel_confianza": 0.97,
+              "evidencia": "La fila ocupa menos ancho entre 10.500 y 14.500 s; el logotipo aparece hacia 13.000 s y los relojes se oscurecen a 15.017 s.",
+              "relacion_still_frame": "Hay composición gráfica y fundido final; no se puede confirmar un zoom digital ni una imagen fija de origen."
+            }
+          ],
+          "repair_mode": "full"
+        },
+        "raw_text": "{\n  \"presentacion_reloj\": \"Primeros planos de varias versiones del reloj, sobre soportes y en una muñeca; al final aparecen alineados.\",\n  \"persona_real\": true,\n  \"producto_fisico\": true,\n  \"persona_se_mueve\": true,\n  \"producto_se_mueve\": true,\n  \"movimiento_humano_nivel\": \"medio\",\n  \"movimiento_producto_nivel\": \"medio\",\n  \"movimiento_real\": true,\n  \"movimiento_artificial\": true,\n  \"solo_movimiento_camara\": false,\n  \"interaccion_persona_producto\": true,\n  \"fondo_estatico\": false,\n  \"fondo_cambia\": true,\n  \"tipo_transiciones\": \"mixta\",\n  \"usa_fotografias\": false,\n  \"slideshow\": false,\n  \"imagenes_repetidas\": false,\n  \"loops\": false,\n  \"congelamientos_prolongados\": false,\n  \"fotos_pantalla_completa\": false,\n  \"zoom_artificial\": false,\n  \"transiciones_simulan_movimiento\": false,\n  \"segmentos_fotografia_count\": null,\n  \"duracion_estaticos_total_s\": null,\n  \"tramo_quieto_max_s\": null,\n  \"duracion_dinamica_s\": null,\n  \"proporcion_dinamica\": null,\n  \"caracteristicas_recurrentes\": [\n    \"Primeros planos de esferas y brazaletes metálicos entre 0.000 y 10.000 s.\",\n    \"Fondos oscuros y reflejos de estudio entre 0.000 y 15.017 s.\",\n    \"Variantes de color del reloj entre 3.756 y 14.500 s.\"\n  ],\n  \"confianza_global\": 0.84,\n  \"hallazgos\": [\n    {\n      \"timestamp_inicio\": 0.0,\n      \"timestamp_fin\": 1.357,\n      \"duracion_s\": 1.357,\n      \"descripcion_visual\": \"Reloj azul y de tono oro rosado apoyado sobre superficies oscuras; aumenta su tamaño en el encuadre.\",\n      \"caracteristica\": \"Acercamiento\",\n      \"nivel_confianza\": 0.95,\n      \"evidencia\": \"La esfera y el brazalete ocupan más espacio a 1.357 s que a 0.000 s.\",\n      \"relacion_still_frame\": \"No se puede determinar si el acercamiento es óptico o digital ni confirmar una fotografía de origen.\"\n    },\n    {\n      \"timestamp_inicio\": 1.357,\n      \"timestamp_fin\": 3.652,\n      \"duracion_s\": 2.295,\n      \"descripcion_visual\": \"Cambio de plano a una muñeca con el reloj azul; la muñeca gira y deja ver la esfera.\",\n      \"caracteristica\": \"Corte y movimiento humano\",\n      \"nivel_confianza\": 0.98,\n      \"evidencia\": \"A 1.461 s se ve principalmente el cierre; a 2.500 s se ve la esfera de frente.\",\n      \"relacion_still_frame\": \"Los cambios de orientación entre fotogramas son compatibles con movimiento real.\"\n    },\n    {\n      \"timestamp_inicio\": 3.652,\n      \"timestamp_fin\": 5.634,\n      \"duracion_s\": 1.982,\n      \"descripcion_visual\": \"Cambio a un reloj negro sobre un soporte; su ángulo cambia gradualmente.\",\n      \"caracteristica\": \"Corte y giro aparente del producto\",\n      \"nivel_confianza\": 0.93,\n      \"evidencia\": \"Entre 3.756 y 5.634 s la esfera pasa de una vista oblicua a una más frontal.\",\n      \"relacion_still_frame\": \"El cambio de perspectiva sugiere movimiento físico, posiblemente del soporte; no se confirma el mecanismo.\"\n    },\n    {\n      \"timestamp_inicio\": 5.634,\n      \"timestamp_fin\": 7.0,\n      \"duracion_s\": 1.366,\n      \"descripcion_visual\": \"Cambio a un reloj plateado de esfera azul en una muñeca, con variaciones leves de posición.\",\n      \"caracteristica\": \"Corte e interacción persona-producto\",\n      \"nivel_confianza\": 0.96,\n      \"evidencia\": \"El reloj aparece sujeto a la muñeca desde 5.739 s y cambia ligeramente de encuadre hasta 7.000 s.\",\n      \"relacion_still_frame\": \"Los fotogramas son similares, pero no permiten confirmar un congelamiento.\"\n    },\n    {\n      \"timestamp_inicio\": 7.0,\n      \"timestamp_fin\": 8.5,\n      \"duracion_s\": 1.5,\n      \"descripcion_visual\": \"Cambio a un reloj plateado y dorado de esfera blanca sobre un soporte oscuro; aumenta ligeramente de tamaño.\",\n      \"caracteristica\": \"Corte y acercamiento\",\n      \"nivel_confianza\": 0.95,\n      \"evidencia\": \"A 7.095 s aparece el nuevo reloj y a 8.500 s ocupa más espacio en el encuadre.\",\n      \"relacion_still_frame\": \"No se puede establecer si se usa una fotografía o un zoom digital.\"\n    },\n    {\n      \"timestamp_inicio\": 8.5,\n      \"timestamp_fin\": 10.5,\n      \"duracion_s\": 2.0,\n      \"descripcion_visual\": \"Aparece una variante bicolor de esfera negra sobre un entorno oscuro con accesorios; después cambia a una fila de relojes.\",\n      \"caracteristica\": \"Cambios de plano\",\n      \"nivel_confianza\": 0.94,\n      \"evidencia\": \"La esfera es blanca a 8.500 s y negra a 9.000 s; a 10.500 s aparecen varios relojes.\",\n      \"relacion_still_frame\": \"Los cambios de tamaño y encuadre no demuestran el uso de fotografías.\"\n    },\n    {\n      \"timestamp_inicio\": 10.5,\n      \"timestamp_fin\": 15.017,\n      \"duracion_s\": 4.517,\n      \"descripcion_visual\": \"Una fila de cinco relojes se encuadra progresivamente más lejos; aparece el logotipo CURREN y la imagen se oscurece al final.\",\n      \"caracteristica\": \"Alejamiento y efecto gráfico\",\n      \"nivel_confianza\": 0.97,\n      \"evidencia\": \"La fila ocupa menos ancho entre 10.500 y 14.500 s; el logotipo aparece hacia 13.000 s y los relojes se oscurecen a 15.017 s.\",\n      \"relacion_still_frame\": \"Hay composición gráfica y fundido final; no se puede confirmar un zoom digital ni una imagen fija de origen.\"\n    }\n  ]\n}",
+        "usage": {
+          "provider": "openai",
+          "model": "gpt-6.1-terra",
+          "frames_sent": 61,
+          "prompt_tokens": 32686,
+          "completion_tokens": 1540,
+          "total_tokens": 34226,
+          "usd_estimado": 0.005827,
+          "message_keys": [
+            "role",
+            "content",
+            "refusal",
+            "annotations"
+          ]
+        },
+        "nota_ceguera": "El proveedor no recibió carpeta TRUE/FALSE ni resultado TikTok. asserted_group_meta solo se usa en agregados posteriores."
+      }
+    },
+    {
+      "id_tiktok": "7694527491192540436",
+      "estado": "analizado",
+      "segmentos_problematicos": [],
+      "analisis": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "investigacion": "ia_multimodal",
+        "case_id": "7694527491192540436",
+        "archivo": "7694527491192540436.mp4",
+        "ruta": "/home/luis/Documentos/testvideos/FALSE/False/7694527491192540436.mp4",
+        "asserted_group_meta": "penalizado_afirmado",
+        "modo_analisis": "openai",
+        "proveedor": "openai",
+        "proveedor_status": {
+          "available": true,
+          "provider": "openai"
+        },
+        "frames_index": "data/experimental/frames/7694527491192540436/index.json",
+        "n_frames": 59,
+        "duration_s": 15.033,
+        "motion_summary": {
+          "real_motion_s": 13.833,
+          "low_variation_s": 0,
+          "longest_low_variation_s": 0.0,
+          "cut_count": 6,
+          "slideshow": false,
+          "loop": true,
+          "risk_score": 55.0,
+          "technical_severity_peak": 55.0,
+          "category": "revisar"
+        },
+        "findings_motion": [
+          {
+            "type": "loop",
+            "start_s": 12.4,
+            "end_s": 14.6,
+            "title": "Secuencia visual repetida"
+          }
+        ],
+        "loop_observation": {
+          "start_s": 12.4,
+          "end_s": 14.6,
+          "duration_s": 2.2,
+          "period_s": 0.6,
+          "mean_hamming": 1.091,
+          "entra_en_hallazgo": true,
+          "motivo_si_no_entra": ""
+        },
+        "features": {
+          "persona_real": null,
+          "producto_fisico": null,
+          "persona_se_mueve": true,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "movimiento_artificial": true,
+          "solo_movimiento_camara": false,
+          "interaccion_persona_producto": true,
+          "fondo_estatico": false,
+          "fondo_cambia": true,
+          "usa_fotografias": false,
+          "slideshow": false,
+          "imagenes_repetidas": false,
+          "loops": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "presentacion_reloj": "Relojes en muñeca, alineados y en primeros planos; variantes de varios colores (0.0–15.0 s).",
+          "movimiento_humano_nivel": "bajo",
+          "movimiento_producto_nivel": "bajo",
+          "tipo_transiciones": "mixta",
+          "segmentos_fotografia_count": null,
+          "duracion_estaticos_total_s": null,
+          "caracteristicas_recurrentes": [
+            "Esferas redondas con números romanos y caja dorada (1.7–15.0 s).",
+            "Fondos cálidos, flores y superficies con aspecto de mármol (1.7–15.0 s).",
+            "Variantes de correa y esfera en distintos colores (1.7–3.8 s y 12.4–15.0 s).",
+            "Cambios suaves de encuadre en planos de producto; no se puede determinar si se realizaron con cámara o digitalmente (1.7–10.0 s)."
+          ],
+          "duracion_dinamica_s": 13.833,
+          "proporcion_dinamica": 0.9202,
+          "tramo_quieto_max_s": 0.0,
+          "riesgo_tecnico": 55.0,
+          "gravedad_tecnica": 55.0,
+          "confianza_global": 0.75,
+          "hallazgos": [
+            {
+              "timestamp_inicio": 0.0,
+              "timestamp_fin": 1.6,
+              "duracion_s": 1.6,
+              "descripcion_visual": "Una mujer aparece con un reloj claro en la muñeca apoyada cerca del hombro.",
+              "caracteristica": "Presentación en muñeca y movimiento leve",
+              "nivel_confianza": 0.9,
+              "evidencia": "Entre 0.0 y 1.6 s cambian ligeramente la posición del rostro y la mano. La apariencia por sí sola no permite confirmar que la persona o el reloj sean físicos.",
+              "relacion_still_frame": "Los fotogramas son similares, pero no idénticos."
+            },
+            {
+              "timestamp_inicio": 1.6,
+              "timestamp_fin": 3.9,
+              "duracion_s": 2.3,
+              "descripcion_visual": "Corte a una fila de relojes de colores sobre una superficie reflectante.",
+              "caracteristica": "Corte y desplazamiento del encuadre",
+              "nivel_confianza": 0.97,
+              "evidencia": "La mujer está presente a 1.6 s y la fila aparece a 1.7 s; entre 1.7 y 3.8 s la fila se desplaza en pantalla.",
+              "relacion_still_frame": "La disposición relativa de los relojes permanece prácticamente constante durante el desplazamiento."
+            },
+            {
+              "timestamp_inicio": 3.9,
+              "timestamp_fin": 5.1,
+              "duracion_s": 1.2,
+              "descripcion_visual": "Primerísimo plano de una esfera verde con el texto CURREN BLANCHE.",
+              "caracteristica": "Detalle de producto y cambio de encuadre",
+              "nivel_confianza": 0.95,
+              "evidencia": "A 3.9 s la esfera ocupa casi toda la pantalla; su tamaño cambia levemente hasta 5.1 s.",
+              "relacion_still_frame": "Plano similar a una imagen fija, con variación gradual de escala."
+            },
+            {
+              "timestamp_inicio": 5.2,
+              "timestamp_fin": 10.0,
+              "duracion_s": 4.8,
+              "descripcion_visual": "Se suceden vistas de relojes verdes, marrones, azules y blancos, de pie o apoyados.",
+              "caracteristica": "Montaje de planos de producto",
+              "nivel_confianza": 0.96,
+              "evidencia": "Se ve el reloj verde a 5.2–6.0 s, marrón a 6.5–7.0 s, azul a 7.5–8.5 s y blanco a 9.0–10.0 s.",
+              "relacion_still_frame": "Las composiciones son pausadas, aunque el encuadre varía dentro de varios planos; no se puede confirmar que procedan de fotografías."
+            },
+            {
+              "timestamp_inicio": 10.1,
+              "timestamp_fin": 10.9,
+              "duracion_s": 0.8,
+              "descripcion_visual": "Manos junto a flores; un reloj claro está sujeto a la muñeca.",
+              "caracteristica": "Uso del reloj y movimiento humano leve",
+              "nivel_confianza": 0.95,
+              "evidencia": "Entre 10.1 y 10.9 s cambian la posición de los dedos y la orientación de la muñeca con el reloj.",
+              "relacion_still_frame": "Los cambios de dedos y muñeca diferencian los fotogramas de una imagen completamente fija."
+            },
+            {
+              "timestamp_inicio": 11.0,
+              "timestamp_fin": 12.4,
+              "duracion_s": 1.4,
+              "descripcion_visual": "Detalle de una esfera clara que se superpone gradualmente con una fila de relojes y texto.",
+              "caracteristica": "Fundido y composición gráfica",
+              "nivel_confianza": 0.99,
+              "evidencia": "A 11.9–12.2 s se ven simultáneamente la esfera y la composición de cierre; a 12.4 s queda esta última.",
+              "relacion_still_frame": "La superposición cambia progresivamente entre fotogramas."
+            },
+            {
+              "timestamp_inicio": 12.4,
+              "timestamp_fin": 15.0,
+              "duracion_s": 2.6,
+              "descripcion_visual": "Fila de seis relojes con el texto CURREN BLANCHE y «TU ESTILO NUESTRA PASIÓN»; el texto desaparece al final.",
+              "caracteristica": "Cierre gráfico y fundido de texto",
+              "nivel_confianza": 0.98,
+              "evidencia": "El texto es visible a 12.4–14.5 s y se atenúa entre 14.6 y 15.0 s; la fila cambia ligeramente de tamaño.",
+              "relacion_still_frame": "Composición casi estática, pero con variación de escala y opacidad; no se observa un bucle."
+            }
+          ]
+        },
+        "multimodal_raw": {
+          "presentacion_reloj": "Relojes en muñeca, alineados y en primeros planos; variantes de varios colores (0.0–15.0 s).",
+          "persona_real": null,
+          "producto_fisico": null,
+          "persona_se_mueve": true,
+          "producto_se_mueve": true,
+          "movimiento_humano_nivel": "bajo",
+          "movimiento_producto_nivel": "bajo",
+          "movimiento_real": true,
+          "movimiento_artificial": true,
+          "solo_movimiento_camara": false,
+          "interaccion_persona_producto": true,
+          "fondo_estatico": false,
+          "fondo_cambia": true,
+          "tipo_transiciones": "mixta",
+          "usa_fotografias": false,
+          "slideshow": false,
+          "imagenes_repetidas": false,
+          "loops": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "segmentos_fotografia_count": null,
+          "duracion_estaticos_total_s": null,
+          "tramo_quieto_max_s": null,
+          "duracion_dinamica_s": null,
+          "proporcion_dinamica": null,
+          "caracteristicas_recurrentes": [
+            "Esferas redondas con números romanos y caja dorada (1.7–15.0 s).",
+            "Fondos cálidos, flores y superficies con aspecto de mármol (1.7–15.0 s).",
+            "Variantes de correa y esfera en distintos colores (1.7–3.8 s y 12.4–15.0 s).",
+            "Cambios suaves de encuadre en planos de producto; no se puede determinar si se realizaron con cámara o digitalmente (1.7–10.0 s)."
+          ],
+          "confianza_global": 0.75,
+          "hallazgos": [
+            {
+              "timestamp_inicio": 0.0,
+              "timestamp_fin": 1.6,
+              "duracion_s": 1.6,
+              "descripcion_visual": "Una mujer aparece con un reloj claro en la muñeca apoyada cerca del hombro.",
+              "caracteristica": "Presentación en muñeca y movimiento leve",
+              "nivel_confianza": 0.9,
+              "evidencia": "Entre 0.0 y 1.6 s cambian ligeramente la posición del rostro y la mano. La apariencia por sí sola no permite confirmar que la persona o el reloj sean físicos.",
+              "relacion_still_frame": "Los fotogramas son similares, pero no idénticos."
+            },
+            {
+              "timestamp_inicio": 1.6,
+              "timestamp_fin": 3.9,
+              "duracion_s": 2.3,
+              "descripcion_visual": "Corte a una fila de relojes de colores sobre una superficie reflectante.",
+              "caracteristica": "Corte y desplazamiento del encuadre",
+              "nivel_confianza": 0.97,
+              "evidencia": "La mujer está presente a 1.6 s y la fila aparece a 1.7 s; entre 1.7 y 3.8 s la fila se desplaza en pantalla.",
+              "relacion_still_frame": "La disposición relativa de los relojes permanece prácticamente constante durante el desplazamiento."
+            },
+            {
+              "timestamp_inicio": 3.9,
+              "timestamp_fin": 5.1,
+              "duracion_s": 1.2,
+              "descripcion_visual": "Primerísimo plano de una esfera verde con el texto CURREN BLANCHE.",
+              "caracteristica": "Detalle de producto y cambio de encuadre",
+              "nivel_confianza": 0.95,
+              "evidencia": "A 3.9 s la esfera ocupa casi toda la pantalla; su tamaño cambia levemente hasta 5.1 s.",
+              "relacion_still_frame": "Plano similar a una imagen fija, con variación gradual de escala."
+            },
+            {
+              "timestamp_inicio": 5.2,
+              "timestamp_fin": 10.0,
+              "duracion_s": 4.8,
+              "descripcion_visual": "Se suceden vistas de relojes verdes, marrones, azules y blancos, de pie o apoyados.",
+              "caracteristica": "Montaje de planos de producto",
+              "nivel_confianza": 0.96,
+              "evidencia": "Se ve el reloj verde a 5.2–6.0 s, marrón a 6.5–7.0 s, azul a 7.5–8.5 s y blanco a 9.0–10.0 s.",
+              "relacion_still_frame": "Las composiciones son pausadas, aunque el encuadre varía dentro de varios planos; no se puede confirmar que procedan de fotografías."
+            },
+            {
+              "timestamp_inicio": 10.1,
+              "timestamp_fin": 10.9,
+              "duracion_s": 0.8,
+              "descripcion_visual": "Manos junto a flores; un reloj claro está sujeto a la muñeca.",
+              "caracteristica": "Uso del reloj y movimiento humano leve",
+              "nivel_confianza": 0.95,
+              "evidencia": "Entre 10.1 y 10.9 s cambian la posición de los dedos y la orientación de la muñeca con el reloj.",
+              "relacion_still_frame": "Los cambios de dedos y muñeca diferencian los fotogramas de una imagen completamente fija."
+            },
+            {
+              "timestamp_inicio": 11.0,
+              "timestamp_fin": 12.4,
+              "duracion_s": 1.4,
+              "descripcion_visual": "Detalle de una esfera clara que se superpone gradualmente con una fila de relojes y texto.",
+              "caracteristica": "Fundido y composición gráfica",
+              "nivel_confianza": 0.99,
+              "evidencia": "A 11.9–12.2 s se ven simultáneamente la esfera y la composición de cierre; a 12.4 s queda esta última.",
+              "relacion_still_frame": "La superposición cambia progresivamente entre fotogramas."
+            },
+            {
+              "timestamp_inicio": 12.4,
+              "timestamp_fin": 15.0,
+              "duracion_s": 2.6,
+              "descripcion_visual": "Fila de seis relojes con el texto CURREN BLANCHE y «TU ESTILO NUESTRA PASIÓN»; el texto desaparece al final.",
+              "caracteristica": "Cierre gráfico y fundido de texto",
+              "nivel_confianza": 0.98,
+              "evidencia": "El texto es visible a 12.4–14.5 s y se atenúa entre 14.6 y 15.0 s; la fila cambia ligeramente de tamaño.",
+              "relacion_still_frame": "Composición casi estática, pero con variación de escala y opacidad; no se observa un bucle."
+            }
+          ],
+          "repair_mode": "full"
+        },
+        "raw_text": "{\n  \"presentacion_reloj\": \"Relojes en muñeca, alineados y en primeros planos; variantes de varios colores (0.0–15.0 s).\",\n  \"persona_real\": null,\n  \"producto_fisico\": null,\n  \"persona_se_mueve\": true,\n  \"producto_se_mueve\": true,\n  \"movimiento_humano_nivel\": \"bajo\",\n  \"movimiento_producto_nivel\": \"bajo\",\n  \"movimiento_real\": true,\n  \"movimiento_artificial\": true,\n  \"solo_movimiento_camara\": false,\n  \"interaccion_persona_producto\": true,\n  \"fondo_estatico\": false,\n  \"fondo_cambia\": true,\n  \"tipo_transiciones\": \"mixta\",\n  \"usa_fotografias\": false,\n  \"slideshow\": false,\n  \"imagenes_repetidas\": false,\n  \"loops\": false,\n  \"congelamientos_prolongados\": false,\n  \"fotos_pantalla_completa\": false,\n  \"zoom_artificial\": false,\n  \"transiciones_simulan_movimiento\": false,\n  \"segmentos_fotografia_count\": null,\n  \"duracion_estaticos_total_s\": null,\n  \"tramo_quieto_max_s\": null,\n  \"duracion_dinamica_s\": null,\n  \"proporcion_dinamica\": null,\n  \"caracteristicas_recurrentes\": [\n    \"Esferas redondas con números romanos y caja dorada (1.7–15.0 s).\",\n    \"Fondos cálidos, flores y superficies con aspecto de mármol (1.7–15.0 s).\",\n    \"Variantes de correa y esfera en distintos colores (1.7–3.8 s y 12.4–15.0 s).\",\n    \"Cambios suaves de encuadre en planos de producto; no se puede determinar si se realizaron con cámara o digitalmente (1.7–10.0 s).\"\n  ],\n  \"confianza_global\": 0.75,\n  \"hallazgos\": [\n    {\n      \"timestamp_inicio\": 0.0,\n      \"timestamp_fin\": 1.6,\n      \"duracion_s\": 1.6,\n      \"descripcion_visual\": \"Una mujer aparece con un reloj claro en la muñeca apoyada cerca del hombro.\",\n      \"caracteristica\": \"Presentación en muñeca y movimiento leve\",\n      \"nivel_confianza\": 0.9,\n      \"evidencia\": \"Entre 0.0 y 1.6 s cambian ligeramente la posición del rostro y la mano. La apariencia por sí sola no permite confirmar que la persona o el reloj sean físicos.\",\n      \"relacion_still_frame\": \"Los fotogramas son similares, pero no idénticos.\"\n    },\n    {\n      \"timestamp_inicio\": 1.6,\n      \"timestamp_fin\": 3.9,\n      \"duracion_s\": 2.3,\n      \"descripcion_visual\": \"Corte a una fila de relojes de colores sobre una superficie reflectante.\",\n      \"caracteristica\": \"Corte y desplazamiento del encuadre\",\n      \"nivel_confianza\": 0.97,\n      \"evidencia\": \"La mujer está presente a 1.6 s y la fila aparece a 1.7 s; entre 1.7 y 3.8 s la fila se desplaza en pantalla.\",\n      \"relacion_still_frame\": \"La disposición relativa de los relojes permanece prácticamente constante durante el desplazamiento.\"\n    },\n    {\n      \"timestamp_inicio\": 3.9,\n      \"timestamp_fin\": 5.1,\n      \"duracion_s\": 1.2,\n      \"descripcion_visual\": \"Primerísimo plano de una esfera verde con el texto CURREN BLANCHE.\",\n      \"caracteristica\": \"Detalle de producto y cambio de encuadre\",\n      \"nivel_confianza\": 0.95,\n      \"evidencia\": \"A 3.9 s la esfera ocupa casi toda la pantalla; su tamaño cambia levemente hasta 5.1 s.\",\n      \"relacion_still_frame\": \"Plano similar a una imagen fija, con variación gradual de escala.\"\n    },\n    {\n      \"timestamp_inicio\": 5.2,\n      \"timestamp_fin\": 10.0,\n      \"duracion_s\": 4.8,\n      \"descripcion_visual\": \"Se suceden vistas de relojes verdes, marrones, azules y blancos, de pie o apoyados.\",\n      \"caracteristica\": \"Montaje de planos de producto\",\n      \"nivel_confianza\": 0.96,\n      \"evidencia\": \"Se ve el reloj verde a 5.2–6.0 s, marrón a 6.5–7.0 s, azul a 7.5–8.5 s y blanco a 9.0–10.0 s.\",\n      \"relacion_still_frame\": \"Las composiciones son pausadas, aunque el encuadre varía dentro de varios planos; no se puede confirmar que procedan de fotografías.\"\n    },\n    {\n      \"timestamp_inicio\": 10.1,\n      \"timestamp_fin\": 10.9,\n      \"duracion_s\": 0.8,\n      \"descripcion_visual\": \"Manos junto a flores; un reloj claro está sujeto a la muñeca.\",\n      \"caracteristica\": \"Uso del reloj y movimiento humano leve\",\n      \"nivel_confianza\": 0.95,\n      \"evidencia\": \"Entre 10.1 y 10.9 s cambian la posición de los dedos y la orientación de la muñeca con el reloj.\",\n      \"relacion_still_frame\": \"Los cambios de dedos y muñeca diferencian los fotogramas de una imagen completamente fija.\"\n    },\n    {\n      \"timestamp_inicio\": 11.0,\n      \"timestamp_fin\": 12.4,\n      \"duracion_s\": 1.4,\n      \"descripcion_visual\": \"Detalle de una esfera clara que se superpone gradualmente con una fila de relojes y texto.\",\n      \"caracteristica\": \"Fundido y composición gráfica\",\n      \"nivel_confianza\": 0.99,\n      \"evidencia\": \"A 11.9–12.2 s se ven simultáneamente la esfera y la composición de cierre; a 12.4 s queda esta última.\",\n      \"relacion_still_frame\": \"La superposición cambia progresivamente entre fotogramas.\"\n    },\n    {\n      \"timestamp_inicio\": 12.4,\n      \"timestamp_fin\": 15.0,\n      \"duracion_s\": 2.6,\n      \"descripcion_visual\": \"Fila de seis relojes con el texto CURREN BLANCHE y «TU ESTILO NUESTRA PASIÓN»; el texto desaparece al final.\",\n      \"caracteristica\": \"Cierre gráfico y fundido de texto\",\n      \"nivel_confianza\": 0.98,\n      \"evidencia\": \"El texto es visible a 12.4–14.5 s y se atenúa entre 14.6 y 15.0 s; la fila cambia ligeramente de tamaño.\",\n      \"relacion_still_frame\": \"Composición casi estática, pero con variación de escala y opacidad; no se observa un bucle.\"\n    }\n  ]\n}",
+        "usage": {
+          "provider": "openai",
+          "model": "gpt-6.1-terra",
+          "frames_sent": 65,
+          "prompt_tokens": 34782,
+          "completion_tokens": 1668,
+          "total_tokens": 36450,
+          "usd_estimado": 0.006218,
+          "message_keys": [
+            "role",
+            "content",
+            "refusal",
+            "annotations"
+          ]
+        },
+        "nota_ceguera": "El proveedor no recibió carpeta TRUE/FALSE ni resultado TikTok. asserted_group_meta solo se usa en agregados posteriores."
+      }
+    },
+    {
+      "id_tiktok": "7694173201353510165",
+      "estado": "sin_video_fuente",
+      "analisis": null
+    },
+    {
+      "id_tiktok": "7693796420020620564",
+      "estado": "sin_video_fuente",
+      "analisis": null
+    },
+    {
+      "id_tiktok": "7688988842359049492",
+      "estado": "analizado",
+      "segmentos_problematicos": [],
+      "analisis": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "investigacion": "ia_multimodal",
+        "case_id": "7688988842359049492",
+        "archivo": "7688988842359049492.mp4",
+        "ruta": "/home/luis/Documentos/testvideos/FALSE/False/7688988842359049492.mp4",
+        "asserted_group_meta": "penalizado_afirmado",
+        "modo_analisis": "openai",
+        "proveedor": "openai",
+        "proveedor_status": {
+          "available": true,
+          "provider": "openai"
+        },
+        "frames_index": "data/experimental/frames/7688988842359049492/index.json",
+        "n_frames": 87,
+        "duration_s": 15.067,
+        "motion_summary": {
+          "real_motion_s": 11.895,
+          "low_variation_s": 0,
+          "longest_low_variation_s": 0.0,
+          "cut_count": 8,
+          "slideshow": false,
+          "loop": true,
+          "risk_score": 5.0,
+          "technical_severity_peak": 0.0,
+          "category": "sin_alertas_importantes"
+        },
+        "findings_motion": [],
+        "loop_observation": {
+          "start_s": 1.461,
+          "end_s": 2.295,
+          "duration_s": 0.835,
+          "period_s": 0.626,
+          "mean_hamming": 1.25,
+          "entra_en_hallazgo": false,
+          "motivo_si_no_entra": "La duración 0.835 s es menor que min_finding_s (1.2 s). El riesgo de producción no usa este intervalo como hallazgo."
+        },
+        "features": {
+          "persona_real": true,
+          "producto_fisico": true,
+          "persona_se_mueve": true,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "movimiento_artificial": true,
+          "solo_movimiento_camara": false,
+          "interaccion_persona_producto": true,
+          "fondo_estatico": false,
+          "fondo_cambia": true,
+          "usa_fotografias": false,
+          "slideshow": false,
+          "imagenes_repetidas": false,
+          "loops": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": true,
+          "presentacion_reloj": "Relojes en vistas de producto y primeros planos; uno aparece puesto en una muñeca (0.000–12.738 s).",
+          "movimiento_humano_nivel": "bajo",
+          "movimiento_producto_nivel": "bajo",
+          "tipo_transiciones": "mixta",
+          "segmentos_fotografia_count": null,
+          "duracion_estaticos_total_s": null,
+          "caracteristicas_recurrentes": [
+            "Planos cercanos de esferas con números romanos y brazaletes metálicos (0.000–10.121 s).",
+            "Vistas frontales centradas de distintas variantes del reloj (1.461–2.500 s, 5.217–6.052 s y 8.243–9.182 s).",
+            "Cambios de encuadre graduales; no puede determinarse si son zoom digital o movimiento de cámara (1.461–2.500 s y 3.965–5.112 s).",
+            "Los fotogramas disponibles no permiten confirmar que las vistas de producto procedan de fotografías fijas (0.000–12.738 s)."
+          ],
+          "duracion_dinamica_s": 11.895,
+          "proporcion_dinamica": 0.7895,
+          "tramo_quieto_max_s": 0.0,
+          "riesgo_tecnico": 5.0,
+          "gravedad_tecnica": 0.0,
+          "confianza_global": 0.76,
+          "hallazgos": [
+            {
+              "timestamp_inicio": 0.0,
+              "timestamp_fin": 1.0,
+              "duracion_s": 1.0,
+              "descripcion_visual": "Reloj plateado de esfera negra sobre un fondo oscuro con roca; la composición y los reflejos cambian ligeramente.",
+              "caracteristica": "Vista de producto con cambio de encuadre",
+              "nivel_confianza": 0.92,
+              "evidencia": "La posición de la roca y los reflejos difiere entre 0.000 y 1.000 s.",
+              "relacion_still_frame": "No se puede determinar si el cambio procede de cámara, iluminación o tratamiento de imagen."
+            },
+            {
+              "timestamp_inicio": 1.0,
+              "timestamp_fin": 2.5,
+              "duracion_s": 1.5,
+              "descripcion_visual": "La vista inclinada cambia a una vista frontal del reloj, que aumenta gradualmente de tamaño.",
+              "caracteristica": "Cambio de plano y acercamiento",
+              "nivel_confianza": 0.95,
+              "evidencia": "A 1.000 s el reloj está inclinado; a 1.461 s aparece frontal y a 2.500 s ocupa más espacio.",
+              "relacion_still_frame": "El origen del acercamiento no es identificable con estos fotogramas."
+            },
+            {
+              "timestamp_inicio": 2.5,
+              "timestamp_fin": 3.5,
+              "duracion_s": 1.0,
+              "descripcion_visual": "La vista frontal se superpone con un primer plano de la esfera.",
+              "caracteristica": "Fundido entre planos",
+              "nivel_confianza": 0.99,
+              "evidencia": "A 3.000 s se ven simultáneamente la imagen frontal y la esfera ampliada; a 3.500 s domina el primer plano.",
+              "relacion_still_frame": "La superposición es un efecto de transición; no demuestra que las fuentes sean fotografías."
+            },
+            {
+              "timestamp_inicio": 3.5,
+              "timestamp_fin": 5.112,
+              "duracion_s": 1.612,
+              "descripcion_visual": "Primeros planos de la esfera negra, con un cambio a un detalle aún más cerrado y desplazamiento posterior del encuadre.",
+              "caracteristica": "Detalle y cambio de encuadre",
+              "nivel_confianza": 0.96,
+              "evidencia": "El encuadre cambia entre 3.861 y 3.965 s; entre 3.965 y 5.112 s el detalle azul se desplaza en pantalla.",
+              "relacion_still_frame": "No es posible distinguir con certeza entre cámara y transformación digital."
+            },
+            {
+              "timestamp_inicio": 5.112,
+              "timestamp_fin": 6.052,
+              "duracion_s": 0.94,
+              "descripcion_visual": "Cambia a un reloj plateado de esfera blanca, centrado sobre fondo azul oscuro.",
+              "caracteristica": "Corte y variante de producto",
+              "nivel_confianza": 0.98,
+              "evidencia": "El detalle negro de 5.112 s es sustituido por la vista frontal blanca de 5.217 s; el encuadre se amplía hasta 6.052 s.",
+              "relacion_still_frame": "La pose es estable, pero el aumento de tamaño impide considerar el tramo un fotograma congelado sin más evidencia."
+            },
+            {
+              "timestamp_inicio": 6.156,
+              "timestamp_fin": 7.2,
+              "duracion_s": 1.044,
+              "descripcion_visual": "Una muñeca lleva un reloj negro con detalles dorados; la orientación de la muñeca y del reloj cambia ligeramente.",
+              "caracteristica": "Persona usando el producto",
+              "nivel_confianza": 0.94,
+              "evidencia": "Entre 6.156 y 7.200 s cambia el ángulo de la esfera junto con la muñeca.",
+              "relacion_still_frame": "El cambio es compatible con un movimiento leve de la muñeca, aunque el muestreo limita su evaluación."
+            },
+            {
+              "timestamp_inicio": 7.304,
+              "timestamp_fin": 9.182,
+              "duracion_s": 1.878,
+              "descripcion_visual": "Aparece un detalle de la esfera negra y dorada, seguido de una vista frontal de un reloj dorado con esfera blanca.",
+              "caracteristica": "Primer plano y corte a variante",
+              "nivel_confianza": 0.98,
+              "evidencia": "La esfera negra ocupa el cuadro a 8.139 s; a 8.243 s se ve el reloj dorado completo sobre fondo cálido.",
+              "relacion_still_frame": "La vista frontal cambia ligeramente de tamaño; no se puede confirmar que parta de una fotografía."
+            },
+            {
+              "timestamp_inicio": 9.287,
+              "timestamp_fin": 10.121,
+              "duracion_s": 0.834,
+              "descripcion_visual": "Vista lateral cercana del reloj dorado, con corona y pulsadores visibles.",
+              "caracteristica": "Detalle lateral",
+              "nivel_confianza": 0.97,
+              "evidencia": "Entre 9.287 y 10.121 s cambia ligeramente el encuadre de la caja y sus botones.",
+              "relacion_still_frame": "No se puede atribuir el cambio a movimiento físico del reloj o de la cámara."
+            },
+            {
+              "timestamp_inicio": 10.225,
+              "timestamp_fin": 12.938,
+              "duracion_s": 2.713,
+              "descripcion_visual": "Cuatro variantes del reloj aparecen alineadas con reflejos; después la imagen se oscurece y surge el logotipo.",
+              "caracteristica": "Composición de productos y fundido final",
+              "nivel_confianza": 0.99,
+              "evidencia": "Los cuatro relojes se ven a 10.225–12.738 s; a 12.938 s predomina el logotipo sobre fondo oscuro.",
+              "relacion_still_frame": "La composición se desplaza en pantalla y luego se superpone al cierre gráfico; no se observa una congelación prolongada."
+            },
+            {
+              "timestamp_inicio": 12.938,
+              "timestamp_fin": 13.573,
+              "duracion_s": 0.635,
+              "descripcion_visual": "Cierre gráfico con el nombre CURREN, un destello y texto inferior que aparece progresivamente.",
+              "caracteristica": "Animación gráfica",
+              "nivel_confianza": 0.99,
+              "evidencia": "El texto inferior se desarrolla entre 13.000 y 13.500 s.",
+              "relacion_still_frame": "El cambio del texto indica una secuencia gráfica animada."
+            }
+          ]
+        },
+        "multimodal_raw": {
+          "presentacion_reloj": "Relojes en vistas de producto y primeros planos; uno aparece puesto en una muñeca (0.000–12.738 s).",
+          "persona_real": true,
+          "producto_fisico": true,
+          "persona_se_mueve": true,
+          "producto_se_mueve": true,
+          "movimiento_humano_nivel": "bajo",
+          "movimiento_producto_nivel": "bajo",
+          "movimiento_real": true,
+          "movimiento_artificial": true,
+          "solo_movimiento_camara": false,
+          "interaccion_persona_producto": true,
+          "fondo_estatico": false,
+          "fondo_cambia": true,
+          "tipo_transiciones": "mixta",
+          "usa_fotografias": false,
+          "slideshow": false,
+          "imagenes_repetidas": false,
+          "loops": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": true,
+          "segmentos_fotografia_count": null,
+          "duracion_estaticos_total_s": null,
+          "tramo_quieto_max_s": null,
+          "duracion_dinamica_s": null,
+          "proporcion_dinamica": null,
+          "caracteristicas_recurrentes": [
+            "Planos cercanos de esferas con números romanos y brazaletes metálicos (0.000–10.121 s).",
+            "Vistas frontales centradas de distintas variantes del reloj (1.461–2.500 s, 5.217–6.052 s y 8.243–9.182 s).",
+            "Cambios de encuadre graduales; no puede determinarse si son zoom digital o movimiento de cámara (1.461–2.500 s y 3.965–5.112 s).",
+            "Los fotogramas disponibles no permiten confirmar que las vistas de producto procedan de fotografías fijas (0.000–12.738 s)."
+          ],
+          "confianza_global": 0.76,
+          "hallazgos": [
+            {
+              "timestamp_inicio": 0.0,
+              "timestamp_fin": 1.0,
+              "duracion_s": 1.0,
+              "descripcion_visual": "Reloj plateado de esfera negra sobre un fondo oscuro con roca; la composición y los reflejos cambian ligeramente.",
+              "caracteristica": "Vista de producto con cambio de encuadre",
+              "nivel_confianza": 0.92,
+              "evidencia": "La posición de la roca y los reflejos difiere entre 0.000 y 1.000 s.",
+              "relacion_still_frame": "No se puede determinar si el cambio procede de cámara, iluminación o tratamiento de imagen."
+            },
+            {
+              "timestamp_inicio": 1.0,
+              "timestamp_fin": 2.5,
+              "duracion_s": 1.5,
+              "descripcion_visual": "La vista inclinada cambia a una vista frontal del reloj, que aumenta gradualmente de tamaño.",
+              "caracteristica": "Cambio de plano y acercamiento",
+              "nivel_confianza": 0.95,
+              "evidencia": "A 1.000 s el reloj está inclinado; a 1.461 s aparece frontal y a 2.500 s ocupa más espacio.",
+              "relacion_still_frame": "El origen del acercamiento no es identificable con estos fotogramas."
+            },
+            {
+              "timestamp_inicio": 2.5,
+              "timestamp_fin": 3.5,
+              "duracion_s": 1.0,
+              "descripcion_visual": "La vista frontal se superpone con un primer plano de la esfera.",
+              "caracteristica": "Fundido entre planos",
+              "nivel_confianza": 0.99,
+              "evidencia": "A 3.000 s se ven simultáneamente la imagen frontal y la esfera ampliada; a 3.500 s domina el primer plano.",
+              "relacion_still_frame": "La superposición es un efecto de transición; no demuestra que las fuentes sean fotografías."
+            },
+            {
+              "timestamp_inicio": 3.5,
+              "timestamp_fin": 5.112,
+              "duracion_s": 1.612,
+              "descripcion_visual": "Primeros planos de la esfera negra, con un cambio a un detalle aún más cerrado y desplazamiento posterior del encuadre.",
+              "caracteristica": "Detalle y cambio de encuadre",
+              "nivel_confianza": 0.96,
+              "evidencia": "El encuadre cambia entre 3.861 y 3.965 s; entre 3.965 y 5.112 s el detalle azul se desplaza en pantalla.",
+              "relacion_still_frame": "No es posible distinguir con certeza entre cámara y transformación digital."
+            },
+            {
+              "timestamp_inicio": 5.112,
+              "timestamp_fin": 6.052,
+              "duracion_s": 0.94,
+              "descripcion_visual": "Cambia a un reloj plateado de esfera blanca, centrado sobre fondo azul oscuro.",
+              "caracteristica": "Corte y variante de producto",
+              "nivel_confianza": 0.98,
+              "evidencia": "El detalle negro de 5.112 s es sustituido por la vista frontal blanca de 5.217 s; el encuadre se amplía hasta 6.052 s.",
+              "relacion_still_frame": "La pose es estable, pero el aumento de tamaño impide considerar el tramo un fotograma congelado sin más evidencia."
+            },
+            {
+              "timestamp_inicio": 6.156,
+              "timestamp_fin": 7.2,
+              "duracion_s": 1.044,
+              "descripcion_visual": "Una muñeca lleva un reloj negro con detalles dorados; la orientación de la muñeca y del reloj cambia ligeramente.",
+              "caracteristica": "Persona usando el producto",
+              "nivel_confianza": 0.94,
+              "evidencia": "Entre 6.156 y 7.200 s cambia el ángulo de la esfera junto con la muñeca.",
+              "relacion_still_frame": "El cambio es compatible con un movimiento leve de la muñeca, aunque el muestreo limita su evaluación."
+            },
+            {
+              "timestamp_inicio": 7.304,
+              "timestamp_fin": 9.182,
+              "duracion_s": 1.878,
+              "descripcion_visual": "Aparece un detalle de la esfera negra y dorada, seguido de una vista frontal de un reloj dorado con esfera blanca.",
+              "caracteristica": "Primer plano y corte a variante",
+              "nivel_confianza": 0.98,
+              "evidencia": "La esfera negra ocupa el cuadro a 8.139 s; a 8.243 s se ve el reloj dorado completo sobre fondo cálido.",
+              "relacion_still_frame": "La vista frontal cambia ligeramente de tamaño; no se puede confirmar que parta de una fotografía."
+            },
+            {
+              "timestamp_inicio": 9.287,
+              "timestamp_fin": 10.121,
+              "duracion_s": 0.834,
+              "descripcion_visual": "Vista lateral cercana del reloj dorado, con corona y pulsadores visibles.",
+              "caracteristica": "Detalle lateral",
+              "nivel_confianza": 0.97,
+              "evidencia": "Entre 9.287 y 10.121 s cambia ligeramente el encuadre de la caja y sus botones.",
+              "relacion_still_frame": "No se puede atribuir el cambio a movimiento físico del reloj o de la cámara."
+            },
+            {
+              "timestamp_inicio": 10.225,
+              "timestamp_fin": 12.938,
+              "duracion_s": 2.713,
+              "descripcion_visual": "Cuatro variantes del reloj aparecen alineadas con reflejos; después la imagen se oscurece y surge el logotipo.",
+              "caracteristica": "Composición de productos y fundido final",
+              "nivel_confianza": 0.99,
+              "evidencia": "Los cuatro relojes se ven a 10.225–12.738 s; a 12.938 s predomina el logotipo sobre fondo oscuro.",
+              "relacion_still_frame": "La composición se desplaza en pantalla y luego se superpone al cierre gráfico; no se observa una congelación prolongada."
+            },
+            {
+              "timestamp_inicio": 12.938,
+              "timestamp_fin": 13.573,
+              "duracion_s": 0.635,
+              "descripcion_visual": "Cierre gráfico con el nombre CURREN, un destello y texto inferior que aparece progresivamente.",
+              "caracteristica": "Animación gráfica",
+              "nivel_confianza": 0.99,
+              "evidencia": "El texto inferior se desarrolla entre 13.000 y 13.500 s.",
+              "relacion_still_frame": "El cambio del texto indica una secuencia gráfica animada."
+            }
+          ],
+          "repair_mode": "full"
+        },
+        "raw_text": "{\n  \"presentacion_reloj\": \"Relojes en vistas de producto y primeros planos; uno aparece puesto en una muñeca (0.000–12.738 s).\",\n  \"persona_real\": true,\n  \"producto_fisico\": true,\n  \"persona_se_mueve\": true,\n  \"producto_se_mueve\": true,\n  \"movimiento_humano_nivel\": \"bajo\",\n  \"movimiento_producto_nivel\": \"bajo\",\n  \"movimiento_real\": true,\n  \"movimiento_artificial\": true,\n  \"solo_movimiento_camara\": false,\n  \"interaccion_persona_producto\": true,\n  \"fondo_estatico\": false,\n  \"fondo_cambia\": true,\n  \"tipo_transiciones\": \"mixta\",\n  \"usa_fotografias\": false,\n  \"slideshow\": false,\n  \"imagenes_repetidas\": false,\n  \"loops\": false,\n  \"congelamientos_prolongados\": false,\n  \"fotos_pantalla_completa\": false,\n  \"zoom_artificial\": false,\n  \"transiciones_simulan_movimiento\": true,\n  \"segmentos_fotografia_count\": null,\n  \"duracion_estaticos_total_s\": null,\n  \"tramo_quieto_max_s\": null,\n  \"duracion_dinamica_s\": null,\n  \"proporcion_dinamica\": null,\n  \"caracteristicas_recurrentes\": [\n    \"Planos cercanos de esferas con números romanos y brazaletes metálicos (0.000–10.121 s).\",\n    \"Vistas frontales centradas de distintas variantes del reloj (1.461–2.500 s, 5.217–6.052 s y 8.243–9.182 s).\",\n    \"Cambios de encuadre graduales; no puede determinarse si son zoom digital o movimiento de cámara (1.461–2.500 s y 3.965–5.112 s).\",\n    \"Los fotogramas disponibles no permiten confirmar que las vistas de producto procedan de fotografías fijas (0.000–12.738 s).\"\n  ],\n  \"confianza_global\": 0.76,\n  \"hallazgos\": [\n    {\n      \"timestamp_inicio\": 0.0,\n      \"timestamp_fin\": 1.0,\n      \"duracion_s\": 1.0,\n      \"descripcion_visual\": \"Reloj plateado de esfera negra sobre un fondo oscuro con roca; la composición y los reflejos cambian ligeramente.\",\n      \"caracteristica\": \"Vista de producto con cambio de encuadre\",\n      \"nivel_confianza\": 0.92,\n      \"evidencia\": \"La posición de la roca y los reflejos difiere entre 0.000 y 1.000 s.\",\n      \"relacion_still_frame\": \"No se puede determinar si el cambio procede de cámara, iluminación o tratamiento de imagen.\"\n    },\n    {\n      \"timestamp_inicio\": 1.0,\n      \"timestamp_fin\": 2.5,\n      \"duracion_s\": 1.5,\n      \"descripcion_visual\": \"La vista inclinada cambia a una vista frontal del reloj, que aumenta gradualmente de tamaño.\",\n      \"caracteristica\": \"Cambio de plano y acercamiento\",\n      \"nivel_confianza\": 0.95,\n      \"evidencia\": \"A 1.000 s el reloj está inclinado; a 1.461 s aparece frontal y a 2.500 s ocupa más espacio.\",\n      \"relacion_still_frame\": \"El origen del acercamiento no es identificable con estos fotogramas.\"\n    },\n    {\n      \"timestamp_inicio\": 2.5,\n      \"timestamp_fin\": 3.5,\n      \"duracion_s\": 1.0,\n      \"descripcion_visual\": \"La vista frontal se superpone con un primer plano de la esfera.\",\n      \"caracteristica\": \"Fundido entre planos\",\n      \"nivel_confianza\": 0.99,\n      \"evidencia\": \"A 3.000 s se ven simultáneamente la imagen frontal y la esfera ampliada; a 3.500 s domina el primer plano.\",\n      \"relacion_still_frame\": \"La superposición es un efecto de transición; no demuestra que las fuentes sean fotografías.\"\n    },\n    {\n      \"timestamp_inicio\": 3.5,\n      \"timestamp_fin\": 5.112,\n      \"duracion_s\": 1.612,\n      \"descripcion_visual\": \"Primeros planos de la esfera negra, con un cambio a un detalle aún más cerrado y desplazamiento posterior del encuadre.\",\n      \"caracteristica\": \"Detalle y cambio de encuadre\",\n      \"nivel_confianza\": 0.96,\n      \"evidencia\": \"El encuadre cambia entre 3.861 y 3.965 s; entre 3.965 y 5.112 s el detalle azul se desplaza en pantalla.\",\n      \"relacion_still_frame\": \"No es posible distinguir con certeza entre cámara y transformación digital.\"\n    },\n    {\n      \"timestamp_inicio\": 5.112,\n      \"timestamp_fin\": 6.052,\n      \"duracion_s\": 0.94,\n      \"descripcion_visual\": \"Cambia a un reloj plateado de esfera blanca, centrado sobre fondo azul oscuro.\",\n      \"caracteristica\": \"Corte y variante de producto\",\n      \"nivel_confianza\": 0.98,\n      \"evidencia\": \"El detalle negro de 5.112 s es sustituido por la vista frontal blanca de 5.217 s; el encuadre se amplía hasta 6.052 s.\",\n      \"relacion_still_frame\": \"La pose es estable, pero el aumento de tamaño impide considerar el tramo un fotograma congelado sin más evidencia.\"\n    },\n    {\n      \"timestamp_inicio\": 6.156,\n      \"timestamp_fin\": 7.2,\n      \"duracion_s\": 1.044,\n      \"descripcion_visual\": \"Una muñeca lleva un reloj negro con detalles dorados; la orientación de la muñeca y del reloj cambia ligeramente.\",\n      \"caracteristica\": \"Persona usando el producto\",\n      \"nivel_confianza\": 0.94,\n      \"evidencia\": \"Entre 6.156 y 7.200 s cambia el ángulo de la esfera junto con la muñeca.\",\n      \"relacion_still_frame\": \"El cambio es compatible con un movimiento leve de la muñeca, aunque el muestreo limita su evaluación.\"\n    },\n    {\n      \"timestamp_inicio\": 7.304,\n      \"timestamp_fin\": 9.182,\n      \"duracion_s\": 1.878,\n      \"descripcion_visual\": \"Aparece un detalle de la esfera negra y dorada, seguido de una vista frontal de un reloj dorado con esfera blanca.\",\n      \"caracteristica\": \"Primer plano y corte a variante\",\n      \"nivel_confianza\": 0.98,\n      \"evidencia\": \"La esfera negra ocupa el cuadro a 8.139 s; a 8.243 s se ve el reloj dorado completo sobre fondo cálido.\",\n      \"relacion_still_frame\": \"La vista frontal cambia ligeramente de tamaño; no se puede confirmar que parta de una fotografía.\"\n    },\n    {\n      \"timestamp_inicio\": 9.287,\n      \"timestamp_fin\": 10.121,\n      \"duracion_s\": 0.834,\n      \"descripcion_visual\": \"Vista lateral cercana del reloj dorado, con corona y pulsadores visibles.\",\n      \"caracteristica\": \"Detalle lateral\",\n      \"nivel_confianza\": 0.97,\n      \"evidencia\": \"Entre 9.287 y 10.121 s cambia ligeramente el encuadre de la caja y sus botones.\",\n      \"relacion_still_frame\": \"No se puede atribuir el cambio a movimiento físico del reloj o de la cámara.\"\n    },\n    {\n      \"timestamp_inicio\": 10.225,\n      \"timestamp_fin\": 12.938,\n      \"duracion_s\": 2.713,\n      \"descripcion_visual\": \"Cuatro variantes del reloj aparecen alineadas con reflejos; después la imagen se oscurece y surge el logotipo.\",\n      \"caracteristica\": \"Composición de productos y fundido final\",\n      \"nivel_confianza\": 0.99,\n      \"evidencia\": \"Los cuatro relojes se ven a 10.225–12.738 s; a 12.938 s predomina el logotipo sobre fondo oscuro.\",\n      \"relacion_still_frame\": \"La composición se desplaza en pantalla y luego se superpone al cierre gráfico; no se observa una congelación prolongada.\"\n    },\n    {\n      \"timestamp_inicio\": 12.938,\n      \"timestamp_fin\": 13.573,\n      \"duracion_s\": 0.635,\n      \"descripcion_visual\": \"Cierre gráfico con el nombre CURREN, un destello y texto inferior que aparece progresivamente.\",\n      \"caracteristica\": \"Animación gráfica\",\n      \"nivel_confianza\": 0.99,\n      \"evidencia\": \"El texto inferior se desarrolla entre 13.000 y 13.500 s.\",\n      \"relacion_still_frame\": \"El cambio del texto indica una secuencia gráfica animada.\"\n    }\n  ]\n}",
+        "usage": {
+          "provider": "openai",
+          "model": "gpt-6.1-terra",
+          "frames_sent": 72,
+          "prompt_tokens": 38475,
+          "completion_tokens": 2089,
+          "total_tokens": 40564,
+          "usd_estimado": 0.007025,
+          "message_keys": [
+            "role",
+            "content",
+            "refusal",
+            "annotations"
+          ]
+        },
+        "nota_ceguera": "El proveedor no recibió carpeta TRUE/FALSE ni resultado TikTok. asserted_group_meta solo se usa en agregados posteriores."
+      }
+    },
+    {
+      "id_tiktok": "7687468644309208341",
+      "estado": "analizado",
+      "segmentos_problematicos": [],
+      "analisis": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "investigacion": "ia_multimodal",
+        "case_id": "7687468644309208341",
+        "archivo": "7687468644309208341.mp4",
+        "ruta": "/home/luis/Documentos/testvideos/FALSE/False/7687468644309208341.mp4",
+        "asserted_group_meta": "penalizado_afirmado",
+        "modo_analisis": "openai",
+        "proveedor": "openai",
+        "proveedor_status": {
+          "available": true,
+          "provider": "openai"
+        },
+        "frames_index": "data/experimental/frames/7687468644309208341/index.json",
+        "n_frames": 74,
+        "duration_s": 15.067,
+        "motion_summary": {
+          "real_motion_s": 12.729,
+          "low_variation_s": 0,
+          "longest_low_variation_s": 0.0,
+          "cut_count": 8,
+          "slideshow": false,
+          "loop": true,
+          "risk_score": 52.17,
+          "technical_severity_peak": 52.17,
+          "category": "revisar"
+        },
+        "findings_motion": [
+          {
+            "type": "loop",
+            "start_s": 12.312,
+            "end_s": 14.399,
+            "title": "Secuencia visual repetida"
+          }
+        ],
+        "loop_observation": {
+          "start_s": 12.312,
+          "end_s": 14.399,
+          "duration_s": 2.087,
+          "period_s": 0.626,
+          "mean_hamming": 1.9,
+          "entra_en_hallazgo": true,
+          "motivo_si_no_entra": ""
+        },
+        "features": {
+          "persona_real": false,
+          "producto_fisico": null,
+          "persona_se_mueve": false,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "movimiento_artificial": true,
+          "solo_movimiento_camara": false,
+          "interaccion_persona_producto": false,
+          "fondo_estatico": true,
+          "fondo_cambia": true,
+          "usa_fotografias": null,
+          "slideshow": null,
+          "imagenes_repetidas": null,
+          "loops": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": null,
+          "zoom_artificial": null,
+          "transiciones_simulan_movimiento": false,
+          "presentacion_reloj": "Relojes CURREN con motivos florales, mostrados individualmente, en detalle y en grupos sobre fondos decorativos (0.000–15.000 s).",
+          "movimiento_humano_nivel": "ninguno",
+          "movimiento_producto_nivel": "bajo",
+          "tipo_transiciones": "mixta",
+          "segmentos_fotografia_count": null,
+          "duracion_estaticos_total_s": null,
+          "caracteristicas_recurrentes": [
+            "Relojes con esfera floral y caja de tono dorado (0.000–14.500 s).",
+            "Composiciones con flores y telas decorativas (0.000–1.000 s; 5.500–14.500 s).",
+            "Variantes de correa y esfera en distintos colores (1.000–2.295 s; 7.095–14.500 s).",
+            "Encuadres de producto sin personas visibles (0.000–15.000 s)."
+          ],
+          "duracion_dinamica_s": 12.729,
+          "proporcion_dinamica": 0.8448,
+          "tramo_quieto_max_s": 0.0,
+          "riesgo_tecnico": 52.17,
+          "gravedad_tecnica": 52.17,
+          "confianza_global": 0.8,
+          "hallazgos": [
+            {
+              "timestamp_inicio": 0.0,
+              "timestamp_fin": 0.939,
+              "duracion_s": 0.939,
+              "descripcion_visual": "Reloj oscuro frontal entre flores; aumenta ligeramente de tamaño en el encuadre.",
+              "caracteristica": "Plano de producto con acercamiento",
+              "nivel_confianza": 0.97,
+              "evidencia": "La esfera ocupa más espacio en 0.939 s que en 0.000 s; no puede distinguirse con certeza un zoom digital de un movimiento de cámara.",
+              "relacion_still_frame": "Composición similar entre muestras, pero no idéntica."
+            },
+            {
+              "timestamp_inicio": 0.939,
+              "timestamp_fin": 2.295,
+              "duracion_s": 1.356,
+              "descripcion_visual": "Cambio a una vista superior de varios relojes de colores dispuestos radialmente sobre una superficie clara.",
+              "caracteristica": "Corte y cambio de encuadre",
+              "nivel_confianza": 0.98,
+              "evidencia": "El reloj individual de 0.939 s es sustituido por el grupo en 1.000 s; el encuadre del grupo cambia ligeramente hasta 2.295 s.",
+              "relacion_still_frame": "Los relojes conservan su disposición relativa; no se confirma una fotografía fija."
+            },
+            {
+              "timestamp_inicio": 2.399,
+              "timestamp_fin": 3.0,
+              "duracion_s": 0.601,
+              "descripcion_visual": "La vista del grupo se mezcla con un primerísimo plano de la esfera floral.",
+              "caracteristica": "Fundido encadenado",
+              "nivel_confianza": 0.99,
+              "evidencia": "Ambas imágenes aparecen superpuestas en 2.500 y 2.704 s; en 3.000 s domina el detalle de la esfera.",
+              "relacion_still_frame": "La superposición es una transición editada, no prueba de una imagen fija."
+            },
+            {
+              "timestamp_inicio": 3.0,
+              "timestamp_fin": 5.0,
+              "duracion_s": 2.0,
+              "descripcion_visual": "Se muestran detalles de la esfera, las flores y la marca; la aguja fina cambia de posición.",
+              "caracteristica": "Detalle y movimiento leve del reloj",
+              "nivel_confianza": 0.9,
+              "evidencia": "Entre 4.000 y 5.000 s la aguja fina cambia de ángulo respecto a la esfera; también cambia el encuadre.",
+              "relacion_still_frame": "El cambio de la aguja es incompatible con una única imagen completamente inmóvil durante ese intervalo."
+            },
+            {
+              "timestamp_inicio": 5.5,
+              "timestamp_fin": 7.0,
+              "duracion_s": 1.5,
+              "descripcion_visual": "Reaparece un reloj oscuro frontal en una composición floral semejante a la inicial.",
+              "caracteristica": "Retorno de composición",
+              "nivel_confianza": 0.95,
+              "evidencia": "La rosa clara, la correa oscura y la esfera floral se parecen a los visibles en 0.000–0.939 s.",
+              "relacion_still_frame": "La similitud no demuestra que se reutilice exactamente la misma imagen ni que exista un loop."
+            },
+            {
+              "timestamp_inicio": 7.095,
+              "timestamp_fin": 11.686,
+              "duracion_s": 4.591,
+              "descripcion_visual": "Se suceden relojes frontales rojo, azul, claro y oscuro, con fondos florales o textiles de colores coordinados.",
+              "caracteristica": "Variantes de producto y cortes",
+              "nivel_confianza": 0.98,
+              "evidencia": "Se observan cambios entre 8.347–8.451 s, 9.599–9.704 s y 10.434–10.500 s; dentro de cada vista hay pequeños cambios de encuadre.",
+              "relacion_still_frame": "Las composiciones son muy similares dentro de cada variante, pero no se puede confirmar su origen fotográfico."
+            },
+            {
+              "timestamp_inicio": 11.895,
+              "timestamp_fin": 12.303,
+              "duracion_s": 0.408,
+              "descripcion_visual": "El reloj oscuro se superpone progresivamente a una fila de cinco relojes.",
+              "caracteristica": "Fundido encadenado",
+              "nivel_confianza": 0.99,
+              "evidencia": "En 12.000 y 12.103 s se distinguen simultáneamente el reloj grande y la fila; en 12.303 s predomina la fila.",
+              "relacion_still_frame": "La mezcla visible procede de una transición; no identifica por sí sola imágenes fijas."
+            },
+            {
+              "timestamp_inicio": 12.303,
+              "timestamp_fin": 15.0,
+              "duracion_s": 2.697,
+              "descripcion_visual": "Cinco relojes aparecen alineados; se incorpora la marca y el lema y la imagen se oscurece al final.",
+              "caracteristica": "Plano final con texto y fundido de salida",
+              "nivel_confianza": 0.99,
+              "evidencia": "El texto aparece entre 12.312 y 13.000 s; el encuadre cambia ligeramente hasta 14.500 s y se oscurece entre 14.733 y 15.000 s.",
+              "relacion_still_frame": "La disposición permanece similar, pero los cambios de encuadre y luminosidad impiden afirmar un congelamiento prolongado."
+            }
+          ]
+        },
+        "multimodal_raw": {
+          "presentacion_reloj": "Relojes CURREN con motivos florales, mostrados individualmente, en detalle y en grupos sobre fondos decorativos (0.000–15.000 s).",
+          "persona_real": false,
+          "producto_fisico": null,
+          "persona_se_mueve": false,
+          "producto_se_mueve": true,
+          "movimiento_humano_nivel": "ninguno",
+          "movimiento_producto_nivel": "bajo",
+          "movimiento_real": true,
+          "movimiento_artificial": true,
+          "solo_movimiento_camara": false,
+          "interaccion_persona_producto": false,
+          "fondo_estatico": true,
+          "fondo_cambia": true,
+          "tipo_transiciones": "mixta",
+          "usa_fotografias": null,
+          "slideshow": null,
+          "imagenes_repetidas": null,
+          "loops": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": null,
+          "zoom_artificial": null,
+          "transiciones_simulan_movimiento": false,
+          "segmentos_fotografia_count": null,
+          "duracion_estaticos_total_s": null,
+          "tramo_quieto_max_s": null,
+          "duracion_dinamica_s": null,
+          "proporcion_dinamica": null,
+          "caracteristicas_recurrentes": [
+            "Relojes con esfera floral y caja de tono dorado (0.000–14.500 s).",
+            "Composiciones con flores y telas decorativas (0.000–1.000 s; 5.500–14.500 s).",
+            "Variantes de correa y esfera en distintos colores (1.000–2.295 s; 7.095–14.500 s).",
+            "Encuadres de producto sin personas visibles (0.000–15.000 s)."
+          ],
+          "confianza_global": 0.8,
+          "hallazgos": [
+            {
+              "timestamp_inicio": 0.0,
+              "timestamp_fin": 0.939,
+              "duracion_s": 0.939,
+              "descripcion_visual": "Reloj oscuro frontal entre flores; aumenta ligeramente de tamaño en el encuadre.",
+              "caracteristica": "Plano de producto con acercamiento",
+              "nivel_confianza": 0.97,
+              "evidencia": "La esfera ocupa más espacio en 0.939 s que en 0.000 s; no puede distinguirse con certeza un zoom digital de un movimiento de cámara.",
+              "relacion_still_frame": "Composición similar entre muestras, pero no idéntica."
+            },
+            {
+              "timestamp_inicio": 0.939,
+              "timestamp_fin": 2.295,
+              "duracion_s": 1.356,
+              "descripcion_visual": "Cambio a una vista superior de varios relojes de colores dispuestos radialmente sobre una superficie clara.",
+              "caracteristica": "Corte y cambio de encuadre",
+              "nivel_confianza": 0.98,
+              "evidencia": "El reloj individual de 0.939 s es sustituido por el grupo en 1.000 s; el encuadre del grupo cambia ligeramente hasta 2.295 s.",
+              "relacion_still_frame": "Los relojes conservan su disposición relativa; no se confirma una fotografía fija."
+            },
+            {
+              "timestamp_inicio": 2.399,
+              "timestamp_fin": 3.0,
+              "duracion_s": 0.601,
+              "descripcion_visual": "La vista del grupo se mezcla con un primerísimo plano de la esfera floral.",
+              "caracteristica": "Fundido encadenado",
+              "nivel_confianza": 0.99,
+              "evidencia": "Ambas imágenes aparecen superpuestas en 2.500 y 2.704 s; en 3.000 s domina el detalle de la esfera.",
+              "relacion_still_frame": "La superposición es una transición editada, no prueba de una imagen fija."
+            },
+            {
+              "timestamp_inicio": 3.0,
+              "timestamp_fin": 5.0,
+              "duracion_s": 2.0,
+              "descripcion_visual": "Se muestran detalles de la esfera, las flores y la marca; la aguja fina cambia de posición.",
+              "caracteristica": "Detalle y movimiento leve del reloj",
+              "nivel_confianza": 0.9,
+              "evidencia": "Entre 4.000 y 5.000 s la aguja fina cambia de ángulo respecto a la esfera; también cambia el encuadre.",
+              "relacion_still_frame": "El cambio de la aguja es incompatible con una única imagen completamente inmóvil durante ese intervalo."
+            },
+            {
+              "timestamp_inicio": 5.5,
+              "timestamp_fin": 7.0,
+              "duracion_s": 1.5,
+              "descripcion_visual": "Reaparece un reloj oscuro frontal en una composición floral semejante a la inicial.",
+              "caracteristica": "Retorno de composición",
+              "nivel_confianza": 0.95,
+              "evidencia": "La rosa clara, la correa oscura y la esfera floral se parecen a los visibles en 0.000–0.939 s.",
+              "relacion_still_frame": "La similitud no demuestra que se reutilice exactamente la misma imagen ni que exista un loop."
+            },
+            {
+              "timestamp_inicio": 7.095,
+              "timestamp_fin": 11.686,
+              "duracion_s": 4.591,
+              "descripcion_visual": "Se suceden relojes frontales rojo, azul, claro y oscuro, con fondos florales o textiles de colores coordinados.",
+              "caracteristica": "Variantes de producto y cortes",
+              "nivel_confianza": 0.98,
+              "evidencia": "Se observan cambios entre 8.347–8.451 s, 9.599–9.704 s y 10.434–10.500 s; dentro de cada vista hay pequeños cambios de encuadre.",
+              "relacion_still_frame": "Las composiciones son muy similares dentro de cada variante, pero no se puede confirmar su origen fotográfico."
+            },
+            {
+              "timestamp_inicio": 11.895,
+              "timestamp_fin": 12.303,
+              "duracion_s": 0.408,
+              "descripcion_visual": "El reloj oscuro se superpone progresivamente a una fila de cinco relojes.",
+              "caracteristica": "Fundido encadenado",
+              "nivel_confianza": 0.99,
+              "evidencia": "En 12.000 y 12.103 s se distinguen simultáneamente el reloj grande y la fila; en 12.303 s predomina la fila.",
+              "relacion_still_frame": "La mezcla visible procede de una transición; no identifica por sí sola imágenes fijas."
+            },
+            {
+              "timestamp_inicio": 12.303,
+              "timestamp_fin": 15.0,
+              "duracion_s": 2.697,
+              "descripcion_visual": "Cinco relojes aparecen alineados; se incorpora la marca y el lema y la imagen se oscurece al final.",
+              "caracteristica": "Plano final con texto y fundido de salida",
+              "nivel_confianza": 0.99,
+              "evidencia": "El texto aparece entre 12.312 y 13.000 s; el encuadre cambia ligeramente hasta 14.500 s y se oscurece entre 14.733 y 15.000 s.",
+              "relacion_still_frame": "La disposición permanece similar, pero los cambios de encuadre y luminosidad impiden afirmar un congelamiento prolongado."
+            }
+          ],
+          "repair_mode": "full"
+        },
+        "raw_text": "{\n  \"presentacion_reloj\": \"Relojes CURREN con motivos florales, mostrados individualmente, en detalle y en grupos sobre fondos decorativos (0.000–15.000 s).\",\n  \"persona_real\": false,\n  \"producto_fisico\": null,\n  \"persona_se_mueve\": false,\n  \"producto_se_mueve\": true,\n  \"movimiento_humano_nivel\": \"ninguno\",\n  \"movimiento_producto_nivel\": \"bajo\",\n  \"movimiento_real\": true,\n  \"movimiento_artificial\": true,\n  \"solo_movimiento_camara\": false,\n  \"interaccion_persona_producto\": false,\n  \"fondo_estatico\": true,\n  \"fondo_cambia\": true,\n  \"tipo_transiciones\": \"mixta\",\n  \"usa_fotografias\": null,\n  \"slideshow\": null,\n  \"imagenes_repetidas\": null,\n  \"loops\": false,\n  \"congelamientos_prolongados\": false,\n  \"fotos_pantalla_completa\": null,\n  \"zoom_artificial\": null,\n  \"transiciones_simulan_movimiento\": false,\n  \"segmentos_fotografia_count\": null,\n  \"duracion_estaticos_total_s\": null,\n  \"tramo_quieto_max_s\": null,\n  \"duracion_dinamica_s\": null,\n  \"proporcion_dinamica\": null,\n  \"caracteristicas_recurrentes\": [\n    \"Relojes con esfera floral y caja de tono dorado (0.000–14.500 s).\",\n    \"Composiciones con flores y telas decorativas (0.000–1.000 s; 5.500–14.500 s).\",\n    \"Variantes de correa y esfera en distintos colores (1.000–2.295 s; 7.095–14.500 s).\",\n    \"Encuadres de producto sin personas visibles (0.000–15.000 s).\"\n  ],\n  \"confianza_global\": 0.8,\n  \"hallazgos\": [\n    {\n      \"timestamp_inicio\": 0.0,\n      \"timestamp_fin\": 0.939,\n      \"duracion_s\": 0.939,\n      \"descripcion_visual\": \"Reloj oscuro frontal entre flores; aumenta ligeramente de tamaño en el encuadre.\",\n      \"caracteristica\": \"Plano de producto con acercamiento\",\n      \"nivel_confianza\": 0.97,\n      \"evidencia\": \"La esfera ocupa más espacio en 0.939 s que en 0.000 s; no puede distinguirse con certeza un zoom digital de un movimiento de cámara.\",\n      \"relacion_still_frame\": \"Composición similar entre muestras, pero no idéntica.\"\n    },\n    {\n      \"timestamp_inicio\": 0.939,\n      \"timestamp_fin\": 2.295,\n      \"duracion_s\": 1.356,\n      \"descripcion_visual\": \"Cambio a una vista superior de varios relojes de colores dispuestos radialmente sobre una superficie clara.\",\n      \"caracteristica\": \"Corte y cambio de encuadre\",\n      \"nivel_confianza\": 0.98,\n      \"evidencia\": \"El reloj individual de 0.939 s es sustituido por el grupo en 1.000 s; el encuadre del grupo cambia ligeramente hasta 2.295 s.\",\n      \"relacion_still_frame\": \"Los relojes conservan su disposición relativa; no se confirma una fotografía fija.\"\n    },\n    {\n      \"timestamp_inicio\": 2.399,\n      \"timestamp_fin\": 3.0,\n      \"duracion_s\": 0.601,\n      \"descripcion_visual\": \"La vista del grupo se mezcla con un primerísimo plano de la esfera floral.\",\n      \"caracteristica\": \"Fundido encadenado\",\n      \"nivel_confianza\": 0.99,\n      \"evidencia\": \"Ambas imágenes aparecen superpuestas en 2.500 y 2.704 s; en 3.000 s domina el detalle de la esfera.\",\n      \"relacion_still_frame\": \"La superposición es una transición editada, no prueba de una imagen fija.\"\n    },\n    {\n      \"timestamp_inicio\": 3.0,\n      \"timestamp_fin\": 5.0,\n      \"duracion_s\": 2.0,\n      \"descripcion_visual\": \"Se muestran detalles de la esfera, las flores y la marca; la aguja fina cambia de posición.\",\n      \"caracteristica\": \"Detalle y movimiento leve del reloj\",\n      \"nivel_confianza\": 0.9,\n      \"evidencia\": \"Entre 4.000 y 5.000 s la aguja fina cambia de ángulo respecto a la esfera; también cambia el encuadre.\",\n      \"relacion_still_frame\": \"El cambio de la aguja es incompatible con una única imagen completamente inmóvil durante ese intervalo.\"\n    },\n    {\n      \"timestamp_inicio\": 5.5,\n      \"timestamp_fin\": 7.0,\n      \"duracion_s\": 1.5,\n      \"descripcion_visual\": \"Reaparece un reloj oscuro frontal en una composición floral semejante a la inicial.\",\n      \"caracteristica\": \"Retorno de composición\",\n      \"nivel_confianza\": 0.95,\n      \"evidencia\": \"La rosa clara, la correa oscura y la esfera floral se parecen a los visibles en 0.000–0.939 s.\",\n      \"relacion_still_frame\": \"La similitud no demuestra que se reutilice exactamente la misma imagen ni que exista un loop.\"\n    },\n    {\n      \"timestamp_inicio\": 7.095,\n      \"timestamp_fin\": 11.686,\n      \"duracion_s\": 4.591,\n      \"descripcion_visual\": \"Se suceden relojes frontales rojo, azul, claro y oscuro, con fondos florales o textiles de colores coordinados.\",\n      \"caracteristica\": \"Variantes de producto y cortes\",\n      \"nivel_confianza\": 0.98,\n      \"evidencia\": \"Se observan cambios entre 8.347–8.451 s, 9.599–9.704 s y 10.434–10.500 s; dentro de cada vista hay pequeños cambios de encuadre.\",\n      \"relacion_still_frame\": \"Las composiciones son muy similares dentro de cada variante, pero no se puede confirmar su origen fotográfico.\"\n    },\n    {\n      \"timestamp_inicio\": 11.895,\n      \"timestamp_fin\": 12.303,\n      \"duracion_s\": 0.408,\n      \"descripcion_visual\": \"El reloj oscuro se superpone progresivamente a una fila de cinco relojes.\",\n      \"caracteristica\": \"Fundido encadenado\",\n      \"nivel_confianza\": 0.99,\n      \"evidencia\": \"En 12.000 y 12.103 s se distinguen simultáneamente el reloj grande y la fila; en 12.303 s predomina la fila.\",\n      \"relacion_still_frame\": \"La mezcla visible procede de una transición; no identifica por sí sola imágenes fijas.\"\n    },\n    {\n      \"timestamp_inicio\": 12.303,\n      \"timestamp_fin\": 15.0,\n      \"duracion_s\": 2.697,\n      \"descripcion_visual\": \"Cinco relojes aparecen alineados; se incorpora la marca y el lema y la imagen se oscurece al final.\",\n      \"caracteristica\": \"Plano final con texto y fundido de salida\",\n      \"nivel_confianza\": 0.99,\n      \"evidencia\": \"El texto aparece entre 12.312 y 13.000 s; el encuadre cambia ligeramente hasta 14.500 s y se oscurece entre 14.733 y 15.000 s.\",\n      \"relacion_still_frame\": \"La disposición permanece similar, pero los cambios de encuadre y luminosidad impiden afirmar un congelamiento prolongado.\"\n    }\n  ]\n}",
+        "usage": {
+          "provider": "openai",
+          "model": "gpt-6.1-terra",
+          "frames_sent": 72,
+          "prompt_tokens": 38475,
+          "completion_tokens": 1937,
+          "total_tokens": 40412,
+          "usd_estimado": 0.006933,
+          "message_keys": [
+            "role",
+            "content",
+            "refusal",
+            "annotations"
+          ]
+        },
+        "nota_ceguera": "El proveedor no recibió carpeta TRUE/FALSE ni resultado TikTok. asserted_group_meta solo se usa en agregados posteriores."
+      }
+    },
+    {
+      "id_tiktok": "7684497442854718740",
+      "estado": "analizado",
+      "segmentos_problematicos": [],
+      "analisis": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "investigacion": "ia_multimodal",
+        "case_id": "7684497442854718740",
+        "archivo": "7684497442854718740.mp4",
+        "ruta": "/home/luis/Documentos/testvideos/FALSE/False/7684497442854718740.mp4",
+        "asserted_group_meta": "penalizado_afirmado",
+        "modo_analisis": "openai",
+        "proveedor": "openai",
+        "proveedor_status": {
+          "available": true,
+          "provider": "openai"
+        },
+        "frames_index": "data/experimental/frames/7684497442854718740/index.json",
+        "n_frames": 87,
+        "duration_s": 15.067,
+        "motion_summary": {
+          "real_motion_s": 10.643,
+          "low_variation_s": 1.669,
+          "longest_low_variation_s": 1.669,
+          "cut_count": 8,
+          "slideshow": false,
+          "loop": false,
+          "risk_score": 41.74,
+          "technical_severity_peak": 41.74,
+          "category": "revisar"
+        },
+        "findings_motion": [
+          {
+            "type": "end_card",
+            "start_s": 12.521,
+            "end_s": 14.19,
+            "title": "Posible pantalla final estática"
+          }
+        ],
+        "loop_observation": null,
+        "features": {
+          "persona_real": null,
+          "producto_fisico": null,
+          "persona_se_mueve": true,
+          "producto_se_mueve": true,
+          "movimiento_real": true,
+          "movimiento_artificial": true,
+          "solo_movimiento_camara": false,
+          "interaccion_persona_producto": true,
+          "fondo_estatico": true,
+          "fondo_cambia": true,
+          "usa_fotografias": false,
+          "slideshow": false,
+          "imagenes_repetidas": false,
+          "loops": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "presentacion_reloj": "Relojes CURREN en la muñeca de un hombre y en planos de producto, detalles y agrupaciones (0.000–12.207 s).",
+          "movimiento_humano_nivel": "bajo",
+          "movimiento_producto_nivel": "bajo",
+          "tipo_transiciones": "mixta",
+          "segmentos_fotografia_count": null,
+          "duracion_estaticos_total_s": null,
+          "caracteristicas_recurrentes": [
+            "Relojes de brazalete metálico y esferas claras u oscuras (0.000–12.207 s).",
+            "Fondos oscuros y superficies reflectantes en planos de producto (1.252–2.295 s; 9.287–12.207 s).",
+            "Encuadres cercanos y cambios graduales de escala o ángulo (1.252–2.295 s; 7.500–8.347 s).",
+            "Cortes entre composiciones de producto y fundido final hacia la marca (2.295–2.500 s; 12.207–12.500 s)."
+          ],
+          "duracion_dinamica_s": 10.643,
+          "proporcion_dinamica": 0.7064,
+          "tramo_quieto_max_s": 1.669,
+          "riesgo_tecnico": 41.74,
+          "gravedad_tecnica": 41.74,
+          "confianza_global": 0.77,
+          "hallazgos": [
+            {
+              "timestamp_inicio": 0.0,
+              "timestamp_fin": 1.147,
+              "duracion_s": 1.147,
+              "descripcion_visual": "Un hombre con traje lleva un reloj de esfera clara y acerca la otra mano al puño.",
+              "caracteristica": "Interacción y movimiento humano leve",
+              "nivel_confianza": 0.87,
+              "evidencia": "Entre 0.000 y 1.147 s cambian ligeramente el encuadre y la posición de las manos; el reloj permanece sujeto a la muñeca. La imagen no permite verificar si la persona o el reloj son físicos.",
+              "relacion_still_frame": "Los fotogramas muestran variaciones; no se confirma una fotografía fija."
+            },
+            {
+              "timestamp_inicio": 1.252,
+              "timestamp_fin": 2.295,
+              "duracion_s": 1.043,
+              "descripcion_visual": "Reloj plateado de esfera clara, frontal, sobre fondo azul oscuro con reflejo.",
+              "caracteristica": "Plano de producto con acercamiento",
+              "nivel_confianza": 0.92,
+              "evidencia": "El reloj aumenta gradualmente de tamaño entre 1.252 y 2.295 s. No puede determinarse si el acercamiento es óptico o digital.",
+              "relacion_still_frame": "Composición similar entre fotogramas, con cambio de escala."
+            },
+            {
+              "timestamp_inicio": 2.5,
+              "timestamp_fin": 3.5,
+              "duracion_s": 1.0,
+              "descripcion_visual": "Detalle de la esfera clara con marca, agujas y fecha.",
+              "caracteristica": "Corte a detalle y variación de luz",
+              "nivel_confianza": 0.94,
+              "evidencia": "Entre 2.295 y 2.500 s cambia bruscamente el encuadre; de 2.500 a 3.500 s varían el encuadre y los reflejos.",
+              "relacion_still_frame": "Los cambios visibles no permiten confirmar una fotografía animada."
+            },
+            {
+              "timestamp_inicio": 3.548,
+              "timestamp_fin": 4.696,
+              "duracion_s": 1.148,
+              "descripcion_visual": "Reloj claro inclinado sobre una superficie oscura texturizada.",
+              "caracteristica": "Plano de producto casi quieto",
+              "nivel_confianza": 0.88,
+              "evidencia": "Entre 3.548 y 4.696 s la composición se mantiene semejante, con cambios pequeños de encuadre y reflejos.",
+              "relacion_still_frame": "Se parece a un plano posado; no se demuestra un congelamiento."
+            },
+            {
+              "timestamp_inicio": 4.8,
+              "timestamp_fin": 5.843,
+              "duracion_s": 1.043,
+              "descripcion_visual": "Reloj frontal con esfera negra y brazalete plateado.",
+              "caracteristica": "Corte y acercamiento",
+              "nivel_confianza": 0.92,
+              "evidencia": "La composición cambia entre 4.696 y 4.800 s y el reloj crece en el encuadre hasta 5.843 s.",
+              "relacion_still_frame": "Hay cambio gradual de escala, sin prueba de que la fuente sea una foto."
+            },
+            {
+              "timestamp_inicio": 5.947,
+              "timestamp_fin": 7.0,
+              "duracion_s": 1.053,
+              "descripcion_visual": "Primer plano de un reloj negro en la muñeca de una persona con traje; la otra mano está junto al puño.",
+              "caracteristica": "Interacción y acercamiento",
+              "nivel_confianza": 0.9,
+              "evidencia": "Entre 5.947 y 7.000 s cambia el encuadre y la posición visible de las manos y el reloj.",
+              "relacion_still_frame": "La secuencia cambia entre fotogramas; no se confirma una imagen fija."
+            },
+            {
+              "timestamp_inicio": 7.5,
+              "timestamp_fin": 9.182,
+              "duracion_s": 1.682,
+              "descripcion_visual": "Detalle de un reloj negro que cambia de orientación, seguido de un detalle de la tapa trasera plateada.",
+              "caracteristica": "Cambio de ángulo y corte",
+              "nivel_confianza": 0.94,
+              "evidencia": "La esfera cambia de orientación entre 7.500 y 8.347 s; entre 8.347 y 8.451 s aparece la tapa trasera. No se puede atribuir el giro con certeza al producto, a la cámara o a edición.",
+              "relacion_still_frame": "Hay cambios de perspectiva y reflejos; no se identifica una fotografía fija."
+            },
+            {
+              "timestamp_inicio": 9.287,
+              "timestamp_fin": 12.103,
+              "duracion_s": 2.816,
+              "descripcion_visual": "Primero aparecen dos relojes frontales y luego cuatro relojes sobre una superficie reflectante.",
+              "caracteristica": "Agrupaciones de producto",
+              "nivel_confianza": 0.96,
+              "evidencia": "Dos relojes aparecen desde 9.287 s; a 11.000 s ya se ven cuatro. La última composición permanece muy parecida entre 11.486 y 12.103 s.",
+              "relacion_still_frame": "El grupo final es casi estático, pero el muestreo no permite medir un congelamiento exacto."
+            },
+            {
+              "timestamp_inicio": 12.207,
+              "timestamp_fin": 13.355,
+              "duracion_s": 1.148,
+              "descripcion_visual": "Aparece el logotipo CURREN MÉXICO sobre los relojes y después queda sobre fondo oscuro.",
+              "caracteristica": "Fundido y gráfico superpuesto",
+              "nivel_confianza": 0.98,
+              "evidencia": "El texto se superpone a los relojes en 12.207–12.321 s; a 12.500 s los relojes han desaparecido y el eslogan termina de hacerse visible hacia 13.000 s.",
+              "relacion_still_frame": "El cambio de opacidad es una transición gráfica; la tarjeta final es casi estática."
+            }
+          ]
+        },
+        "multimodal_raw": {
+          "presentacion_reloj": "Relojes CURREN en la muñeca de un hombre y en planos de producto, detalles y agrupaciones (0.000–12.207 s).",
+          "persona_real": null,
+          "producto_fisico": null,
+          "persona_se_mueve": true,
+          "producto_se_mueve": true,
+          "movimiento_humano_nivel": "bajo",
+          "movimiento_producto_nivel": "bajo",
+          "movimiento_real": true,
+          "movimiento_artificial": true,
+          "solo_movimiento_camara": false,
+          "interaccion_persona_producto": true,
+          "fondo_estatico": true,
+          "fondo_cambia": true,
+          "tipo_transiciones": "mixta",
+          "usa_fotografias": false,
+          "slideshow": false,
+          "imagenes_repetidas": false,
+          "loops": false,
+          "congelamientos_prolongados": false,
+          "fotos_pantalla_completa": false,
+          "zoom_artificial": false,
+          "transiciones_simulan_movimiento": false,
+          "segmentos_fotografia_count": null,
+          "duracion_estaticos_total_s": null,
+          "tramo_quieto_max_s": null,
+          "duracion_dinamica_s": null,
+          "proporcion_dinamica": null,
+          "caracteristicas_recurrentes": [
+            "Relojes de brazalete metálico y esferas claras u oscuras (0.000–12.207 s).",
+            "Fondos oscuros y superficies reflectantes en planos de producto (1.252–2.295 s; 9.287–12.207 s).",
+            "Encuadres cercanos y cambios graduales de escala o ángulo (1.252–2.295 s; 7.500–8.347 s).",
+            "Cortes entre composiciones de producto y fundido final hacia la marca (2.295–2.500 s; 12.207–12.500 s)."
+          ],
+          "confianza_global": 0.77,
+          "hallazgos": [
+            {
+              "timestamp_inicio": 0.0,
+              "timestamp_fin": 1.147,
+              "duracion_s": 1.147,
+              "descripcion_visual": "Un hombre con traje lleva un reloj de esfera clara y acerca la otra mano al puño.",
+              "caracteristica": "Interacción y movimiento humano leve",
+              "nivel_confianza": 0.87,
+              "evidencia": "Entre 0.000 y 1.147 s cambian ligeramente el encuadre y la posición de las manos; el reloj permanece sujeto a la muñeca. La imagen no permite verificar si la persona o el reloj son físicos.",
+              "relacion_still_frame": "Los fotogramas muestran variaciones; no se confirma una fotografía fija."
+            },
+            {
+              "timestamp_inicio": 1.252,
+              "timestamp_fin": 2.295,
+              "duracion_s": 1.043,
+              "descripcion_visual": "Reloj plateado de esfera clara, frontal, sobre fondo azul oscuro con reflejo.",
+              "caracteristica": "Plano de producto con acercamiento",
+              "nivel_confianza": 0.92,
+              "evidencia": "El reloj aumenta gradualmente de tamaño entre 1.252 y 2.295 s. No puede determinarse si el acercamiento es óptico o digital.",
+              "relacion_still_frame": "Composición similar entre fotogramas, con cambio de escala."
+            },
+            {
+              "timestamp_inicio": 2.5,
+              "timestamp_fin": 3.5,
+              "duracion_s": 1.0,
+              "descripcion_visual": "Detalle de la esfera clara con marca, agujas y fecha.",
+              "caracteristica": "Corte a detalle y variación de luz",
+              "nivel_confianza": 0.94,
+              "evidencia": "Entre 2.295 y 2.500 s cambia bruscamente el encuadre; de 2.500 a 3.500 s varían el encuadre y los reflejos.",
+              "relacion_still_frame": "Los cambios visibles no permiten confirmar una fotografía animada."
+            },
+            {
+              "timestamp_inicio": 3.548,
+              "timestamp_fin": 4.696,
+              "duracion_s": 1.148,
+              "descripcion_visual": "Reloj claro inclinado sobre una superficie oscura texturizada.",
+              "caracteristica": "Plano de producto casi quieto",
+              "nivel_confianza": 0.88,
+              "evidencia": "Entre 3.548 y 4.696 s la composición se mantiene semejante, con cambios pequeños de encuadre y reflejos.",
+              "relacion_still_frame": "Se parece a un plano posado; no se demuestra un congelamiento."
+            },
+            {
+              "timestamp_inicio": 4.8,
+              "timestamp_fin": 5.843,
+              "duracion_s": 1.043,
+              "descripcion_visual": "Reloj frontal con esfera negra y brazalete plateado.",
+              "caracteristica": "Corte y acercamiento",
+              "nivel_confianza": 0.92,
+              "evidencia": "La composición cambia entre 4.696 y 4.800 s y el reloj crece en el encuadre hasta 5.843 s.",
+              "relacion_still_frame": "Hay cambio gradual de escala, sin prueba de que la fuente sea una foto."
+            },
+            {
+              "timestamp_inicio": 5.947,
+              "timestamp_fin": 7.0,
+              "duracion_s": 1.053,
+              "descripcion_visual": "Primer plano de un reloj negro en la muñeca de una persona con traje; la otra mano está junto al puño.",
+              "caracteristica": "Interacción y acercamiento",
+              "nivel_confianza": 0.9,
+              "evidencia": "Entre 5.947 y 7.000 s cambia el encuadre y la posición visible de las manos y el reloj.",
+              "relacion_still_frame": "La secuencia cambia entre fotogramas; no se confirma una imagen fija."
+            },
+            {
+              "timestamp_inicio": 7.5,
+              "timestamp_fin": 9.182,
+              "duracion_s": 1.682,
+              "descripcion_visual": "Detalle de un reloj negro que cambia de orientación, seguido de un detalle de la tapa trasera plateada.",
+              "caracteristica": "Cambio de ángulo y corte",
+              "nivel_confianza": 0.94,
+              "evidencia": "La esfera cambia de orientación entre 7.500 y 8.347 s; entre 8.347 y 8.451 s aparece la tapa trasera. No se puede atribuir el giro con certeza al producto, a la cámara o a edición.",
+              "relacion_still_frame": "Hay cambios de perspectiva y reflejos; no se identifica una fotografía fija."
+            },
+            {
+              "timestamp_inicio": 9.287,
+              "timestamp_fin": 12.103,
+              "duracion_s": 2.816,
+              "descripcion_visual": "Primero aparecen dos relojes frontales y luego cuatro relojes sobre una superficie reflectante.",
+              "caracteristica": "Agrupaciones de producto",
+              "nivel_confianza": 0.96,
+              "evidencia": "Dos relojes aparecen desde 9.287 s; a 11.000 s ya se ven cuatro. La última composición permanece muy parecida entre 11.486 y 12.103 s.",
+              "relacion_still_frame": "El grupo final es casi estático, pero el muestreo no permite medir un congelamiento exacto."
+            },
+            {
+              "timestamp_inicio": 12.207,
+              "timestamp_fin": 13.355,
+              "duracion_s": 1.148,
+              "descripcion_visual": "Aparece el logotipo CURREN MÉXICO sobre los relojes y después queda sobre fondo oscuro.",
+              "caracteristica": "Fundido y gráfico superpuesto",
+              "nivel_confianza": 0.98,
+              "evidencia": "El texto se superpone a los relojes en 12.207–12.321 s; a 12.500 s los relojes han desaparecido y el eslogan termina de hacerse visible hacia 13.000 s.",
+              "relacion_still_frame": "El cambio de opacidad es una transición gráfica; la tarjeta final es casi estática."
+            }
+          ],
+          "repair_mode": "full"
+        },
+        "raw_text": "{\n  \"presentacion_reloj\": \"Relojes CURREN en la muñeca de un hombre y en planos de producto, detalles y agrupaciones (0.000–12.207 s).\",\n  \"persona_real\": null,\n  \"producto_fisico\": null,\n  \"persona_se_mueve\": true,\n  \"producto_se_mueve\": true,\n  \"movimiento_humano_nivel\": \"bajo\",\n  \"movimiento_producto_nivel\": \"bajo\",\n  \"movimiento_real\": true,\n  \"movimiento_artificial\": true,\n  \"solo_movimiento_camara\": false,\n  \"interaccion_persona_producto\": true,\n  \"fondo_estatico\": true,\n  \"fondo_cambia\": true,\n  \"tipo_transiciones\": \"mixta\",\n  \"usa_fotografias\": false,\n  \"slideshow\": false,\n  \"imagenes_repetidas\": false,\n  \"loops\": false,\n  \"congelamientos_prolongados\": false,\n  \"fotos_pantalla_completa\": false,\n  \"zoom_artificial\": false,\n  \"transiciones_simulan_movimiento\": false,\n  \"segmentos_fotografia_count\": null,\n  \"duracion_estaticos_total_s\": null,\n  \"tramo_quieto_max_s\": null,\n  \"duracion_dinamica_s\": null,\n  \"proporcion_dinamica\": null,\n  \"caracteristicas_recurrentes\": [\n    \"Relojes de brazalete metálico y esferas claras u oscuras (0.000–12.207 s).\",\n    \"Fondos oscuros y superficies reflectantes en planos de producto (1.252–2.295 s; 9.287–12.207 s).\",\n    \"Encuadres cercanos y cambios graduales de escala o ángulo (1.252–2.295 s; 7.500–8.347 s).\",\n    \"Cortes entre composiciones de producto y fundido final hacia la marca (2.295–2.500 s; 12.207–12.500 s).\"\n  ],\n  \"confianza_global\": 0.77,\n  \"hallazgos\": [\n    {\n      \"timestamp_inicio\": 0.0,\n      \"timestamp_fin\": 1.147,\n      \"duracion_s\": 1.147,\n      \"descripcion_visual\": \"Un hombre con traje lleva un reloj de esfera clara y acerca la otra mano al puño.\",\n      \"caracteristica\": \"Interacción y movimiento humano leve\",\n      \"nivel_confianza\": 0.87,\n      \"evidencia\": \"Entre 0.000 y 1.147 s cambian ligeramente el encuadre y la posición de las manos; el reloj permanece sujeto a la muñeca. La imagen no permite verificar si la persona o el reloj son físicos.\",\n      \"relacion_still_frame\": \"Los fotogramas muestran variaciones; no se confirma una fotografía fija.\"\n    },\n    {\n      \"timestamp_inicio\": 1.252,\n      \"timestamp_fin\": 2.295,\n      \"duracion_s\": 1.043,\n      \"descripcion_visual\": \"Reloj plateado de esfera clara, frontal, sobre fondo azul oscuro con reflejo.\",\n      \"caracteristica\": \"Plano de producto con acercamiento\",\n      \"nivel_confianza\": 0.92,\n      \"evidencia\": \"El reloj aumenta gradualmente de tamaño entre 1.252 y 2.295 s. No puede determinarse si el acercamiento es óptico o digital.\",\n      \"relacion_still_frame\": \"Composición similar entre fotogramas, con cambio de escala.\"\n    },\n    {\n      \"timestamp_inicio\": 2.5,\n      \"timestamp_fin\": 3.5,\n      \"duracion_s\": 1.0,\n      \"descripcion_visual\": \"Detalle de la esfera clara con marca, agujas y fecha.\",\n      \"caracteristica\": \"Corte a detalle y variación de luz\",\n      \"nivel_confianza\": 0.94,\n      \"evidencia\": \"Entre 2.295 y 2.500 s cambia bruscamente el encuadre; de 2.500 a 3.500 s varían el encuadre y los reflejos.\",\n      \"relacion_still_frame\": \"Los cambios visibles no permiten confirmar una fotografía animada.\"\n    },\n    {\n      \"timestamp_inicio\": 3.548,\n      \"timestamp_fin\": 4.696,\n      \"duracion_s\": 1.148,\n      \"descripcion_visual\": \"Reloj claro inclinado sobre una superficie oscura texturizada.\",\n      \"caracteristica\": \"Plano de producto casi quieto\",\n      \"nivel_confianza\": 0.88,\n      \"evidencia\": \"Entre 3.548 y 4.696 s la composición se mantiene semejante, con cambios pequeños de encuadre y reflejos.\",\n      \"relacion_still_frame\": \"Se parece a un plano posado; no se demuestra un congelamiento.\"\n    },\n    {\n      \"timestamp_inicio\": 4.8,\n      \"timestamp_fin\": 5.843,\n      \"duracion_s\": 1.043,\n      \"descripcion_visual\": \"Reloj frontal con esfera negra y brazalete plateado.\",\n      \"caracteristica\": \"Corte y acercamiento\",\n      \"nivel_confianza\": 0.92,\n      \"evidencia\": \"La composición cambia entre 4.696 y 4.800 s y el reloj crece en el encuadre hasta 5.843 s.\",\n      \"relacion_still_frame\": \"Hay cambio gradual de escala, sin prueba de que la fuente sea una foto.\"\n    },\n    {\n      \"timestamp_inicio\": 5.947,\n      \"timestamp_fin\": 7.0,\n      \"duracion_s\": 1.053,\n      \"descripcion_visual\": \"Primer plano de un reloj negro en la muñeca de una persona con traje; la otra mano está junto al puño.\",\n      \"caracteristica\": \"Interacción y acercamiento\",\n      \"nivel_confianza\": 0.9,\n      \"evidencia\": \"Entre 5.947 y 7.000 s cambia el encuadre y la posición visible de las manos y el reloj.\",\n      \"relacion_still_frame\": \"La secuencia cambia entre fotogramas; no se confirma una imagen fija.\"\n    },\n    {\n      \"timestamp_inicio\": 7.5,\n      \"timestamp_fin\": 9.182,\n      \"duracion_s\": 1.682,\n      \"descripcion_visual\": \"Detalle de un reloj negro que cambia de orientación, seguido de un detalle de la tapa trasera plateada.\",\n      \"caracteristica\": \"Cambio de ángulo y corte\",\n      \"nivel_confianza\": 0.94,\n      \"evidencia\": \"La esfera cambia de orientación entre 7.500 y 8.347 s; entre 8.347 y 8.451 s aparece la tapa trasera. No se puede atribuir el giro con certeza al producto, a la cámara o a edición.\",\n      \"relacion_still_frame\": \"Hay cambios de perspectiva y reflejos; no se identifica una fotografía fija.\"\n    },\n    {\n      \"timestamp_inicio\": 9.287,\n      \"timestamp_fin\": 12.103,\n      \"duracion_s\": 2.816,\n      \"descripcion_visual\": \"Primero aparecen dos relojes frontales y luego cuatro relojes sobre una superficie reflectante.\",\n      \"caracteristica\": \"Agrupaciones de producto\",\n      \"nivel_confianza\": 0.96,\n      \"evidencia\": \"Dos relojes aparecen desde 9.287 s; a 11.000 s ya se ven cuatro. La última composición permanece muy parecida entre 11.486 y 12.103 s.\",\n      \"relacion_still_frame\": \"El grupo final es casi estático, pero el muestreo no permite medir un congelamiento exacto.\"\n    },\n    {\n      \"timestamp_inicio\": 12.207,\n      \"timestamp_fin\": 13.355,\n      \"duracion_s\": 1.148,\n      \"descripcion_visual\": \"Aparece el logotipo CURREN MÉXICO sobre los relojes y después queda sobre fondo oscuro.\",\n      \"caracteristica\": \"Fundido y gráfico superpuesto\",\n      \"nivel_confianza\": 0.98,\n      \"evidencia\": \"El texto se superpone a los relojes en 12.207–12.321 s; a 12.500 s los relojes han desaparecido y el eslogan termina de hacerse visible hacia 13.000 s.\",\n      \"relacion_still_frame\": \"El cambio de opacidad es una transición gráfica; la tarjeta final es casi estática.\"\n    }\n  ]\n}",
+        "usage": {
+          "provider": "openai",
+          "model": "gpt-6.1-terra",
+          "frames_sent": 72,
+          "prompt_tokens": 38475,
+          "completion_tokens": 2012,
+          "total_tokens": 40487,
+          "usd_estimado": 0.006978,
+          "message_keys": [
+            "role",
+            "content",
+            "refusal",
+            "annotations"
+          ]
+        },
+        "nota_ceguera": "El proveedor no recibió carpeta TRUE/FALSE ni resultado TikTok. asserted_group_meta solo se usa en agregados posteriores."
+      }
+    }
+  ]
+}

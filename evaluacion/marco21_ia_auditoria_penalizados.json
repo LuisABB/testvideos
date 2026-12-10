@@ -1,0 +1,136 @@
+{
+  "provider_fuente": "claude",
+  "casos": [
+    {
+      "id_tiktok": "7684497442854718740",
+      "producto": "CURREN 8106",
+      "archivo": "7684497442854718740.mp4",
+      "person_visible": "true",
+      "physical_product_visible": "true",
+      "person_moving": "true",
+      "product_moving": "false",
+      "camera_moving": "true",
+      "static_image_detected": "true",
+      "slideshow_detected": "true",
+      "screen_recording_detected": "true",
+      "static_segments_n": 0,
+      "evidence_timestamps_n": 1,
+      "visual_description": "Secuencia mixta: persona con reloj en muñeca (0-1.1s, 5.9-7s), fotografías de producto aislado en fondos estáticos (1.2-5.9s, 7.5-12.2s), cierre con logo de marca (12.2-13.4s)",
+      "coverage": {
+        "known": 11,
+        "unknown": 0,
+        "total": 11,
+        "coverage": 1.0
+      },
+      "limitations": [
+        "JSON recuperado en modo truncated_repair"
+      ],
+      "evidencia_suficiente": true
+    },
+    {
+      "id_tiktok": "7687468644309208341",
+      "producto": "CURREN 9068",
+      "archivo": "7687468644309208341.mp4",
+      "person_visible": "false",
+      "physical_product_visible": "true",
+      "person_moving": "false",
+      "product_moving": "false",
+      "camera_moving": "true",
+      "static_image_detected": "true",
+      "slideshow_detected": "true",
+      "screen_recording_detected": "true",
+      "static_segments_n": 1,
+      "evidence_timestamps_n": 1,
+      "visual_description": "Relojes CURREN BLANCHE mostrados en fotografías estáticas de producto con fondos florales decorativos, transiciones entre modelos individuales y agrupaciones, sin personas ni interacción humana",
+      "coverage": {
+        "known": 11,
+        "unknown": 0,
+        "total": 11,
+        "coverage": 1.0
+      },
+      "limitations": [
+        "JSON recuperado en modo truncated_repair"
+      ],
+      "evidencia_suficiente": true
+    },
+    {
+      "id_tiktok": "7688988842359049492",
+      "producto": "CURREN 8427",
+      "archivo": "7688988842359049492.mp4",
+      "person_visible": "true",
+      "physical_product_visible": "true",
+      "person_moving": "false",
+      "product_moving": "false",
+      "camera_moving": "true",
+      "static_image_detected": "true",
+      "slideshow_detected": "true",
+      "screen_recording_detected": "true",
+      "static_segments_n": 1,
+      "evidence_timestamps_n": 1,
+      "visual_description": "Secuencia de fotografías de producto de relojes marca CURREN en diferentes ángulos, colores y contextos (sobre rocas, en muñeca, grupo de 4 modelos), con transiciones entre tomas y cierre con logo de marca.",
+      "coverage": {
+        "known": 11,
+        "unknown": 0,
+        "total": 11,
+        "coverage": 1.0
+      },
+      "limitations": [
+        "JSON recuperado en modo truncated_repair"
+      ],
+      "evidencia_suficiente": true
+    },
+    {
+      "id_tiktok": "7694527491192540436",
+      "producto": "CURREN 9079",
+      "archivo": "7694527491192540436.mp4",
+      "person_visible": "true",
+      "physical_product_visible": "true",
+      "person_moving": "false",
+      "product_moving": "false",
+      "camera_moving": "true",
+      "static_image_detected": "true",
+      "slideshow_detected": "true",
+      "screen_recording_detected": "true",
+      "static_segments_n": 1,
+      "evidence_timestamps_n": 1,
+      "visual_description": "Secuencia mixta: modelo real portando reloj en muñeca (0-1.6s, 10.1-10.9s), múltiples relojes alineados sobre superficie (1.7-3.5s, 12.2-15.0s), primeros planos de carátulas individuales (3.9-11.0s)",
+      "coverage": {
+        "known": 11,
+        "unknown": 0,
+        "total": 11,
+        "coverage": 1.0
+      },
+      "limitations": [
+        "JSON recuperado en modo truncated_repair"
+      ],
+      "evidencia_suficiente": true
+    },
+    {
+      "id_tiktok": "7696010953292303637",
+      "producto": "CURREN 8445",
+      "archivo": "7696010953292303637.mp4",
+      "person_visible": "true",
+      "physical_product_visible": "true",
+      "person_moving": "true",
+      "product_moving": "true",
+      "camera_moving": "false",
+      "static_image_detected": "true",
+      "slideshow_detected": "false",
+      "screen_recording_detected": "true",
+      "static_segments_n": 1,
+      "evidence_timestamps_n": 1,
+      "visual_description": "Secuencia mixta: primero reloj sobre piedras (0-1.4s), luego en muñeca humana (1.5-7.1s), después sobre pedestales giratorios (3.8-10s), finalmente grupo de 5 relojes con logo de marca (10.5-15s)",
+      "coverage": {
+        "known": 11,
+        "unknown": 0,
+        "total": 11,
+        "coverage": 1.0
+      },
+      "limitations": [
+        "JSON recuperado en modo truncated_repair"
+      ],
+      "evidencia_suficiente": true
+    }
+  ],
+  "nota": "Sin forzar clasificación de riesgo. unknown = no evaluado."
+}

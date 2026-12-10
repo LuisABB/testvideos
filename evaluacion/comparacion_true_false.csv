@@ -1,0 +1,10 @@
+patron,true_con_patron,true_sin_patron,false_con_patron,false_sin_patron,excepciones,solidez,prueba_adicional
+tramo_quieto_al_menos_1_2s,3,10,1,4,TRUE sin el patrón: 10. FALSE sin el patrón: 4,baja: 18 videos y una sola fuente de carpetas,"sí, con más videos y el campo de TikTok que originó la carpeta"
+bucle_medido,6,7,4,1,TRUE sin el patrón: 7. FALSE sin el patrón: 1,baja: 18 videos y una sola fuente de carpetas,"sí, con más videos y el campo de TikTok que originó la carpeta"
+cambio_de_centro,0,13,1,4,TRUE sin el patrón: 13. FALSE sin el patrón: 4,baja: 18 videos y una sola fuente de carpetas,"sí, con más videos y el campo de TikTok que originó la carpeta"
+error_de_texto,0,13,0,5,TRUE sin el patrón: 13. FALSE sin el patrón: 5,baja: 18 videos y una sola fuente de carpetas,"sí, con más videos y el campo de TikTok que originó la carpeta"
+pantalla_negra,2,11,0,5,TRUE sin el patrón: 11. FALSE sin el patrón: 5,baja: 18 videos y una sola fuente de carpetas,"sí, con más videos y el campo de TikTok que originó la carpeta"
+zoom,0,13,0,5,TRUE sin el patrón: 13. FALSE sin el patrón: 5,baja: 18 videos y una sola fuente de carpetas,"sí, con más videos y el campo de TikTok que originó la carpeta"
+presentacion,0,13,0,5,TRUE sin el patrón: 13. FALSE sin el patrón: 5,baja: 18 videos y una sola fuente de carpetas,"sí, con más videos y el campo de TikTok que originó la carpeta"
+fotogramas_repetidos_al_menos_0_1,3,10,1,4,TRUE sin el patrón: 10. FALSE sin el patrón: 4,baja: 18 videos y una sola fuente de carpetas,"sí, con más videos y el campo de TikTok que originó la carpeta"
+ocho_o_mas_cortes,4,9,3,2,TRUE sin el patrón: 9. FALSE sin el patrón: 2,baja: 18 videos y una sola fuente de carpetas,"sí, con más videos y el campo de TikTok que originó la carpeta"

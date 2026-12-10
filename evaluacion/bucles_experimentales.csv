@@ -1,0 +1,19 @@
+archivo,etiqueta_carpeta,resultado_moderacion,procedencia_moderacion,fecha_resultado,riesgo_visual,gravedad_tecnica,riesgo_global_estimado,confianza,bucle_detectado,bucle_inicio_s,bucle_fin_s,bucle_duracion_s,bucle_periodo_s,entra_en_hallazgo,motivo_si_no_entra,alerta_produccion,senal_sombra
+28cde7bc28dd029accf010fffcb11a52.mp4,TRUE,desconocido,No disponible,No disponible,13.5,0.0,7.94,1.0,no,No disponible,No disponible,No disponible,No disponible,No disponible,,sin alerta,sin bucle medido
+2a31cf095a32951b0e232c156b2ad92d.mp4,TRUE,desconocido,No disponible,No disponible,10.38,0.0,6.11,1.0,no,No disponible,No disponible,No disponible,No disponible,No disponible,,sin alerta,sin bucle medido
+3a9500ad9987404649a033d9ac05f386.mp4,TRUE,desconocido,No disponible,No disponible,31.3,31.3,31.3,1.0,sí,2.087,3.339,1.252,0.626,True,,alerta,bucle medido
+4f0e309c655ffa9ba4a9cdf82cb7572f.mp4,TRUE,desconocido,No disponible,No disponible,5.0,0.0,2.94,1.0,sí,13.147,14.19,1.043,0.626,False,La duración 1.043 s es menor que min_finding_s (1.2 s). El riesgo de producción no usa este intervalo como hallazgo.,sin alerta,bucle medido
+53753fd2a49429666ca9aa2e2ec68243.mp4,TRUE,desconocido,No disponible,No disponible,5.0,0.0,2.94,1.0,sí,13.564,14.608,1.043,0.626,False,La duración 1.043 s es menor que min_finding_s (1.2 s). El riesgo de producción no usa este intervalo como hallazgo.,sin alerta,bucle medido
+5c44baf3eb4e2b892d7ff78283529035.mp4,TRUE,desconocido,No disponible,No disponible,36.52,36.52,36.52,1.0,sí,13.147,14.608,1.461,0.626,True,,alerta,bucle medido
+72fbd508152e6ecfa73a1754ae93a460.mp4,TRUE,desconocido,No disponible,No disponible,41.74,41.74,41.74,1.0,sí,11.686,13.355,1.669,0.626,True,,alerta,bucle medido
+87133ec32c29bc3f47d4faa250f8fa65.mp4,TRUE,desconocido,No disponible,No disponible,0.0,0.0,0,1.0,no,No disponible,No disponible,No disponible,No disponible,No disponible,,sin alerta,sin bucle medido
+87a92295413dc441eff85a33f4ef617f.mp4,TRUE,aceptado,indicado por el usuario,desconocida,46.95,46.95,46.95,1.0,no,No disponible,No disponible,No disponible,No disponible,No disponible,,alerta,sin bucle medido
+bd5189595efff51ba386dc80bbdfa77f.mp4,TRUE,desconocido,No disponible,No disponible,12.98,0.0,7.64,1.0,no,No disponible,No disponible,No disponible,No disponible,No disponible,,sin alerta,sin bucle medido
+d4eef6fa831aa2136f10b5dd8275c15d.mp4,TRUE,desconocido,No disponible,No disponible,52.17,52.17,52.17,1.0,no,No disponible,No disponible,No disponible,No disponible,No disponible,,alerta,sin bucle medido
+e606325d753bff555d876f8610959e38.mp4,TRUE,desconocido,No disponible,No disponible,12.98,0.0,7.64,1.0,no,No disponible,No disponible,No disponible,No disponible,No disponible,,sin alerta,sin bucle medido
+e9a918652cbee53787952a2d76b94988.mp4,TRUE,desconocido,No disponible,No disponible,18.5,0.0,10.88,1.0,sí,12.521,13.147,0.626,0.626,False,La duración 0.626 s es menor que min_finding_s (1.2 s). El riesgo de producción no usa este intervalo como hallazgo.,sin alerta,bucle medido
+247a11efd42dbe9af5241b624e6638ad.mp4,FALSE,desconocido,No disponible,No disponible,31.3,31.3,31.3,1.0,sí,7.095,8.347,1.252,0.626,True,,alerta,bucle medido
+3031474ffcb8e761b3508e76f27411b7.mp4,FALSE,desconocido,No disponible,No disponible,52.17,52.17,52.17,1.0,sí,12.312,14.399,2.087,0.626,True,,alerta,bucle medido
+3c1930145fea878691cfb314e0231450.mp4,FALSE,desconocido,No disponible,No disponible,41.74,41.74,41.74,1.0,no,No disponible,No disponible,No disponible,No disponible,No disponible,,alerta,sin bucle medido
+75a3d967dc3ecf4c14dd754631ef641b.mp4,FALSE,desconocido,No disponible,No disponible,55.0,55.0,55,1.0,sí,12.4,14.6,2.2,0.6,True,,alerta,bucle medido
+c93a4d5d192db4eb6a15a165cbc73c42.mp4,FALSE,desconocido,No disponible,No disponible,5.0,0.0,2.94,1.0,sí,1.461,2.295,0.835,0.626,False,La duración 0.835 s es menor que min_finding_s (1.2 s). El riesgo de producción no usa este intervalo como hallazgo.,sin alerta,bucle medido

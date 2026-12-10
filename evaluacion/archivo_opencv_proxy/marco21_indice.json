@@ -1,0 +1,1599 @@
+{
+  "version_experimental": "2.1.0-exp",
+  "calibracion": "Datos insuficientes",
+  "n_penalizados": 5,
+  "n_aprobados": 13,
+  "casos": [
+    {
+      "id": "7696010953292303637",
+      "archivo": "7696010953292303637.mp4",
+      "grupo_afirmado": "penalizado_afirmado",
+      "lecturas": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "A_cumplimiento_visual": {
+          "valor": 77.37,
+          "estado": "ok",
+          "pesos": "hipótesis experimental inicial; calibración solo hold-out/LOO",
+          "detalle": {
+            "movimiento_real": {
+              "ok": true,
+              "puntos": 18.0,
+              "peso": 18.0
+            },
+            "persona_se_mueve": {
+              "ok": false,
+              "puntos": 4.2,
+              "peso": 12.0
+            },
+            "producto_se_mueve": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "interaccion_persona_producto": {
+              "ok": false,
+              "puntos": 3.5,
+              "peso": 10.0
+            },
+            "sin_slideshow": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_fotos": {
+              "ok": true,
+              "puntos": 10.0,
+              "peso": 10.0
+            },
+            "sin_congelados": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_loops": {
+              "ok": false,
+              "puntos": 0.0,
+              "peso": 8.0
+            },
+            "dinamica": {
+              "ok": 0.9446,
+              "puntos": 5.67,
+              "peso": 6.0
+            }
+          }
+        },
+        "B_riesgo_tecnico": {
+          "valor": 31.3,
+          "estado": "ok",
+          "origen": "motor 2.0.0 sin retune",
+          "gravedad_tecnica": 31.3
+        },
+        "C_confianza_analisis": {
+          "valor": 73.0,
+          "estado": "ok",
+          "modo": "opencv_proxy",
+          "cobertura_campos": 4
+        },
+        "D_similitud_penalizados": {
+          "valor": 88.89,
+          "estado": "ok",
+          "n_referencia": 5,
+          "nota": "Similitud de patrón observado; no es probabilidad de sanción TikTok."
+        },
+        "prohibiciones": [
+          "No publica probabilidad de aprobación TikTok.",
+          "No fuerza TRUE > FALSE.",
+          "No sustituye el detector 2.0.0."
+        ]
+      }
+    },
+    {
+      "id": "7694527491192540436",
+      "archivo": "7694527491192540436.mp4",
+      "grupo_afirmado": "penalizado_afirmado",
+      "lecturas": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "A_cumplimiento_visual": {
+          "valor": 77.22,
+          "estado": "ok",
+          "pesos": "hipótesis experimental inicial; calibración solo hold-out/LOO",
+          "detalle": {
+            "movimiento_real": {
+              "ok": true,
+              "puntos": 18.0,
+              "peso": 18.0
+            },
+            "persona_se_mueve": {
+              "ok": false,
+              "puntos": 4.2,
+              "peso": 12.0
+            },
+            "producto_se_mueve": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "interaccion_persona_producto": {
+              "ok": false,
+              "puntos": 3.5,
+              "peso": 10.0
+            },
+            "sin_slideshow": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_fotos": {
+              "ok": true,
+              "puntos": 10.0,
+              "peso": 10.0
+            },
+            "sin_congelados": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_loops": {
+              "ok": false,
+              "puntos": 0.0,
+              "peso": 8.0
+            },
+            "dinamica": {
+              "ok": 0.9202,
+              "puntos": 5.52,
+              "peso": 6.0
+            }
+          }
+        },
+        "B_riesgo_tecnico": {
+          "valor": 55.0,
+          "estado": "ok",
+          "origen": "motor 2.0.0 sin retune",
+          "gravedad_tecnica": 55.0
+        },
+        "C_confianza_analisis": {
+          "valor": 73.0,
+          "estado": "ok",
+          "modo": "opencv_proxy",
+          "cobertura_campos": 4
+        },
+        "D_similitud_penalizados": {
+          "valor": 88.89,
+          "estado": "ok",
+          "n_referencia": 5,
+          "nota": "Similitud de patrón observado; no es probabilidad de sanción TikTok."
+        },
+        "prohibiciones": [
+          "No publica probabilidad de aprobación TikTok.",
+          "No fuerza TRUE > FALSE.",
+          "No sustituye el detector 2.0.0."
+        ]
+      }
+    },
+    {
+      "id": "7688988842359049492",
+      "archivo": "7688988842359049492.mp4",
+      "grupo_afirmado": "penalizado_afirmado",
+      "lecturas": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "A_cumplimiento_visual": {
+          "valor": 76.44,
+          "estado": "ok",
+          "pesos": "hipótesis experimental inicial; calibración solo hold-out/LOO",
+          "detalle": {
+            "movimiento_real": {
+              "ok": true,
+              "puntos": 18.0,
+              "peso": 18.0
+            },
+            "persona_se_mueve": {
+              "ok": false,
+              "puntos": 4.2,
+              "peso": 12.0
+            },
+            "producto_se_mueve": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "interaccion_persona_producto": {
+              "ok": false,
+              "puntos": 3.5,
+              "peso": 10.0
+            },
+            "sin_slideshow": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_fotos": {
+              "ok": true,
+              "puntos": 10.0,
+              "peso": 10.0
+            },
+            "sin_congelados": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_loops": {
+              "ok": false,
+              "puntos": 0.0,
+              "peso": 8.0
+            },
+            "dinamica": {
+              "ok": 0.7895,
+              "puntos": 4.74,
+              "peso": 6.0
+            }
+          }
+        },
+        "B_riesgo_tecnico": {
+          "valor": 5.0,
+          "estado": "ok",
+          "origen": "motor 2.0.0 sin retune",
+          "gravedad_tecnica": 0.0
+        },
+        "C_confianza_analisis": {
+          "valor": 73.0,
+          "estado": "ok",
+          "modo": "opencv_proxy",
+          "cobertura_campos": 4
+        },
+        "D_similitud_penalizados": {
+          "valor": 88.89,
+          "estado": "ok",
+          "n_referencia": 5,
+          "nota": "Similitud de patrón observado; no es probabilidad de sanción TikTok."
+        },
+        "prohibiciones": [
+          "No publica probabilidad de aprobación TikTok.",
+          "No fuerza TRUE > FALSE.",
+          "No sustituye el detector 2.0.0."
+        ]
+      }
+    },
+    {
+      "id": "7687468644309208341",
+      "archivo": "7687468644309208341.mp4",
+      "grupo_afirmado": "penalizado_afirmado",
+      "lecturas": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "A_cumplimiento_visual": {
+          "valor": 76.77,
+          "estado": "ok",
+          "pesos": "hipótesis experimental inicial; calibración solo hold-out/LOO",
+          "detalle": {
+            "movimiento_real": {
+              "ok": true,
+              "puntos": 18.0,
+              "peso": 18.0
+            },
+            "persona_se_mueve": {
+              "ok": false,
+              "puntos": 4.2,
+              "peso": 12.0
+            },
+            "producto_se_mueve": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "interaccion_persona_producto": {
+              "ok": false,
+              "puntos": 3.5,
+              "peso": 10.0
+            },
+            "sin_slideshow": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_fotos": {
+              "ok": true,
+              "puntos": 10.0,
+              "peso": 10.0
+            },
+            "sin_congelados": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_loops": {
+              "ok": false,
+              "puntos": 0.0,
+              "peso": 8.0
+            },
+            "dinamica": {
+              "ok": 0.8448,
+              "puntos": 5.07,
+              "peso": 6.0
+            }
+          }
+        },
+        "B_riesgo_tecnico": {
+          "valor": 52.17,
+          "estado": "ok",
+          "origen": "motor 2.0.0 sin retune",
+          "gravedad_tecnica": 52.17
+        },
+        "C_confianza_analisis": {
+          "valor": 73.0,
+          "estado": "ok",
+          "modo": "opencv_proxy",
+          "cobertura_campos": 4
+        },
+        "D_similitud_penalizados": {
+          "valor": 88.89,
+          "estado": "ok",
+          "n_referencia": 5,
+          "nota": "Similitud de patrón observado; no es probabilidad de sanción TikTok."
+        },
+        "prohibiciones": [
+          "No publica probabilidad de aprobación TikTok.",
+          "No fuerza TRUE > FALSE.",
+          "No sustituye el detector 2.0.0."
+        ]
+      }
+    },
+    {
+      "id": "7684497442854718740",
+      "archivo": "7684497442854718740.mp4",
+      "grupo_afirmado": "penalizado_afirmado",
+      "lecturas": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "A_cumplimiento_visual": {
+          "valor": 61.94,
+          "estado": "ok",
+          "pesos": "hipótesis experimental inicial; calibración solo hold-out/LOO",
+          "detalle": {
+            "movimiento_real": {
+              "ok": true,
+              "puntos": 18.0,
+              "peso": 18.0
+            },
+            "persona_se_mueve": {
+              "ok": false,
+              "puntos": 4.2,
+              "peso": 12.0
+            },
+            "producto_se_mueve": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "interaccion_persona_producto": {
+              "ok": false,
+              "puntos": 3.5,
+              "peso": 10.0
+            },
+            "sin_slideshow": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_fotos": {
+              "ok": false,
+              "puntos": 0.0,
+              "peso": 10.0
+            },
+            "sin_congelados": {
+              "ok": false,
+              "puntos": 0.0,
+              "peso": 12.0
+            },
+            "sin_loops": {
+              "ok": true,
+              "puntos": 8.0,
+              "peso": 8.0
+            },
+            "dinamica": {
+              "ok": 0.7064,
+              "puntos": 4.24,
+              "peso": 6.0
+            }
+          }
+        },
+        "B_riesgo_tecnico": {
+          "valor": 41.74,
+          "estado": "ok",
+          "origen": "motor 2.0.0 sin retune",
+          "gravedad_tecnica": 41.74
+        },
+        "C_confianza_analisis": {
+          "valor": 73.0,
+          "estado": "ok",
+          "modo": "opencv_proxy",
+          "cobertura_campos": 4
+        },
+        "D_similitud_penalizados": {
+          "valor": 55.56,
+          "estado": "ok",
+          "n_referencia": 5,
+          "nota": "Similitud de patrón observado; no es probabilidad de sanción TikTok."
+        },
+        "prohibiciones": [
+          "No publica probabilidad de aprobación TikTok.",
+          "No fuerza TRUE > FALSE.",
+          "No sustituye el detector 2.0.0."
+        ]
+      }
+    },
+    {
+      "id": "28cde7bc28dd029accf010fffcb11a52",
+      "archivo": "28cde7bc28dd029accf010fffcb11a52.mp4",
+      "grupo_afirmado": "aprobado_afirmado",
+      "lecturas": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "A_cumplimiento_visual": {
+          "valor": 84.52,
+          "estado": "ok",
+          "pesos": "hipótesis experimental inicial; calibración solo hold-out/LOO",
+          "detalle": {
+            "movimiento_real": {
+              "ok": true,
+              "puntos": 18.0,
+              "peso": 18.0
+            },
+            "persona_se_mueve": {
+              "ok": false,
+              "puntos": 4.2,
+              "peso": 12.0
+            },
+            "producto_se_mueve": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "interaccion_persona_producto": {
+              "ok": false,
+              "puntos": 3.5,
+              "peso": 10.0
+            },
+            "sin_slideshow": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_fotos": {
+              "ok": true,
+              "puntos": 10.0,
+              "peso": 10.0
+            },
+            "sin_congelados": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_loops": {
+              "ok": true,
+              "puntos": 8.0,
+              "peso": 8.0
+            },
+            "dinamica": {
+              "ok": 0.8033,
+              "puntos": 4.82,
+              "peso": 6.0
+            }
+          }
+        },
+        "B_riesgo_tecnico": {
+          "valor": 13.5,
+          "estado": "ok",
+          "origen": "motor 2.0.0 sin retune",
+          "gravedad_tecnica": 0.0
+        },
+        "C_confianza_analisis": {
+          "valor": 73.0,
+          "estado": "ok",
+          "modo": "opencv_proxy",
+          "cobertura_campos": 4
+        },
+        "D_similitud_penalizados": {
+          "valor": 75.56,
+          "estado": "ok",
+          "n_referencia": 5,
+          "nota": "Similitud de patrón observado; no es probabilidad de sanción TikTok."
+        },
+        "prohibiciones": [
+          "No publica probabilidad de aprobación TikTok.",
+          "No fuerza TRUE > FALSE.",
+          "No sustituye el detector 2.0.0."
+        ]
+      }
+    },
+    {
+      "id": "2a31cf095a32951b0e232c156b2ad92d",
+      "archivo": "2a31cf095a32951b0e232c156b2ad92d.mp4",
+      "grupo_afirmado": "aprobado_afirmado",
+      "lecturas": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "A_cumplimiento_visual": {
+          "valor": 84.35,
+          "estado": "ok",
+          "pesos": "hipótesis experimental inicial; calibración solo hold-out/LOO",
+          "detalle": {
+            "movimiento_real": {
+              "ok": true,
+              "puntos": 18.0,
+              "peso": 18.0
+            },
+            "persona_se_mueve": {
+              "ok": false,
+              "puntos": 4.2,
+              "peso": 12.0
+            },
+            "producto_se_mueve": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "interaccion_persona_producto": {
+              "ok": false,
+              "puntos": 3.5,
+              "peso": 10.0
+            },
+            "sin_slideshow": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_fotos": {
+              "ok": true,
+              "puntos": 10.0,
+              "peso": 10.0
+            },
+            "sin_congelados": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_loops": {
+              "ok": true,
+              "puntos": 8.0,
+              "peso": 8.0
+            },
+            "dinamica": {
+              "ok": 0.7756,
+              "puntos": 4.65,
+              "peso": 6.0
+            }
+          }
+        },
+        "B_riesgo_tecnico": {
+          "valor": 10.38,
+          "estado": "ok",
+          "origen": "motor 2.0.0 sin retune",
+          "gravedad_tecnica": 0.0
+        },
+        "C_confianza_analisis": {
+          "valor": 73.0,
+          "estado": "ok",
+          "modo": "opencv_proxy",
+          "cobertura_campos": 4
+        },
+        "D_similitud_penalizados": {
+          "valor": 73.33,
+          "estado": "ok",
+          "n_referencia": 5,
+          "nota": "Similitud de patrón observado; no es probabilidad de sanción TikTok."
+        },
+        "prohibiciones": [
+          "No publica probabilidad de aprobación TikTok.",
+          "No fuerza TRUE > FALSE.",
+          "No sustituye el detector 2.0.0."
+        ]
+      }
+    },
+    {
+      "id": "3a9500ad9987404649a033d9ac05f386",
+      "archivo": "3a9500ad9987404649a033d9ac05f386.mp4",
+      "grupo_afirmado": "aprobado_afirmado",
+      "lecturas": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "A_cumplimiento_visual": {
+          "valor": 76.45,
+          "estado": "ok",
+          "pesos": "hipótesis experimental inicial; calibración solo hold-out/LOO",
+          "detalle": {
+            "movimiento_real": {
+              "ok": true,
+              "puntos": 18.0,
+              "peso": 18.0
+            },
+            "persona_se_mueve": {
+              "ok": false,
+              "puntos": 4.2,
+              "peso": 12.0
+            },
+            "producto_se_mueve": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "interaccion_persona_producto": {
+              "ok": false,
+              "puntos": 3.5,
+              "peso": 10.0
+            },
+            "sin_slideshow": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_fotos": {
+              "ok": true,
+              "puntos": 10.0,
+              "peso": 10.0
+            },
+            "sin_congelados": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_loops": {
+              "ok": false,
+              "puntos": 0.0,
+              "peso": 8.0
+            },
+            "dinamica": {
+              "ok": 0.7922,
+              "puntos": 4.75,
+              "peso": 6.0
+            }
+          }
+        },
+        "B_riesgo_tecnico": {
+          "valor": 31.3,
+          "estado": "ok",
+          "origen": "motor 2.0.0 sin retune",
+          "gravedad_tecnica": 31.3
+        },
+        "C_confianza_analisis": {
+          "valor": 73.0,
+          "estado": "ok",
+          "modo": "opencv_proxy",
+          "cobertura_campos": 4
+        },
+        "D_similitud_penalizados": {
+          "valor": 80.0,
+          "estado": "ok",
+          "n_referencia": 5,
+          "nota": "Similitud de patrón observado; no es probabilidad de sanción TikTok."
+        },
+        "prohibiciones": [
+          "No publica probabilidad de aprobación TikTok.",
+          "No fuerza TRUE > FALSE.",
+          "No sustituye el detector 2.0.0."
+        ]
+      }
+    },
+    {
+      "id": "4f0e309c655ffa9ba4a9cdf82cb7572f",
+      "archivo": "4f0e309c655ffa9ba4a9cdf82cb7572f.mp4",
+      "grupo_afirmado": "aprobado_afirmado",
+      "lecturas": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "A_cumplimiento_visual": {
+          "valor": 76.85,
+          "estado": "ok",
+          "pesos": "hipótesis experimental inicial; calibración solo hold-out/LOO",
+          "detalle": {
+            "movimiento_real": {
+              "ok": true,
+              "puntos": 18.0,
+              "peso": 18.0
+            },
+            "persona_se_mueve": {
+              "ok": false,
+              "puntos": 4.2,
+              "peso": 12.0
+            },
+            "producto_se_mueve": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "interaccion_persona_producto": {
+              "ok": false,
+              "puntos": 3.5,
+              "peso": 10.0
+            },
+            "sin_slideshow": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_fotos": {
+              "ok": true,
+              "puntos": 10.0,
+              "peso": 10.0
+            },
+            "sin_congelados": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_loops": {
+              "ok": false,
+              "puntos": 0.0,
+              "peso": 8.0
+            },
+            "dinamica": {
+              "ok": 0.8587,
+              "puntos": 5.15,
+              "peso": 6.0
+            }
+          }
+        },
+        "B_riesgo_tecnico": {
+          "valor": 5.0,
+          "estado": "ok",
+          "origen": "motor 2.0.0 sin retune",
+          "gravedad_tecnica": 0.0
+        },
+        "C_confianza_analisis": {
+          "valor": 73.0,
+          "estado": "ok",
+          "modo": "opencv_proxy",
+          "cobertura_campos": 4
+        },
+        "D_similitud_penalizados": {
+          "valor": 88.89,
+          "estado": "ok",
+          "n_referencia": 5,
+          "nota": "Similitud de patrón observado; no es probabilidad de sanción TikTok."
+        },
+        "prohibiciones": [
+          "No publica probabilidad de aprobación TikTok.",
+          "No fuerza TRUE > FALSE.",
+          "No sustituye el detector 2.0.0."
+        ]
+      }
+    },
+    {
+      "id": "53753fd2a49429666ca9aa2e2ec68243",
+      "archivo": "53753fd2a49429666ca9aa2e2ec68243.mp4",
+      "grupo_afirmado": "aprobado_afirmado",
+      "lecturas": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "A_cumplimiento_visual": {
+          "valor": 76.95,
+          "estado": "ok",
+          "pesos": "hipótesis experimental inicial; calibración solo hold-out/LOO",
+          "detalle": {
+            "movimiento_real": {
+              "ok": true,
+              "puntos": 18.0,
+              "peso": 18.0
+            },
+            "persona_se_mueve": {
+              "ok": false,
+              "puntos": 4.2,
+              "peso": 12.0
+            },
+            "producto_se_mueve": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "interaccion_persona_producto": {
+              "ok": false,
+              "puntos": 3.5,
+              "peso": 10.0
+            },
+            "sin_slideshow": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_fotos": {
+              "ok": true,
+              "puntos": 10.0,
+              "peso": 10.0
+            },
+            "sin_congelados": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_loops": {
+              "ok": false,
+              "puntos": 0.0,
+              "peso": 8.0
+            },
+            "dinamica": {
+              "ok": 0.8754,
+              "puntos": 5.25,
+              "peso": 6.0
+            }
+          }
+        },
+        "B_riesgo_tecnico": {
+          "valor": 5.0,
+          "estado": "ok",
+          "origen": "motor 2.0.0 sin retune",
+          "gravedad_tecnica": 0.0
+        },
+        "C_confianza_analisis": {
+          "valor": 73.0,
+          "estado": "ok",
+          "modo": "opencv_proxy",
+          "cobertura_campos": 4
+        },
+        "D_similitud_penalizados": {
+          "valor": 88.89,
+          "estado": "ok",
+          "n_referencia": 5,
+          "nota": "Similitud de patrón observado; no es probabilidad de sanción TikTok."
+        },
+        "prohibiciones": [
+          "No publica probabilidad de aprobación TikTok.",
+          "No fuerza TRUE > FALSE.",
+          "No sustituye el detector 2.0.0."
+        ]
+      }
+    },
+    {
+      "id": "5c44baf3eb4e2b892d7ff78283529035",
+      "archivo": "5c44baf3eb4e2b892d7ff78283529035.mp4",
+      "grupo_afirmado": "aprobado_afirmado",
+      "lecturas": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "A_cumplimiento_visual": {
+          "valor": 54.2,
+          "estado": "ok",
+          "pesos": "hipótesis experimental inicial; calibración solo hold-out/LOO",
+          "detalle": {
+            "movimiento_real": {
+              "ok": true,
+              "puntos": 18.0,
+              "peso": 18.0
+            },
+            "persona_se_mueve": {
+              "ok": false,
+              "puntos": 4.2,
+              "peso": 12.0
+            },
+            "producto_se_mueve": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "interaccion_persona_producto": {
+              "ok": false,
+              "puntos": 3.5,
+              "peso": 10.0
+            },
+            "sin_slideshow": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_fotos": {
+              "ok": false,
+              "puntos": 0.0,
+              "peso": 10.0
+            },
+            "sin_congelados": {
+              "ok": false,
+              "puntos": 0.0,
+              "peso": 12.0
+            },
+            "sin_loops": {
+              "ok": false,
+              "puntos": 0.0,
+              "peso": 8.0
+            },
+            "dinamica": {
+              "ok": 0.7506,
+              "puntos": 4.5,
+              "peso": 6.0
+            }
+          }
+        },
+        "B_riesgo_tecnico": {
+          "valor": 36.52,
+          "estado": "ok",
+          "origen": "motor 2.0.0 sin retune",
+          "gravedad_tecnica": 36.52
+        },
+        "C_confianza_analisis": {
+          "valor": 73.0,
+          "estado": "ok",
+          "modo": "opencv_proxy",
+          "cobertura_campos": 4
+        },
+        "D_similitud_penalizados": {
+          "valor": 62.22,
+          "estado": "ok",
+          "n_referencia": 5,
+          "nota": "Similitud de patrón observado; no es probabilidad de sanción TikTok."
+        },
+        "prohibiciones": [
+          "No publica probabilidad de aprobación TikTok.",
+          "No fuerza TRUE > FALSE.",
+          "No sustituye el detector 2.0.0."
+        ]
+      }
+    },
+    {
+      "id": "72fbd508152e6ecfa73a1754ae93a460",
+      "archivo": "72fbd508152e6ecfa73a1754ae93a460.mp4",
+      "grupo_afirmado": "aprobado_afirmado",
+      "lecturas": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "A_cumplimiento_visual": {
+          "valor": 77.1,
+          "estado": "ok",
+          "pesos": "hipótesis experimental inicial; calibración solo hold-out/LOO",
+          "detalle": {
+            "movimiento_real": {
+              "ok": true,
+              "puntos": 18.0,
+              "peso": 18.0
+            },
+            "persona_se_mueve": {
+              "ok": false,
+              "puntos": 4.2,
+              "peso": 12.0
+            },
+            "producto_se_mueve": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "interaccion_persona_producto": {
+              "ok": false,
+              "puntos": 3.5,
+              "peso": 10.0
+            },
+            "sin_slideshow": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_fotos": {
+              "ok": true,
+              "puntos": 10.0,
+              "peso": 10.0
+            },
+            "sin_congelados": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_loops": {
+              "ok": false,
+              "puntos": 0.0,
+              "peso": 8.0
+            },
+            "dinamica": {
+              "ok": 0.9002,
+              "puntos": 5.4,
+              "peso": 6.0
+            }
+          }
+        },
+        "B_riesgo_tecnico": {
+          "valor": 41.74,
+          "estado": "ok",
+          "origen": "motor 2.0.0 sin retune",
+          "gravedad_tecnica": 41.74
+        },
+        "C_confianza_analisis": {
+          "valor": 73.0,
+          "estado": "ok",
+          "modo": "opencv_proxy",
+          "cobertura_campos": 4
+        },
+        "D_similitud_penalizados": {
+          "valor": 82.22,
+          "estado": "ok",
+          "n_referencia": 5,
+          "nota": "Similitud de patrón observado; no es probabilidad de sanción TikTok."
+        },
+        "prohibiciones": [
+          "No publica probabilidad de aprobación TikTok.",
+          "No fuerza TRUE > FALSE.",
+          "No sustituye el detector 2.0.0."
+        ]
+      }
+    },
+    {
+      "id": "87133ec32c29bc3f47d4faa250f8fa65",
+      "archivo": "87133ec32c29bc3f47d4faa250f8fa65.mp4",
+      "grupo_afirmado": "aprobado_afirmado",
+      "lecturas": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "A_cumplimiento_visual": {
+          "valor": 85.35,
+          "estado": "ok",
+          "pesos": "hipótesis experimental inicial; calibración solo hold-out/LOO",
+          "detalle": {
+            "movimiento_real": {
+              "ok": true,
+              "puntos": 18.0,
+              "peso": 18.0
+            },
+            "persona_se_mueve": {
+              "ok": false,
+              "puntos": 4.2,
+              "peso": 12.0
+            },
+            "producto_se_mueve": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "interaccion_persona_producto": {
+              "ok": false,
+              "puntos": 3.5,
+              "peso": 10.0
+            },
+            "sin_slideshow": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_fotos": {
+              "ok": true,
+              "puntos": 10.0,
+              "peso": 10.0
+            },
+            "sin_congelados": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_loops": {
+              "ok": true,
+              "puntos": 8.0,
+              "peso": 8.0
+            },
+            "dinamica": {
+              "ok": 0.9418,
+              "puntos": 5.65,
+              "peso": 6.0
+            }
+          }
+        },
+        "B_riesgo_tecnico": {
+          "valor": 0.0,
+          "estado": "ok",
+          "origen": "motor 2.0.0 sin retune",
+          "gravedad_tecnica": 0.0
+        },
+        "C_confianza_analisis": {
+          "valor": 73.0,
+          "estado": "ok",
+          "modo": "opencv_proxy",
+          "cobertura_campos": 4
+        },
+        "D_similitud_penalizados": {
+          "valor": 82.22,
+          "estado": "ok",
+          "n_referencia": 5,
+          "nota": "Similitud de patrón observado; no es probabilidad de sanción TikTok."
+        },
+        "prohibiciones": [
+          "No publica probabilidad de aprobación TikTok.",
+          "No fuerza TRUE > FALSE.",
+          "No sustituye el detector 2.0.0."
+        ]
+      }
+    },
+    {
+      "id": "87a92295413dc441eff85a33f4ef617f",
+      "archivo": "87a92295413dc441eff85a33f4ef617f.mp4",
+      "grupo_afirmado": "aprobado_afirmado",
+      "lecturas": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "A_cumplimiento_visual": {
+          "valor": 61.77,
+          "estado": "ok",
+          "pesos": "hipótesis experimental inicial; calibración solo hold-out/LOO",
+          "detalle": {
+            "movimiento_real": {
+              "ok": true,
+              "puntos": 18.0,
+              "peso": 18.0
+            },
+            "persona_se_mueve": {
+              "ok": false,
+              "puntos": 4.2,
+              "peso": 12.0
+            },
+            "producto_se_mueve": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "interaccion_persona_producto": {
+              "ok": false,
+              "puntos": 3.5,
+              "peso": 10.0
+            },
+            "sin_slideshow": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_fotos": {
+              "ok": false,
+              "puntos": 0.0,
+              "peso": 10.0
+            },
+            "sin_congelados": {
+              "ok": false,
+              "puntos": 0.0,
+              "peso": 12.0
+            },
+            "sin_loops": {
+              "ok": true,
+              "puntos": 8.0,
+              "peso": 8.0
+            },
+            "dinamica": {
+              "ok": 0.6786,
+              "puntos": 4.07,
+              "peso": 6.0
+            }
+          }
+        },
+        "B_riesgo_tecnico": {
+          "valor": 46.95,
+          "estado": "ok",
+          "origen": "motor 2.0.0 sin retune",
+          "gravedad_tecnica": 46.95
+        },
+        "C_confianza_analisis": {
+          "valor": 73.0,
+          "estado": "ok",
+          "modo": "opencv_proxy",
+          "cobertura_campos": 4
+        },
+        "D_similitud_penalizados": {
+          "valor": 55.56,
+          "estado": "ok",
+          "n_referencia": 5,
+          "nota": "Similitud de patrón observado; no es probabilidad de sanción TikTok."
+        },
+        "prohibiciones": [
+          "No publica probabilidad de aprobación TikTok.",
+          "No fuerza TRUE > FALSE.",
+          "No sustituye el detector 2.0.0."
+        ]
+      }
+    },
+    {
+      "id": "bd5189595efff51ba386dc80bbdfa77f",
+      "archivo": "bd5189595efff51ba386dc80bbdfa77f.mp4",
+      "grupo_afirmado": "aprobado_afirmado",
+      "lecturas": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "A_cumplimiento_visual": {
+          "valor": 84.1,
+          "estado": "ok",
+          "pesos": "hipótesis experimental inicial; calibración solo hold-out/LOO",
+          "detalle": {
+            "movimiento_real": {
+              "ok": true,
+              "puntos": 18.0,
+              "peso": 18.0
+            },
+            "persona_se_mueve": {
+              "ok": false,
+              "puntos": 4.2,
+              "peso": 12.0
+            },
+            "producto_se_mueve": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "interaccion_persona_producto": {
+              "ok": false,
+              "puntos": 3.5,
+              "peso": 10.0
+            },
+            "sin_slideshow": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_fotos": {
+              "ok": true,
+              "puntos": 10.0,
+              "peso": 10.0
+            },
+            "sin_congelados": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_loops": {
+              "ok": true,
+              "puntos": 8.0,
+              "peso": 8.0
+            },
+            "dinamica": {
+              "ok": 0.7341,
+              "puntos": 4.4,
+              "peso": 6.0
+            }
+          }
+        },
+        "B_riesgo_tecnico": {
+          "valor": 12.98,
+          "estado": "ok",
+          "origen": "motor 2.0.0 sin retune",
+          "gravedad_tecnica": 0.0
+        },
+        "C_confianza_analisis": {
+          "valor": 73.0,
+          "estado": "ok",
+          "modo": "opencv_proxy",
+          "cobertura_campos": 4
+        },
+        "D_similitud_penalizados": {
+          "valor": 75.56,
+          "estado": "ok",
+          "n_referencia": 5,
+          "nota": "Similitud de patrón observado; no es probabilidad de sanción TikTok."
+        },
+        "prohibiciones": [
+          "No publica probabilidad de aprobación TikTok.",
+          "No fuerza TRUE > FALSE.",
+          "No sustituye el detector 2.0.0."
+        ]
+      }
+    },
+    {
+      "id": "d4eef6fa831aa2136f10b5dd8275c15d",
+      "archivo": "d4eef6fa831aa2136f10b5dd8275c15d.mp4",
+      "grupo_afirmado": "aprobado_afirmado",
+      "lecturas": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "A_cumplimiento_visual": {
+          "valor": 61.86,
+          "estado": "ok",
+          "pesos": "hipótesis experimental inicial; calibración solo hold-out/LOO",
+          "detalle": {
+            "movimiento_real": {
+              "ok": true,
+              "puntos": 18.0,
+              "peso": 18.0
+            },
+            "persona_se_mueve": {
+              "ok": false,
+              "puntos": 4.2,
+              "peso": 12.0
+            },
+            "producto_se_mueve": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "interaccion_persona_producto": {
+              "ok": false,
+              "puntos": 3.5,
+              "peso": 10.0
+            },
+            "sin_slideshow": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_fotos": {
+              "ok": false,
+              "puntos": 0.0,
+              "peso": 10.0
+            },
+            "sin_congelados": {
+              "ok": false,
+              "puntos": 0.0,
+              "peso": 12.0
+            },
+            "sin_loops": {
+              "ok": true,
+              "puntos": 8.0,
+              "peso": 8.0
+            },
+            "dinamica": {
+              "ok": 0.6925,
+              "puntos": 4.16,
+              "peso": 6.0
+            }
+          }
+        },
+        "B_riesgo_tecnico": {
+          "valor": 52.17,
+          "estado": "ok",
+          "origen": "motor 2.0.0 sin retune",
+          "gravedad_tecnica": 52.17
+        },
+        "C_confianza_analisis": {
+          "valor": 73.0,
+          "estado": "ok",
+          "modo": "opencv_proxy",
+          "cobertura_campos": 4
+        },
+        "D_similitud_penalizados": {
+          "valor": 55.56,
+          "estado": "ok",
+          "n_referencia": 5,
+          "nota": "Similitud de patrón observado; no es probabilidad de sanción TikTok."
+        },
+        "prohibiciones": [
+          "No publica probabilidad de aprobación TikTok.",
+          "No fuerza TRUE > FALSE.",
+          "No sustituye el detector 2.0.0."
+        ]
+      }
+    },
+    {
+      "id": "e606325d753bff555d876f8610959e38",
+      "archivo": "e606325d753bff555d876f8610959e38.mp4",
+      "grupo_afirmado": "aprobado_afirmado",
+      "lecturas": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "A_cumplimiento_visual": {
+          "valor": 84.35,
+          "estado": "ok",
+          "pesos": "hipótesis experimental inicial; calibración solo hold-out/LOO",
+          "detalle": {
+            "movimiento_real": {
+              "ok": true,
+              "puntos": 18.0,
+              "peso": 18.0
+            },
+            "persona_se_mueve": {
+              "ok": false,
+              "puntos": 4.2,
+              "peso": 12.0
+            },
+            "producto_se_mueve": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "interaccion_persona_producto": {
+              "ok": false,
+              "puntos": 3.5,
+              "peso": 10.0
+            },
+            "sin_slideshow": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_fotos": {
+              "ok": true,
+              "puntos": 10.0,
+              "peso": 10.0
+            },
+            "sin_congelados": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_loops": {
+              "ok": true,
+              "puntos": 8.0,
+              "peso": 8.0
+            },
+            "dinamica": {
+              "ok": 0.7756,
+              "puntos": 4.65,
+              "peso": 6.0
+            }
+          }
+        },
+        "B_riesgo_tecnico": {
+          "valor": 12.98,
+          "estado": "ok",
+          "origen": "motor 2.0.0 sin retune",
+          "gravedad_tecnica": 0.0
+        },
+        "C_confianza_analisis": {
+          "valor": 73.0,
+          "estado": "ok",
+          "modo": "opencv_proxy",
+          "cobertura_campos": 4
+        },
+        "D_similitud_penalizados": {
+          "valor": 75.56,
+          "estado": "ok",
+          "n_referencia": 5,
+          "nota": "Similitud de patrón observado; no es probabilidad de sanción TikTok."
+        },
+        "prohibiciones": [
+          "No publica probabilidad de aprobación TikTok.",
+          "No fuerza TRUE > FALSE.",
+          "No sustituye el detector 2.0.0."
+        ]
+      }
+    },
+    {
+      "id": "e9a918652cbee53787952a2d76b94988",
+      "archivo": "e9a918652cbee53787952a2d76b94988.mp4",
+      "grupo_afirmado": "aprobado_afirmado",
+      "lecturas": {
+        "version_experimental": "2.1.0-exp",
+        "detector_produccion": "2.0.0",
+        "A_cumplimiento_visual": {
+          "valor": 76.44,
+          "estado": "ok",
+          "pesos": "hipótesis experimental inicial; calibración solo hold-out/LOO",
+          "detalle": {
+            "movimiento_real": {
+              "ok": true,
+              "puntos": 18.0,
+              "peso": 18.0
+            },
+            "persona_se_mueve": {
+              "ok": false,
+              "puntos": 4.2,
+              "peso": 12.0
+            },
+            "producto_se_mueve": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "interaccion_persona_producto": {
+              "ok": false,
+              "puntos": 3.5,
+              "peso": 10.0
+            },
+            "sin_slideshow": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_fotos": {
+              "ok": true,
+              "puntos": 10.0,
+              "peso": 10.0
+            },
+            "sin_congelados": {
+              "ok": true,
+              "puntos": 12.0,
+              "peso": 12.0
+            },
+            "sin_loops": {
+              "ok": false,
+              "puntos": 0.0,
+              "peso": 8.0
+            },
+            "dinamica": {
+              "ok": 0.7895,
+              "puntos": 4.74,
+              "peso": 6.0
+            }
+          }
+        },
+        "B_riesgo_tecnico": {
+          "valor": 18.5,
+          "estado": "ok",
+          "origen": "motor 2.0.0 sin retune",
+          "gravedad_tecnica": 0.0
+        },
+        "C_confianza_analisis": {
+          "valor": 73.0,
+          "estado": "ok",
+          "modo": "opencv_proxy",
+          "cobertura_campos": 4
+        },
+        "D_similitud_penalizados": {
+          "valor": 82.22,
+          "estado": "ok",
+          "n_referencia": 5,
+          "nota": "Similitud de patrón observado; no es probabilidad de sanción TikTok."
+        },
+        "prohibiciones": [
+          "No publica probabilidad de aprobación TikTok.",
+          "No fuerza TRUE > FALSE.",
+          "No sustituye el detector 2.0.0."
+        ]
+      }
+    }
+  ],
+  "nota": "Cuatro lecturas distintas. No se publica % de aprobación TikTok.",
+  "comparacion_resumen": {
+    "solo_penalizados": [
+      "imagenes_repetidas",
+      "loops",
+      "movimiento_artificial"
+    ],
+    "caso_87a922": {
+      "archivo": "87a92295413dc441eff85a33f4ef617f.mp4",
+      "features": {
+        "persona_se_mueve": null,
+        "producto_se_mueve": true,
+        "movimiento_real": true,
+        "fondo_estatico": true,
+        "congelamientos_prolongados": true,
+        "usa_fotografias": true,
+        "slideshow": false,
+        "loops": false,
+        "solo_movimiento_camara": null,
+        "interaccion_persona_producto": null,
+        "fotos_pantalla_completa": false,
+        "zoom_artificial": false,
+        "transiciones_simulan_movimiento": false,
+        "movimiento_artificial": false,
+        "imagenes_repetidas": false,
+        "duracion_dinamica_s": 10.225,
+        "proporcion_dinamica": 0.6786,
+        "tramo_quieto_max_s": 1.878,
+        "riesgo_tecnico": 46.95,
+        "gravedad_tecnica": 46.95,
+        "confianza_global": 0.55,
+        "hallazgos": [
+          {
+            "timestamp_inicio": 12.521,
+            "timestamp_fin": 14.399,
+            "duracion_s": 1.878,
+            "descripcion_visual": "Posible pantalla final estática",
+            "caracteristica": "end_card",
+            "nivel_confianza": 0.6,
+            "evidencia": "medición OpenCV local; no es un dictamen de TikTok",
+            "relacion_still_frame": "hipótesis experimental a partir de baja variación o bucle"
+          }
+        ]
+      },
+      "motion_summary": {
+        "real_motion_s": 10.225,
+        "low_variation_s": 2.922,
+        "longest_low_variation_s": 1.878,
+        "cut_count": 4,
+        "slideshow": false,
+        "loop": false,
+        "risk_score": 46.95,
+        "technical_severity_peak": 46.95,
+        "category": "revisar"
+      },
+      "vs_penalizados": {
+        "slideshow": {
+          "caso": false,
+          "tasa_penalizados": 0.0
+        },
+        "congelamientos_prolongados": {
+          "caso": true,
+          "tasa_penalizados": 0.2
+        },
+        "loops": {
+          "caso": false,
+          "tasa_penalizados": 0.8
+        },
+        "fondo_estatico": {
+          "caso": true,
+          "tasa_penalizados": 0.2
+        },
+        "usa_fotografias": {
+          "caso": true,
+          "tasa_penalizados": 0.2
+        }
+      }
+    }
+  }
+}

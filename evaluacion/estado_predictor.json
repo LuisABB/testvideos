@@ -1,0 +1,12 @@
+{
+  "estado": "insuficientes_datos",
+  "modelo_entrenado": false,
+  "muestra_probabilidades": false,
+  "resultados_reales": 1,
+  "clases_reales": [
+    "aceptado"
+  ],
+  "desconocidos": 17,
+  "validacion_independiente": false,
+  "motivo": "Hay 1 resultado(s) real(es) de TikTok, clases ['aceptado']. No alcanzan para una evaluación fiable ni hay una validación con videos independientes. No se muestra una probabilidad."
+}

@@ -1,0 +1,16 @@
+caracteristica,tasa_penalizados,n_penalizados,tasa_aprobados,n_aprobados
+persona_se_mueve,,0,,0
+producto_se_mueve,1.0,5,1.0,13
+movimiento_real,1.0,5,1.0,13
+fondo_estatico,0.2,5,0.2308,13
+congelamientos_prolongados,0.2,5,0.2308,13
+usa_fotografias,0.2,5,0.2308,13
+slideshow,0.0,5,0.0,13
+loops,0.8,5,0.4615,13
+solo_movimiento_camara,,0,,0
+interaccion_persona_producto,,0,,0
+fotos_pantalla_completa,0.0,5,0.0,13
+zoom_artificial,0.0,5,0.0,13
+transiciones_simulan_movimiento,0.0,5,0.0,13
+movimiento_artificial,0.8,5,0.4615,13
+imagenes_repetidas,0.8,5,0.4615,13

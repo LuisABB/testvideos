@@ -1,0 +1,41 @@
+{
+  "version_experimental": "2.1.0-exp",
+  "alias": [
+    {
+      "id_tiktok": "7696010953292303637",
+      "archivo_actual": "7696010953292303637.mp4",
+      "nombre_anterior": "247a11efd42dbe9af5241b624e6638ad.mp4",
+      "hash_archivo": "32fad1cb191e96aa56d8a1f54d62905448e88a849d83954653e5129a9c5e956c",
+      "vid_contenedor": "vid:v1c044g50000db6rhifog65msmmb2r40"
+    },
+    {
+      "id_tiktok": "7694527491192540436",
+      "archivo_actual": "7694527491192540436.mp4",
+      "nombre_anterior": "75a3d967dc3ecf4c14dd754631ef641b.mp4",
+      "hash_archivo": "77c58e89152019150fece8b32404c758ecf898100de872eeeb2b6061896e3fd7",
+      "vid_contenedor": "vid:v1c044g50000db4767fog65hnq50nlog"
+    },
+    {
+      "id_tiktok": "7688988842359049492",
+      "archivo_actual": "7688988842359049492.mp4",
+      "nombre_anterior": "c93a4d5d192db4eb6a15a165cbc73c42.mp4",
+      "hash_archivo": "007798d0e491cd30e218464bfc09a83241bf61d9834642ddad929200a6e73663",
+      "vid_contenedor": "vid:v1c044g50000daqcd8nog65oulslcucg"
+    },
+    {
+      "id_tiktok": "7687468644309208341",
+      "archivo_actual": "7687468644309208341.mp4",
+      "nombre_anterior": "3031474ffcb8e761b3508e76f27411b7.mp4",
+      "hash_archivo": "d98257a1c323ac40b71f85045573ed865210792492484e1de67e3c7c36697ea6",
+      "vid_contenedor": "vid:v14044g50000danltavog65mjgn1flm0"
+    },
+    {
+      "id_tiktok": "7684497442854718740",
+      "archivo_actual": "7684497442854718740.mp4",
+      "nombre_anterior": "3c1930145fea878691cfb314e0231450.mp4",
+      "hash_archivo": "7d682e55902ee2f31fc7cf83d358b0bb911313dd85a5e681934f01ec25a1e786",
+      "vid_contenedor": "vid:v14044g50000daid0r7og65mdtglovt0"
+    }
+  ],
+  "nota": "Mapa nombre_anterior ↔ id_tiktok ↔ hash. No modifica dataset_inventory.csv histórico."
+}

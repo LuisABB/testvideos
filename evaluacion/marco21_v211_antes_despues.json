@@ -1,0 +1,654 @@
+{
+  "version_experimental": "2.1.1-exp",
+  "filas": [
+    {
+      "case_id": "28cde7bc28dd029accf010fffcb11a52",
+      "archivo": "28cde7bc28dd029accf010fffcb11a52.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "openai",
+      "antes_filtro_vocabulario_n": 0,
+      "despues_hallazgos_estructurados_n": 9,
+      "despues_still_like_n": 5,
+      "inconsistencias_n": 3,
+      "conteos": {
+        "fotografia_fija": 2,
+        "diapositivas": 0,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 3,
+        "movimiento_fisico_producto": 7,
+        "movimiento_humano": 9
+      }
+    },
+    {
+      "case_id": "28cde7bc28dd029accf010fffcb11a52",
+      "archivo": "28cde7bc28dd029accf010fffcb11a52.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "claude",
+      "antes_filtro_vocabulario_n": 6,
+      "despues_hallazgos_estructurados_n": 12,
+      "despues_still_like_n": 5,
+      "inconsistencias_n": 0,
+      "conteos": {
+        "fotografia_fija": 0,
+        "diapositivas": 5,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 0,
+        "movimiento_fisico_producto": 8,
+        "movimiento_humano": 12
+      }
+    },
+    {
+      "case_id": "2a31cf095a32951b0e232c156b2ad92d",
+      "archivo": "2a31cf095a32951b0e232c156b2ad92d.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "openai",
+      "antes_filtro_vocabulario_n": 0,
+      "despues_hallazgos_estructurados_n": 10,
+      "despues_still_like_n": 6,
+      "inconsistencias_n": 4,
+      "conteos": {
+        "fotografia_fija": 3,
+        "diapositivas": 0,
+        "congelamientos": 1,
+        "plano_real_poco_movimiento": 2,
+        "movimiento_fisico_producto": 6,
+        "movimiento_humano": 10
+      }
+    },
+    {
+      "case_id": "2a31cf095a32951b0e232c156b2ad92d",
+      "archivo": "2a31cf095a32951b0e232c156b2ad92d.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "claude",
+      "antes_filtro_vocabulario_n": 7,
+      "despues_hallazgos_estructurados_n": 10,
+      "despues_still_like_n": 3,
+      "inconsistencias_n": 0,
+      "conteos": {
+        "fotografia_fija": 0,
+        "diapositivas": 3,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 0,
+        "movimiento_fisico_producto": 0,
+        "movimiento_humano": 10
+      }
+    },
+    {
+      "case_id": "3a9500ad9987404649a033d9ac05f386",
+      "archivo": "3a9500ad9987404649a033d9ac05f386.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "openai",
+      "antes_filtro_vocabulario_n": 0,
+      "despues_hallazgos_estructurados_n": 8,
+      "despues_still_like_n": 2,
+      "inconsistencias_n": 2,
+      "conteos": {
+        "fotografia_fija": 2,
+        "diapositivas": 0,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 0,
+        "movimiento_fisico_producto": 2,
+        "movimiento_humano": 0
+      }
+    },
+    {
+      "case_id": "3a9500ad9987404649a033d9ac05f386",
+      "archivo": "3a9500ad9987404649a033d9ac05f386.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "claude",
+      "antes_filtro_vocabulario_n": 9,
+      "despues_hallazgos_estructurados_n": 9,
+      "despues_still_like_n": 0,
+      "inconsistencias_n": 4,
+      "conteos": {
+        "fotografia_fija": 0,
+        "diapositivas": 0,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 0,
+        "movimiento_fisico_producto": 2,
+        "movimiento_humano": 0
+      }
+    },
+    {
+      "case_id": "4f0e309c655ffa9ba4a9cdf82cb7572f",
+      "archivo": "4f0e309c655ffa9ba4a9cdf82cb7572f.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "openai",
+      "antes_filtro_vocabulario_n": 0,
+      "despues_hallazgos_estructurados_n": 7,
+      "despues_still_like_n": 4,
+      "inconsistencias_n": 0,
+      "conteos": {
+        "fotografia_fija": 2,
+        "diapositivas": 0,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 2,
+        "movimiento_fisico_producto": 3,
+        "movimiento_humano": 7
+      }
+    },
+    {
+      "case_id": "4f0e309c655ffa9ba4a9cdf82cb7572f",
+      "archivo": "4f0e309c655ffa9ba4a9cdf82cb7572f.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "claude",
+      "antes_filtro_vocabulario_n": 6,
+      "despues_hallazgos_estructurados_n": 9,
+      "despues_still_like_n": 3,
+      "inconsistencias_n": 0,
+      "conteos": {
+        "fotografia_fija": 0,
+        "diapositivas": 3,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 0,
+        "movimiento_fisico_producto": 0,
+        "movimiento_humano": 9
+      }
+    },
+    {
+      "case_id": "53753fd2a49429666ca9aa2e2ec68243",
+      "archivo": "53753fd2a49429666ca9aa2e2ec68243.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "openai",
+      "antes_filtro_vocabulario_n": 0,
+      "despues_hallazgos_estructurados_n": 9,
+      "despues_still_like_n": 6,
+      "inconsistencias_n": 0,
+      "conteos": {
+        "fotografia_fija": 3,
+        "diapositivas": 0,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 3,
+        "movimiento_fisico_producto": 3,
+        "movimiento_humano": 9
+      }
+    },
+    {
+      "case_id": "53753fd2a49429666ca9aa2e2ec68243",
+      "archivo": "53753fd2a49429666ca9aa2e2ec68243.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "claude",
+      "antes_filtro_vocabulario_n": 9,
+      "despues_hallazgos_estructurados_n": 13,
+      "despues_still_like_n": 2,
+      "inconsistencias_n": 5,
+      "conteos": {
+        "fotografia_fija": 0,
+        "diapositivas": 2,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 0,
+        "movimiento_fisico_producto": 3,
+        "movimiento_humano": 13
+      }
+    },
+    {
+      "case_id": "5c44baf3eb4e2b892d7ff78283529035",
+      "archivo": "5c44baf3eb4e2b892d7ff78283529035.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "openai",
+      "antes_filtro_vocabulario_n": 0,
+      "despues_hallazgos_estructurados_n": 9,
+      "despues_still_like_n": 7,
+      "inconsistencias_n": 0,
+      "conteos": {
+        "fotografia_fija": 2,
+        "diapositivas": 0,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 5,
+        "movimiento_fisico_producto": 2,
+        "movimiento_humano": 9
+      }
+    },
+    {
+      "case_id": "5c44baf3eb4e2b892d7ff78283529035",
+      "archivo": "5c44baf3eb4e2b892d7ff78283529035.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "claude",
+      "antes_filtro_vocabulario_n": 9,
+      "despues_hallazgos_estructurados_n": 9,
+      "despues_still_like_n": 9,
+      "inconsistencias_n": 0,
+      "conteos": {
+        "fotografia_fija": 0,
+        "diapositivas": 9,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 0,
+        "movimiento_fisico_producto": 0,
+        "movimiento_humano": 0
+      }
+    },
+    {
+      "case_id": "72fbd508152e6ecfa73a1754ae93a460",
+      "archivo": "72fbd508152e6ecfa73a1754ae93a460.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "openai",
+      "antes_filtro_vocabulario_n": 0,
+      "despues_hallazgos_estructurados_n": 9,
+      "despues_still_like_n": 7,
+      "inconsistencias_n": 2,
+      "conteos": {
+        "fotografia_fija": 1,
+        "diapositivas": 0,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 6,
+        "movimiento_fisico_producto": 5,
+        "movimiento_humano": 9
+      }
+    },
+    {
+      "case_id": "72fbd508152e6ecfa73a1754ae93a460",
+      "archivo": "72fbd508152e6ecfa73a1754ae93a460.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "claude",
+      "antes_filtro_vocabulario_n": 4,
+      "despues_hallazgos_estructurados_n": 11,
+      "despues_still_like_n": 11,
+      "inconsistencias_n": 0,
+      "conteos": {
+        "fotografia_fija": 0,
+        "diapositivas": 10,
+        "congelamientos": 1,
+        "plano_real_poco_movimiento": 0,
+        "movimiento_fisico_producto": 7,
+        "movimiento_humano": 1
+      }
+    },
+    {
+      "case_id": "7684497442854718740",
+      "archivo": "7684497442854718740.mp4",
+      "grupo": "penalizado_afirmado",
+      "provider": "openai",
+      "antes_filtro_vocabulario_n": 0,
+      "despues_hallazgos_estructurados_n": 9,
+      "despues_still_like_n": 6,
+      "inconsistencias_n": 4,
+      "conteos": {
+        "fotografia_fija": 4,
+        "diapositivas": 0,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 2,
+        "movimiento_fisico_producto": 2,
+        "movimiento_humano": 9
+      }
+    },
+    {
+      "case_id": "7684497442854718740",
+      "archivo": "7684497442854718740.mp4",
+      "grupo": "penalizado_afirmado",
+      "provider": "claude",
+      "antes_filtro_vocabulario_n": 6,
+      "despues_hallazgos_estructurados_n": 12,
+      "despues_still_like_n": 1,
+      "inconsistencias_n": 3,
+      "conteos": {
+        "fotografia_fija": 0,
+        "diapositivas": 1,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 0,
+        "movimiento_fisico_producto": 1,
+        "movimiento_humano": 12
+      }
+    },
+    {
+      "case_id": "7687468644309208341",
+      "archivo": "7687468644309208341.mp4",
+      "grupo": "penalizado_afirmado",
+      "provider": "openai",
+      "antes_filtro_vocabulario_n": 0,
+      "despues_hallazgos_estructurados_n": 8,
+      "despues_still_like_n": 5,
+      "inconsistencias_n": 0,
+      "conteos": {
+        "fotografia_fija": 2,
+        "diapositivas": 0,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 3,
+        "movimiento_fisico_producto": 3,
+        "movimiento_humano": 0
+      }
+    },
+    {
+      "case_id": "7687468644309208341",
+      "archivo": "7687468644309208341.mp4",
+      "grupo": "penalizado_afirmado",
+      "provider": "claude",
+      "antes_filtro_vocabulario_n": 10,
+      "despues_hallazgos_estructurados_n": 10,
+      "despues_still_like_n": 0,
+      "inconsistencias_n": 1,
+      "conteos": {
+        "fotografia_fija": 0,
+        "diapositivas": 0,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 0,
+        "movimiento_fisico_producto": 1,
+        "movimiento_humano": 0
+      }
+    },
+    {
+      "case_id": "7688988842359049492",
+      "archivo": "7688988842359049492.mp4",
+      "grupo": "penalizado_afirmado",
+      "provider": "openai",
+      "antes_filtro_vocabulario_n": 0,
+      "despues_hallazgos_estructurados_n": 10,
+      "despues_still_like_n": 6,
+      "inconsistencias_n": 2,
+      "conteos": {
+        "fotografia_fija": 2,
+        "diapositivas": 0,
+        "congelamientos": 1,
+        "plano_real_poco_movimiento": 3,
+        "movimiento_fisico_producto": 4,
+        "movimiento_humano": 10
+      }
+    },
+    {
+      "case_id": "7688988842359049492",
+      "archivo": "7688988842359049492.mp4",
+      "grupo": "penalizado_afirmado",
+      "provider": "claude",
+      "antes_filtro_vocabulario_n": 11,
+      "despues_hallazgos_estructurados_n": 14,
+      "despues_still_like_n": 2,
+      "inconsistencias_n": 0,
+      "conteos": {
+        "fotografia_fija": 0,
+        "diapositivas": 2,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 0,
+        "movimiento_fisico_producto": 0,
+        "movimiento_humano": 0
+      }
+    },
+    {
+      "case_id": "7694527491192540436",
+      "archivo": "7694527491192540436.mp4",
+      "grupo": "penalizado_afirmado",
+      "provider": "openai",
+      "antes_filtro_vocabulario_n": 0,
+      "despues_hallazgos_estructurados_n": 7,
+      "despues_still_like_n": 5,
+      "inconsistencias_n": 2,
+      "conteos": {
+        "fotografia_fija": 2,
+        "diapositivas": 0,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 3,
+        "movimiento_fisico_producto": 4,
+        "movimiento_humano": 7
+      }
+    },
+    {
+      "case_id": "7694527491192540436",
+      "archivo": "7694527491192540436.mp4",
+      "grupo": "penalizado_afirmado",
+      "provider": "claude",
+      "antes_filtro_vocabulario_n": 10,
+      "despues_hallazgos_estructurados_n": 11,
+      "despues_still_like_n": 0,
+      "inconsistencias_n": 3,
+      "conteos": {
+        "fotografia_fija": 0,
+        "diapositivas": 0,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 0,
+        "movimiento_fisico_producto": 1,
+        "movimiento_humano": 0
+      }
+    },
+    {
+      "case_id": "7696010953292303637",
+      "archivo": "7696010953292303637.mp4",
+      "grupo": "penalizado_afirmado",
+      "provider": "openai",
+      "antes_filtro_vocabulario_n": 0,
+      "despues_hallazgos_estructurados_n": 7,
+      "despues_still_like_n": 3,
+      "inconsistencias_n": 4,
+      "conteos": {
+        "fotografia_fija": 3,
+        "diapositivas": 0,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 0,
+        "movimiento_fisico_producto": 0,
+        "movimiento_humano": 7
+      }
+    },
+    {
+      "case_id": "7696010953292303637",
+      "archivo": "7696010953292303637.mp4",
+      "grupo": "penalizado_afirmado",
+      "provider": "claude",
+      "antes_filtro_vocabulario_n": 0,
+      "despues_hallazgos_estructurados_n": 9,
+      "despues_still_like_n": 4,
+      "inconsistencias_n": 4,
+      "conteos": {
+        "fotografia_fija": 2,
+        "diapositivas": 1,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 1,
+        "movimiento_fisico_producto": 7,
+        "movimiento_humano": 9
+      }
+    },
+    {
+      "case_id": "87133ec32c29bc3f47d4faa250f8fa65",
+      "archivo": "87133ec32c29bc3f47d4faa250f8fa65.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "openai",
+      "antes_filtro_vocabulario_n": 0,
+      "despues_hallazgos_estructurados_n": 7,
+      "despues_still_like_n": 3,
+      "inconsistencias_n": 2,
+      "conteos": {
+        "fotografia_fija": 1,
+        "diapositivas": 0,
+        "congelamientos": 1,
+        "plano_real_poco_movimiento": 1,
+        "movimiento_fisico_producto": 5,
+        "movimiento_humano": 7
+      }
+    },
+    {
+      "case_id": "87133ec32c29bc3f47d4faa250f8fa65",
+      "archivo": "87133ec32c29bc3f47d4faa250f8fa65.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "claude",
+      "antes_filtro_vocabulario_n": 1,
+      "despues_hallazgos_estructurados_n": 11,
+      "despues_still_like_n": 6,
+      "inconsistencias_n": 0,
+      "conteos": {
+        "fotografia_fija": 0,
+        "diapositivas": 6,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 0,
+        "movimiento_fisico_producto": 9,
+        "movimiento_humano": 11
+      }
+    },
+    {
+      "case_id": "87a92295413dc441eff85a33f4ef617f",
+      "archivo": "87a92295413dc441eff85a33f4ef617f.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "openai",
+      "antes_filtro_vocabulario_n": 0,
+      "despues_hallazgos_estructurados_n": 8,
+      "despues_still_like_n": 5,
+      "inconsistencias_n": 0,
+      "conteos": {
+        "fotografia_fija": 1,
+        "diapositivas": 0,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 4,
+        "movimiento_fisico_producto": 5,
+        "movimiento_humano": 8
+      }
+    },
+    {
+      "case_id": "87a92295413dc441eff85a33f4ef617f",
+      "archivo": "87a92295413dc441eff85a33f4ef617f.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "claude",
+      "antes_filtro_vocabulario_n": 8,
+      "despues_hallazgos_estructurados_n": 12,
+      "despues_still_like_n": 3,
+      "inconsistencias_n": 1,
+      "conteos": {
+        "fotografia_fija": 0,
+        "diapositivas": 3,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 0,
+        "movimiento_fisico_producto": 0,
+        "movimiento_humano": 12
+      }
+    },
+    {
+      "case_id": "bd5189595efff51ba386dc80bbdfa77f",
+      "archivo": "bd5189595efff51ba386dc80bbdfa77f.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "openai",
+      "antes_filtro_vocabulario_n": 0,
+      "despues_hallazgos_estructurados_n": 8,
+      "despues_still_like_n": 5,
+      "inconsistencias_n": 0,
+      "conteos": {
+        "fotografia_fija": 1,
+        "diapositivas": 0,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 4,
+        "movimiento_fisico_producto": 5,
+        "movimiento_humano": 8
+      }
+    },
+    {
+      "case_id": "bd5189595efff51ba386dc80bbdfa77f",
+      "archivo": "bd5189595efff51ba386dc80bbdfa77f.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "claude",
+      "antes_filtro_vocabulario_n": 7,
+      "despues_hallazgos_estructurados_n": 8,
+      "despues_still_like_n": 8,
+      "inconsistencias_n": 1,
+      "conteos": {
+        "fotografia_fija": 0,
+        "diapositivas": 7,
+        "congelamientos": 1,
+        "plano_real_poco_movimiento": 0,
+        "movimiento_fisico_producto": 1,
+        "movimiento_humano": 0
+      }
+    },
+    {
+      "case_id": "d4eef6fa831aa2136f10b5dd8275c15d",
+      "archivo": "d4eef6fa831aa2136f10b5dd8275c15d.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "openai",
+      "antes_filtro_vocabulario_n": 0,
+      "despues_hallazgos_estructurados_n": 8,
+      "despues_still_like_n": 7,
+      "inconsistencias_n": 0,
+      "conteos": {
+        "fotografia_fija": 1,
+        "diapositivas": 0,
+        "congelamientos": 1,
+        "plano_real_poco_movimiento": 5,
+        "movimiento_fisico_producto": 5,
+        "movimiento_humano": 8
+      }
+    },
+    {
+      "case_id": "d4eef6fa831aa2136f10b5dd8275c15d",
+      "archivo": "d4eef6fa831aa2136f10b5dd8275c15d.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "claude",
+      "antes_filtro_vocabulario_n": 7,
+      "despues_hallazgos_estructurados_n": 12,
+      "despues_still_like_n": 4,
+      "inconsistencias_n": 1,
+      "conteos": {
+        "fotografia_fija": 0,
+        "diapositivas": 4,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 0,
+        "movimiento_fisico_producto": 0,
+        "movimiento_humano": 12
+      }
+    },
+    {
+      "case_id": "e606325d753bff555d876f8610959e38",
+      "archivo": "e606325d753bff555d876f8610959e38.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "openai",
+      "antes_filtro_vocabulario_n": 0,
+      "despues_hallazgos_estructurados_n": 10,
+      "despues_still_like_n": 5,
+      "inconsistencias_n": 1,
+      "conteos": {
+        "fotografia_fija": 0,
+        "diapositivas": 0,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 5,
+        "movimiento_fisico_producto": 4,
+        "movimiento_humano": 10
+      }
+    },
+    {
+      "case_id": "e606325d753bff555d876f8610959e38",
+      "archivo": "e606325d753bff555d876f8610959e38.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "claude",
+      "antes_filtro_vocabulario_n": 4,
+      "despues_hallazgos_estructurados_n": 12,
+      "despues_still_like_n": 5,
+      "inconsistencias_n": 0,
+      "conteos": {
+        "fotografia_fija": 0,
+        "diapositivas": 4,
+        "congelamientos": 1,
+        "plano_real_poco_movimiento": 0,
+        "movimiento_fisico_producto": 0,
+        "movimiento_humano": 12
+      }
+    },
+    {
+      "case_id": "e9a918652cbee53787952a2d76b94988",
+      "archivo": "e9a918652cbee53787952a2d76b94988.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "openai",
+      "antes_filtro_vocabulario_n": 0,
+      "despues_hallazgos_estructurados_n": 9,
+      "despues_still_like_n": 5,
+      "inconsistencias_n": 2,
+      "conteos": {
+        "fotografia_fija": 2,
+        "diapositivas": 0,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 3,
+        "movimiento_fisico_producto": 3,
+        "movimiento_humano": 9
+      }
+    },
+    {
+      "case_id": "e9a918652cbee53787952a2d76b94988",
+      "archivo": "e9a918652cbee53787952a2d76b94988.mp4",
+      "grupo": "aprobado_afirmado",
+      "provider": "claude",
+      "antes_filtro_vocabulario_n": 5,
+      "despues_hallazgos_estructurados_n": 12,
+      "despues_still_like_n": 12,
+      "inconsistencias_n": 0,
+      "conteos": {
+        "fotografia_fija": 0,
+        "diapositivas": 12,
+        "congelamientos": 0,
+        "plano_real_poco_movimiento": 0,
+        "movimiento_fisico_producto": 0,
+        "movimiento_humano": 12
+      }
+    }
+  ],
+  "nota": "Antes = filtro Fase 2 por caracteristica∈vocabulario fijo. Después = segmentos estructurados tipados (sin coincidencia textual)."
+}

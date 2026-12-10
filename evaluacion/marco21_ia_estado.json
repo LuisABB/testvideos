@@ -1,0 +1,10 @@
+{
+  "version_experimental": "2.1.0-exp",
+  "detector_produccion": "2.0.0",
+  "estado": "reproceso_offline_ok",
+  "causa_raiz": "JSON truncado por max_tokens=1600 + parser sin reparación; OpenAI content vacío no recuperable",
+  "fase3_fuente": "claude_recuperado",
+  "fase4_acuerdo": "N/A (OpenAI sin campos recuperables en esta corrida)",
+  "comando_reproceso": ".venv/bin/python backend/scripts/reprocess_marco21_ia.py",
+  "nota": "No se rellamó a OpenAI/Claude. Ver marco21_ia_diagnostico.md"
+}

@@ -1,0 +1,45 @@
+{
+  "nombre": "predictor experimental",
+  "muestra_probabilidad": false,
+  "validacion": {
+    "n_predichos": 0,
+    "abstenciones": 2,
+    "sensibilidad": null,
+    "especificidad": null,
+    "precision": null,
+    "intervalo_sensibilidad_95": null,
+    "intervalo_especificidad_95": null,
+    "intervalo_precision_95": null,
+    "matriz": {
+      "infraccion_confirmada_alerta": 0,
+      "infraccion_confirmada_sin_alerta": 0,
+      "aceptado_alerta": 0,
+      "aceptado_sin_alerta": 0
+    }
+  },
+  "referencia_detector": {
+    "n_predichos": 2,
+    "abstenciones": 0,
+    "sensibilidad": 1.0,
+    "especificidad": 0.0,
+    "precision": 0.5,
+    "intervalo_sensibilidad_95": [
+      0.2065,
+      1.0
+    ],
+    "intervalo_especificidad_95": [
+      0.0,
+      0.7935
+    ],
+    "intervalo_precision_95": [
+      0.0945,
+      0.9055
+    ],
+    "matriz": {
+      "infraccion_confirmada_alerta": 1,
+      "infraccion_confirmada_sin_alerta": 0,
+      "aceptado_alerta": 1,
+      "aceptado_sin_alerta": 0
+    }
+  }
+}

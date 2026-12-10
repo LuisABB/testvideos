@@ -1,0 +1,9 @@
+detector,etiqueta_observada,prediccion,casos
+actual,FALSE,alerta,4
+actual,FALSE,sin_alerta,1
+actual,TRUE,alerta,5
+actual,TRUE,sin_alerta,8
+sombra_oof,FALSE,alerta,0
+sombra_oof,FALSE,sin_alerta,5
+sombra_oof,TRUE,alerta,2
+sombra_oof,TRUE,sin_alerta,11
