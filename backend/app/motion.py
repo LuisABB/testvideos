@@ -672,7 +672,7 @@ def _finding(
 ) -> dict:
     return {
         "id": "",
-        "module": "visual" if finding_type != "aspect_change" else "product",
+        "module": "visual",
         "type": finding_type,
         "severity": severity,
         "start_s": round(start_s, 3),
@@ -1053,4 +1053,23 @@ def analyze_samples(samples: list[FrameSample], duration: float, settings: dict 
 def analyze_video(path: str, settings: dict | None = None) -> tuple[dict, list[FrameSample]]:
     settings = {**default_thresholds(), **(settings or {})}
     samples, duration = sample_video(path, settings)
-    return analyze_samples(samples, duration, settings), samples
+    motion = analyze_samples(samples, duration, settings)
+    # La persona y el fotograma fijo se miden sobre el archivo. No cambian
+    # risk_score ni technical_severity_peak: el informe aplica el ajuste al
+    # armar el riesgo global, para no mezclarlo con la suma de píxeles quietos.
+    from app.participation import assess, presence_finding, still_frame_finding
+
+    try:
+        participation = assess(path)
+    except Exception as exc:  # noqa: BLE001 — sin modelo, el informe sigue con la medición de píxeles
+        participation = {"available": False, "detail": f"No se pudo medir al presentador: {exc}"}
+    motion["participation"] = participation
+    extra = presence_finding(participation)
+    if extra is not None:
+        motion["findings"].append(extra)
+    still = still_frame_finding(participation)
+    if still is not None:
+        motion["findings"].append(still)
+        if float(participation.get("still_frame_risk") or 0) >= 55:
+            motion["category"] = "riesgo_alto"
+    return motion, samples

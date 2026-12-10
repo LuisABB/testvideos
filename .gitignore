@@ -3,7 +3,7 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .env
-data/
+/data/
 node_modules/
 frontend/dist/
 tools/tesseract/

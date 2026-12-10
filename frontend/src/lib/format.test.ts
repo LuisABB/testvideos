@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { approvalLanguage, categoryLabel, formatTime, outcomeLabel, segmentLabel } from "./format";
+import { approvalLanguage, categoryLabel, formatTime, outcomeLabel, safetyVerdict, segmentLabel } from "./format";
 
 describe("formato", () => {
   it("escribe el tiempo con décimas", () => {
@@ -23,6 +23,26 @@ describe("formato", () => {
     expect(outcomeLabel("aceptado")).toBe("Aceptado, indicado por el usuario");
     expect(approvalLanguage(outcomeLabel("aceptado"))).toBe(false);
     expect(approvalLanguage(outcomeLabel("sin_sancion_conocida"))).toBe(false);
+  });
+
+  it("pinta la seguridad en 80 y en 50", () => {
+    expect(safetyVerdict(20).band).toBe("bajo");
+    expect(safetyVerdict(20).safety).toBe(80);
+    expect(safetyVerdict(20).label).toBe("Bajo riesgo");
+    expect(safetyVerdict(16.01).band).toBe("bajo");
+    expect(safetyVerdict(16.01).safety).toBe(83.99);
+    expect(safetyVerdict(20.01).band).toBe("revisar");
+    expect(safetyVerdict(50).band).toBe("revisar");
+    expect(safetyVerdict(50).label).toBe("Revisar");
+    expect(safetyVerdict(50.01).band).toBe("alto");
+    expect(safetyVerdict(50.01).label).toBe("Riesgo alto");
+    expect(safetyVerdict(100).band).toBe("alto");
+    expect(approvalLanguage(safetyVerdict(16.01).label)).toBe(false);
+    const historial = safetyVerdict(16.01);
+    const informe = safetyVerdict(16.01);
+    expect(historial).toEqual(informe);
+    expect(historial.safety).toBe(83.99);
+    expect(historial.label).toBe("Bajo riesgo");
   });
 
   it("distingue un corte de movimiento", () => {

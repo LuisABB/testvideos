@@ -113,7 +113,6 @@ def default_thresholds() -> dict:
         "sat_black_s": 2.0,
         "gw_visual": 0.50,
         "gw_commercial": 0.15,
-        "gw_product": 0.15,
         "gw_ai": 0.10,
         "gw_audio": 0.10,
         "allow_external_ai": False,

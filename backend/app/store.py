@@ -32,12 +32,6 @@ def analysis_dir(analysis_id: str) -> Path:
     return path
 
 
-def reference_dir() -> Path:
-    path = get_settings().data_dir / "references"
-    path.mkdir(parents=True, exist_ok=True)
-    return path
-
-
 def insert_video(record: dict) -> None:
     with _lock, connect() as conn:
         conn.execute(
@@ -123,38 +117,6 @@ def list_analyses() -> list[dict]:
         payload["report"] = json.loads(payload["report_json"]) if payload.get("report_json") else None
         items.append(payload)
     return items
-
-
-def add_reference(record: dict) -> None:
-    with _lock, connect() as conn:
-        conn.execute(
-            "INSERT INTO product_refs (id, label, stored_name, created_at) VALUES (:id, :label, :stored_name, :created_at)",
-            record,
-        )
-
-
-def list_references() -> list[dict]:
-    with _lock, connect() as conn:
-        rows = conn.execute("SELECT * FROM product_refs ORDER BY created_at DESC").fetchall()
-    return rows_to_dicts(rows)
-
-
-def get_reference(ref_id: str) -> dict | None:
-    with _lock, connect() as conn:
-        row = conn.execute("SELECT * FROM product_refs WHERE id = ?", (ref_id,)).fetchone()
-    return dict(row) if row else None
-
-
-def delete_reference(ref_id: str) -> bool:
-    record = get_reference(ref_id)
-    if not record:
-        return False
-    path = reference_dir() / record["stored_name"]
-    if path.is_file():
-        path.unlink()
-    with _lock, connect() as conn:
-        conn.execute("DELETE FROM product_refs WHERE id = ?", (ref_id,))
-    return True
 
 
 def delete_video(video_id: str) -> bool:

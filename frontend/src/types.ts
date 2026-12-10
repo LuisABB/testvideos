@@ -57,6 +57,7 @@ export interface ModuleBlock {
   repeated_frame_ratio?: number;
   transition_count?: number;
   technical_severity_peak?: number;
+  technical_severity_peak_raw?: number;
   loop_observation?: {
     start_s: number;
     end_s: number;
@@ -190,11 +191,12 @@ export interface Report {
   modules: {
     visual: ModuleBlock;
     commercial: ModuleBlock;
-    product: ModuleBlock;
+    product?: ModuleBlock;
     ai: ModuleBlock;
     audio: ModuleBlock;
   };
   findings: Finding[];
+  prompt_mejora?: string;
   checklist: ChecklistItem[];
   comprobaciones_pendientes?: { id: string; estado: string; texto: string }[];
   policies: PolicyRule[];

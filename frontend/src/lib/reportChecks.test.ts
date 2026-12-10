@@ -146,7 +146,7 @@ describe("comprobaciones del informe", () => {
     const items = pendingChecks(report(), "pendiente");
     const ids = items.map((item) => item.id);
     expect(ids).toContain("moderacion");
-    expect(ids).toContain("fidelidad");
+    expect(ids).not.toContain("fidelidad");
     expect(ids).toContain("transcripcion");
     expect(ids).toContain("bucle");
     expect(ids).toContain("ocr_agua");
