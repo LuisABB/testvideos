@@ -672,7 +672,7 @@ def _finding(
 ) -> dict:
     return {
         "id": "",
-        "module": "visual" if finding_type != "aspect_change" else "product",
+        "module": "visual",
         "type": finding_type,
         "severity": severity,
         "start_s": round(start_s, 3),

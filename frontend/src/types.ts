@@ -191,7 +191,7 @@ export interface Report {
   modules: {
     visual: ModuleBlock;
     commercial: ModuleBlock;
-    product: ModuleBlock;
+    product?: ModuleBlock;
     ai: ModuleBlock;
     audio: ModuleBlock;
   };

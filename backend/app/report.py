@@ -62,7 +62,6 @@ def global_score(modules: dict, settings: dict) -> tuple[float, str, dict, float
     weights = {
         "visual": float(settings["gw_visual"]),
         "commercial": float(settings["gw_commercial"]),
-        "product": float(settings["gw_product"]),
         "ai": float(settings["gw_ai"]),
         "audio": float(settings["gw_audio"]),
     }
@@ -99,7 +98,7 @@ def global_score(modules: dict, settings: dict) -> tuple[float, str, dict, float
         "riesgo_global = suma(peso_normalizado × riesgo_del_módulo). "
         "Los pesos se renormalizan entre los módulos que sí devolvieron puntuación. "
         f"Pesos base: visual {weights['visual']}, comercial {weights['commercial']}, "
-        f"producto {weights['product']}, IA {weights['ai']}, audio {weights['audio']}. "
+        f"IA {weights['ai']}, audio {weights['audio']}. "
         "Esta cifra es un promedio. "
         "riesgo_global = max(promedio, gravedad técnica máxima de los hallazgos visuales). "
         "Así un tramo quieto no desaparece al mezclarlo con módulos de puntuación baja. "
@@ -167,7 +166,7 @@ def _summary(category: str, findings: list[dict], motion: dict) -> str:
     )
 
 
-def _checklist(modules: dict, ocr_status: str, references: bool) -> list[dict]:
+def _checklist(modules: dict, ocr_status: str) -> list[dict]:
     visual = modules["visual"]
     items = [
         {
@@ -187,11 +186,6 @@ def _checklist(modules: dict, ocr_status: str, references: bool) -> list[dict]:
             "id": "texto",
             "text": "Verificar precios, garantía, materiales y resistencia al agua con la ficha del producto.",
             "state": "pendiente" if modules["commercial"]["findings"] else ("no_ejecutado" if ocr_status != "ok" else "sin_hallazgos"),
-        },
-        {
-            "id": "reloj",
-            "text": "Comparar caja, esfera, agujas, correa y logotipo con las fotos reales.",
-            "state": "pendiente" if modules["product"]["findings"] else ("no_ejecutado" if not references else "sin_hallazgos"),
         },
         {
             "id": "ia",
@@ -253,13 +247,6 @@ def _review_loop(observation: dict) -> dict:
 def comprobaciones_pendientes(modules: dict, checklist: list[dict] | None = None) -> list[dict]:
     """Verificaciones que no se ejecutaron o que una persona tiene que revisar."""
     items = []
-    product = modules.get("product") or {}
-    if product.get("status") in {"skipped", "unavailable", "error"}:
-        items.append({
-            "id": "fidelidad",
-            "estado": "no_ejecutada",
-            "texto": "La fidelidad del producto no se evaluó porque no hay fotografías de referencia.",
-        })
     transcript = (modules.get("audio") or {}).get("transcript") or {}
     if transcript.get("status") in {"unavailable", "error", "skipped"}:
         detail = transcript.get("detail") or "La transcripción de audio no está disponible."
@@ -297,19 +284,28 @@ def comprobaciones_pendientes(modules: dict, checklist: list[dict] | None = None
 def _visual_formula(motion: dict, visual_risk: float, part: dict) -> str:
     """La frase final del módulo visual usa el riesgo que sí entra al global."""
     base = motion.get("score_formula") or ""
-    if not part.get("discount_static_peak"):
-        return base
     marker = " En este video la suma de componentes es "
     head = base.split(marker)[0] if marker in base else base
     component = float(motion.get("component_sum") or 0)
     raw_peak = float(motion.get("technical_severity_peak") or 0)
-    return (
-        head
-        + f" En este video la suma de componentes es {component:.2f}. "
-        + f"La gravedad de píxeles quietos es {raw_peak:.2f} y queda como nota: "
-        + "no entra al riesgo porque el presentador se mueve dentro del plano. "
-        + f"El riesgo visual mostrado es {visual_risk:.2f}."
-    )
+    still = float(part.get("still_frame_risk") or 0)
+    if part.get("discount_static_peak"):
+        return (
+            head
+            + f" En este video la suma de componentes es {component:.2f}. "
+            + f"La gravedad de píxeles quietos es {raw_peak:.2f} y queda como nota: "
+            + "no entra al riesgo porque el presentador se mueve dentro del plano. "
+            + f"El riesgo visual mostrado es {visual_risk:.2f}."
+        )
+    if still > 0 and visual_risk > max(component, raw_peak) + 0.01:
+        return (
+            head
+            + f" En este video la suma de componentes es {component:.2f} "
+            + f"y la gravedad del tramo de píxeles es {raw_peak:.2f}. "
+            + "Sin movimiento real del presentador, el piso de fotograma fijo deja "
+            + f"el riesgo visual mostrado en {visual_risk:.2f}."
+        )
+    return base
 
 
 def build_report(
@@ -317,7 +313,6 @@ def build_report(
     analysis_id: str,
     motion: dict,
     commercial: dict,
-    product: dict,
     ai: dict,
     audio: dict,
     policies: list,
@@ -408,20 +403,6 @@ def build_report(
         commercial["findings"],
         commercial["notes"],
     )
-    product_module = _module(
-        "product",
-        "Riesgo de fidelidad del producto",
-        product["status"],
-        product["detail"],
-        product["risk_score"],
-        product["formula"],
-        product["category"],
-        product.get("confidence"),
-        product.get("confidence_basis", ""),
-        product["findings"],
-        product["notes"],
-        {"best_similarity": product.get("best_similarity")},
-    )
     ai_module = _module(
         "ai",
         "Riesgo relacionado con contenido generado por IA",
@@ -460,7 +441,6 @@ def build_report(
     modules = {
         "visual": visual,
         "commercial": commercial_module,
-        "product": product_module,
         "ai": ai_module,
         "audio": audio_module,
     }
@@ -472,7 +452,7 @@ def build_report(
     for module in modules.values():
         findings.extend(module["findings"])
     findings.sort(key=lambda item: (item["start_s"], item["end_s"], item["id"]))
-    checklist = _checklist(modules, commercial["ocr_status"], product["status"] != "skipped")
+    checklist = _checklist(modules, commercial["ocr_status"])
     return {
         "analysis_id": analysis_id,
         "video_id": video["id"],
@@ -559,10 +539,12 @@ def to_markdown(report: dict) -> str:
         "",
     ]
     for section, module in enumerate(
-        ("visual", "commercial", "product", "ai", "audio"),
+        ("visual", "commercial", "ai", "audio"),
         start=2,
     ):
-        block = report["modules"][module]
+        block = (report.get("modules") or {}).get(module)
+        if not block:
+            continue
         lines += [
             f"## {section}. {block['title']}",
             "",

@@ -1,6 +1,6 @@
 # Marco
 
-Aplicación local para revisar un video de relojes antes de publicarlo en TikTok Shop México. Mide fotogramas fijos, cortes de plano, texto en pantalla, silencio y diferencias con las fotos del producto.
+Aplicación local para revisar un video de relojes antes de publicarlo en TikTok Shop México. Mide fotogramas fijos, el movimiento del presentador, cortes de plano, texto en pantalla y silencio.
 
 No aprueba videos y no habla en nombre de TikTok.
 
@@ -74,68 +74,11 @@ Un texto que coincide con el léxico sigue siendo una afirmación a verificar, n
 
 Dos ejemplos etiquetados no bastan para entrenar ni para validar un predictor de sanciones. Los umbrales se calibran a mano en Ajustes cuando haya más resultados anotados. El informe avisa y ayuda a corregir. No aprueba un video y no garantiza que TikTok no lo vaya a sancionar.
 
-## Flujo unificado (pestaña Video)
+## Análisis
 
-Al pulsar **Analizar** en Video, Marco ejecuta el pipeline unificado:
+Al pulsar **Analizar**, Marco corre el motor técnico local (OpenCV, FFmpeg, OCR). El riesgo global sale de ese motor. No depende del laboratorio 2.1 ni de fotos de referencia. Ningún score es una aprobación o una sanción de TikTok.
 
-1. Motor técnico **2.0.0** (OpenCV, FFmpeg, OCR, producto).
-2. Muestreo fresco de fotogramas para IA (nuevo por cada `analysis_id`; no reutiliza el batch experimental).
-3. OpenAI y Claude segmentados **2.1.1-exp**, solo si en Ajustes está «Permitir enviar fotogramas» y hay claves.
-4. Informe con métricas separadas (cumplimiento visual, riesgo técnico, confianza, similitud con penalizados), segmentos, contradicciones y recomendaciones.
-
-Ningún score es probabilidad de aprobación o sanción de TikTok. Los umbrales de producción no se retunean automáticamente. El laboratorio «2.1 exp» sigue siendo para validación humana y comparaciones batch.
-
-## Marco 2.1 experimental (laboratorio)
-
-Versión experimental `2.1.1-exp` (esquema por segmento + coherencia narrativa). No sustituye el detector de producción `2.0.0` ni cambia umbrales. Las corridas multimodales previas en disco pueden figurar como `2.1.0-exp`.
-
-### Investigación visual con IA (corriente)
-
-La corrida anterior con `opencv_proxy` **no fue multimodal**. Esos artefactos están en `evaluacion/archivo_opencv_proxy/` y `data/experimental/archivo_opencv_proxy/`. No se usan como evidencia de IA.
-
-Orden de investigación:
-
-1. 13 TRUE con OpenAI multimodal (mismo muestreo/prompt/schema, ciego a etiquetas)
-2. 5 FALSE disponibles con el mismo OpenAI
-3. Comparación de perfiles IA
-4. OpenAI vs Claude sobre los mismos fotogramas
-
-Sin fallback silencioso a OpenCV: si falta clave, el runner aborta.
-
-```bash
-# Precondiciones: AI_PROVIDER=openai|both, OPENAI_API_KEY, y para Fase 4 ANTHROPIC_API_KEY
-.venv/bin/python backend/scripts/run_marco21_ia.py
-# Solo hasta comparación:
-.venv/bin/python backend/scripts/run_marco21_ia.py --skip-dual
-```
-
-Salidas: `evaluacion/marco21_ia_*`, `data/experimental/ia/`, usage en `data/experimental/ia/usage/{openai|claude}/`. UI `/experimental/informe`, API `/api/experimental/...`.
-
-Si el comparador salió vacío (`solo_apr=[]`, `acuerdo=None`) por JSON truncado, **no** rellames a la API: reprocesa offline:
-
-```bash
-.venv/bin/python backend/scripts/reprocess_marco21_ia.py
-```
-
-Lee `evaluacion/marco21_ia_diagnostico.md`. El tope de tokens del proveedor ya se subió a 4096 para la próxima corrida.
-
-Auditoría de discrepancias OpenAI vs Claude (offline, sin rellamar APIs):
-
-```bash
-.venv/bin/python backend/scripts/auditar_discrepancias_marco21.py
-```
-
-Informe: `evaluacion/marco21_ia_auditoria_discrepancias.md` · capturas: `evaluacion/marco21_ia_auditoria_visual/`.
-
-### Marco 2.1.1-exp — esquema segmentado (offline)
-
-Corrige el booleano global `slideshow` y el filtro de Fase 2 por vocabulario libre. Reutiliza respuestas ya guardadas; no llama a OpenAI ni Claude.
-
-```bash
-.venv/bin/python backend/scripts/reprocess_marco21_v211.py
-```
-
-Salidas: `evaluacion/marco21_v211_informe.md`, `marco21_v211_antes_despues.json`, `marco21_v211_conteos_fenomenos.json`, `marco21_v211_inconsistencias.json`, derivados en `data/experimental/ia/analyses_v211/`. Los JSON originales en `analyses/` no se modifican. No establece umbrales de sanción ni predice moderación TikTok.
+El laboratorio «2.1 exp» y la pestaña de fotos del reloj se quitaron de la aplicación. Los scripts offline de esa investigación siguen en `backend/scripts/` y no entran en el puntaje.
 
 ### Registro de avisos (Fase 0)
 
@@ -199,7 +142,7 @@ El script solo lee los videos. Escribe el inventario, las métricas, la matriz y
 - Capturas de los hallazgos, informe, historial, borrado y comparación entre una versión y la corregida.
 - OCR con Tesseract si el binario está disponible. Las afirmaciones de agua, material, garantía, precio o superioridad se marcan para verificar, no como falsas.
 - Silencio con FFmpeg. Un video sin voz no sube solo a riesgo alto.
-- Comparación por histograma HSV con fotos del reloj, y salto de color en el centro con el entorno quieto.
+- Salto de color en el centro del encuadre, dentro del módulo visual. No hay comparación con fotos de referencia.
 - Adaptadores reales para OpenAI visión y para transcripción, apagados hasta que se configuren.
 - Fichas de política con URL y fecha de consulta. Ninguna se marca cumplida.
 - Umbrales editables. Límite de tamaño y de duración.

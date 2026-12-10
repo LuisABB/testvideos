@@ -31,8 +31,8 @@ export default function Dashboard() {
     <>
       <h1>Comprobar el video antes de subirlo</h1>
       <p className="lede">
-        Marco mide fotogramas fijos, texto, audio y diferencias con las fotos de tu reloj.
-        Una sanción de −4 puntos en TikTok Shop por imágenes estáticas es el motivo del detector visual.
+        Marco mide fotogramas fijos, el movimiento del presentador, el texto y el audio.
+        Una sanción por imágenes estáticas es el motivo del detector visual.
         El resultado no aprueba el video.
       </p>
       {error && <p className="error">{error}</p>}

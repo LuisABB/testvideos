@@ -31,7 +31,6 @@ def _run(path: Path, tmp_path: Path) -> dict:
         video,
         f"test-{path.stem[:12]}",
         path,
-        [],
         tmp_path / path.stem,
         default_thresholds(),
         progress,

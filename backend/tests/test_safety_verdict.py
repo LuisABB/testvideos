@@ -1,8 +1,6 @@
 """El veredicto y el texto del informe siguen la seguridad, no el pico de píxeles."""
 
 from app.config import default_thresholds
-from app.marco21_index import score_compliance_visual, score_technical_risk
-from app.pipeline_unified import align_features_with_presenter, effective_motion_summary
 from app.report import build_report, global_category, safety_band, safety_from_risk, safety_label, to_markdown
 
 
@@ -93,7 +91,6 @@ def _report():
         "notes": [],
         "ocr_status": "ok",
     }
-    product = {**empty, "status": "skipped", "risk_score": None, "category": None}
     audio = {
         "status": "ok",
         "detail": "",
@@ -104,7 +101,7 @@ def _report():
         "transcript": {"status": "unavailable", "detail": "sin transcripción", "text": "", "segments": []},
         "music": {"available": False, "detail": ""},
     }
-    return build_report(video, "a1", _motion_with_end_card(), empty, product, empty, audio, [], [], default_thresholds(), [])
+    return build_report(video, "a1", _motion_with_end_card(), empty, empty, audio, [], [], default_thresholds(), [])
 
 
 def test_safety_bands_at_80_and_50():
@@ -148,26 +145,40 @@ def test_section_two_uses_the_effective_visual_risk_under_the_override():
     assert "No es una aprobación de TikTok" in text
 
 
-def test_unified_metrics_use_the_effective_risk():
-    report = _report()
-    summary = effective_motion_summary(
-        {"risk_score": 46.95, "technical_severity_peak": 46.95, "slideshow": False, "loop": False, "duration_s": 15.033},
-        report,
+def test_still_frame_floor_is_the_only_visual_risk_shown():
+    motion = _motion_with_end_card()
+    motion["participation"] = {
+        "available": True,
+        "discount_static_peak": False,
+        "real_presenter_motion": False,
+        "still_frame_risk": 100,
+        "detail": "Sin presentador en movimiento.",
+    }
+    motion["risk_score"] = 41.74
+    motion["technical_severity_peak"] = 41.74
+    motion["component_sum"] = 10.0
+    motion["score_formula"] = (
+        "riesgo_visual = min(100, duración). "
+        "En este video la suma de componentes es 10.00 y la gravedad técnica máxima es 41.74. "
+        "El riesgo visual mostrado es 41.74."
     )
-    assert summary["risk_score"] == 27.21
-    assert summary["technical_severity_peak"] == 0
-    assert summary["gravedad_pixeles_nota"] == 46.95
-    assert summary["discount_static_peak"] is True
-    technical = score_technical_risk(summary)
-    assert technical["valor"] == 27.21
-    assert technical["gravedad_tecnica"] == 0
-    assert "46.95" in technical["nota"]
-    features = align_features_with_presenter(
-        {"persona_se_mueve": None, "slideshow": None, "congelamientos_prolongados": True, "loops": True},
-        summary,
-    )
-    compliance = score_compliance_visual(features)
-    assert features["persona_se_mueve"] is True
-    assert features["congelamientos_prolongados"] is False
-    assert compliance["detalle"]["persona_se_mueve"]["ok"] is True
-    assert compliance["detalle"]["sin_congelados"]["ok"] is True
+    motion["findings"] = []
+    video = {
+        "id": "v", "filename": "false.mp4", "duration_s": 15, "width": 576, "height": 766,
+        "fps": 24, "aspect": "3:4", "has_audio": True, "video_codec": "h264", "audio_codec": "aac",
+        "size_bytes": 1, "parent_id": None,
+    }
+    empty = {
+        "status": "ok", "detail": "", "risk_score": 0, "formula": "",
+        "category": "sin_alertas_importantes", "findings": [], "notes": [], "ocr_status": "ok",
+    }
+    audio = {
+        "status": "ok", "detail": "", "findings": [], "notes": [], "has_audio": True, "silence": None,
+        "transcript": {"status": "unavailable", "detail": "", "text": "", "segments": []},
+        "music": {"available": False, "detail": ""},
+    }
+    report = build_report(video, "piso", motion, empty, empty, audio, [], [], default_thresholds(), [])
+    formula = report["modules"]["visual"]["score_formula"]
+    assert report["modules"]["visual"]["risk_score"] == 100
+    assert "riesgo visual mostrado en 100.00" in formula
+    assert "mostrado es 41.74" not in formula

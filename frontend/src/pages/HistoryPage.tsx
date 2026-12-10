@@ -1,9 +1,19 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { request } from "../api";
-import RiskBadge from "../components/RiskBadge";
-import { outcomeLabel } from "../lib/format";
+import { outcomeLabel, safetyVerdict } from "../lib/format";
 import type { HistoryItem } from "../types";
+
+function HistorySafety({ risk }: { risk: number }) {
+  const verdict = safetyVerdict(risk);
+  const tone = verdict.band === "bajo" ? "sin_alertas_importantes" : verdict.band === "alto" ? "riesgo_alto" : "revisar";
+  return (
+    <div className={`history-safety ${verdict.band}`}>
+      <span className="history-safety-score">{verdict.safety.toFixed(2)}</span>
+      <span className={`badge ${tone}`}>{verdict.label}</span>
+    </div>
+  );
+}
 
 export default function HistoryPage() {
   const [items, setItems] = useState<HistoryItem[]>([]);
@@ -46,10 +56,14 @@ export default function HistoryPage() {
                   <div className="muted">{new Date(item.created_at).toLocaleString()}</div>
                 </td>
                 <td>
-                  {item.summary ? <RiskBadge category={item.summary.category} /> : item.status}
+                  {item.global_risk_score != null ? (
+                    <HistorySafety risk={item.global_risk_score} />
+                  ) : (
+                    item.status
+                  )}
                   {item.global_risk_score != null && (
                     <div className="muted">
-                      Riesgo {item.global_risk_score} · gravedad visual {item.visual_severity_peak ?? "—"} · detector {item.detector_version ?? "anterior"}
+                      Riesgo {item.global_risk_score} · detector {item.detector_version ?? "anterior"}
                     </div>
                   )}
                   {item.real_motion_s != null && (

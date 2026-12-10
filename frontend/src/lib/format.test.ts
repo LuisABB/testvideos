@@ -38,6 +38,11 @@ describe("formato", () => {
     expect(safetyVerdict(50.01).label).toBe("Riesgo alto");
     expect(safetyVerdict(100).band).toBe("alto");
     expect(approvalLanguage(safetyVerdict(16.01).label)).toBe(false);
+    const historial = safetyVerdict(16.01);
+    const informe = safetyVerdict(16.01);
+    expect(historial).toEqual(informe);
+    expect(historial.safety).toBe(83.99);
+    expect(historial.label).toBe("Bajo riesgo");
   });
 
   it("distingue un corte de movimiento", () => {
