@@ -22,6 +22,22 @@ const CATEGORIES: Record<string, string> = {
   sin_alertas_importantes: "Sin alertas importantes",
 };
 
+export type SafetyBand = "bajo" | "revisar" | "alto";
+
+export interface SafetyVerdict {
+  safety: number;
+  band: SafetyBand;
+  label: "Bajo riesgo" | "Revisar" | "Riesgo alto";
+}
+
+/** Seguridad = 100 − riesgo. Verde >= 80, ámbar desde 50 y menor que 80, rojo por debajo de 50. */
+export function safetyVerdict(globalRisk: number): SafetyVerdict {
+  const safety = Math.round((100 - globalRisk) * 100) / 100;
+  if (safety >= 80) return { safety, band: "bajo", label: "Bajo riesgo" };
+  if (safety >= 50) return { safety, band: "revisar", label: "Revisar" };
+  return { safety, band: "alto", label: "Riesgo alto" };
+}
+
 export function categoryLabel(category: string | null | undefined): string {
   if (!category) return "No evaluado";
   return CATEGORIES[category] ?? category;

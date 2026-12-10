@@ -23,6 +23,7 @@ fotograma de 240×320 con los puntos de hombros, codos, muñecas y cadera:
 from __future__ import annotations
 
 import os
+import threading
 from functools import lru_cache
 from pathlib import Path
 
@@ -173,8 +174,24 @@ def _still_risk(duration: float, frozen_s: float, global_s: float, local_s: floa
     return round(risk, 2)
 
 
+_ASSESS_LOCK = threading.Lock()
+
+
 def assess(path: str) -> dict:
-    """Mide persona, manos y si el movimiento es de un sujeto o de una foto."""
+    """Mide persona, manos y si el movimiento es de un sujeto o de una foto.
+
+    YuNet y MediaPipe no se pueden usar a la vez desde dos análisis. Un candado
+    evita que un video en paralelo se quede sin medición y pierda el riesgo.
+    """
+    with _ASSESS_LOCK:
+        try:
+            return _assess_locked(path)
+        except Exception:
+            _detectors.cache_clear()
+            raise
+
+
+def _assess_locked(path: str) -> dict:
     mp, hand_detector, pose_detector, face_detector = _detectors()
     capture = cv2.VideoCapture(path)
     if not capture.isOpened():
@@ -319,6 +336,13 @@ def adjusted_visual_scores(motion: dict) -> tuple[float, float, str]:
         for item in motion.get("findings") or []:
             if item.get("module") == "visual" and item.get("type") in _IGNORED_WHEN_REAL:
                 item["cuenta_en_riesgo"] = False
+                item["severity"] = "info"
+                reason = item.get("reason") or ""
+                if "no entra al riesgo global" not in reason:
+                    item["reason"] = reason + (
+                        " Nota: la gravedad de píxeles quietos de este tramo no entra al riesgo global "
+                        "porque hay movimiento real del presentador. No es una alerta para corregir antes de publicar."
+                    )
         note = (
             "Hay movimiento de una persona o de sus manos dentro del plano. "
             "La pantalla final, el tramo de píxeles quietos y el bucle corto no fijan el riesgo global: "

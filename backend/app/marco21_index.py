@@ -78,13 +78,22 @@ def score_technical_risk(motion_summary: dict | None, features: dict | None = No
         risk = features.get("riesgo_tecnico")
     if risk is None:
         return {"valor": None, "estado": "Datos insuficientes", "detalle": {}}
-    return {
+    peak = motion_summary.get("technical_severity_peak")
+    if peak is None and features:
+        peak = features.get("gravedad_tecnica")
+    result = {
         "valor": round(float(risk), 2),
         "estado": "ok",
         "origen": "motor 2.0.0 sin retune",
-        "gravedad_tecnica": motion_summary.get("technical_severity_peak")
-        or (features or {}).get("gravedad_tecnica"),
+        "gravedad_tecnica": peak,
     }
+    raw = motion_summary.get("gravedad_pixeles_nota")
+    if raw is not None and float(raw) != float(result["gravedad_tecnica"] or 0):
+        result["nota"] = (
+            f"Gravedad de píxeles quietos, solo como nota: {float(raw):.2f}. "
+            "No entra al riesgo porque hay movimiento real del presentador."
+        )
+    return result
 
 
 def score_analysis_confidence(features: dict | None, mode: str | None = None) -> dict:

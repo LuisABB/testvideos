@@ -94,6 +94,42 @@ h2 { font-size: 1.35rem; margin: 0 0 0.6rem; }
 .badge.sin_hallazgos { background: var(--ok-bg); color: var(--ok); }
 .badge.alto { background: var(--alto-bg); color: var(--alto); }
 
+.safety-hero {
+  border-radius: 20px;
+  padding: 1.15rem 1.35rem 1.05rem;
+  margin: 0 0 1.1rem;
+  border: 1px solid var(--line);
+}
+.safety-hero.bajo { background: var(--ok-bg); color: var(--ok); }
+.safety-hero.revisar { background: var(--revisar-bg); color: var(--revisar); }
+.safety-hero.alto { background: var(--alto-bg); color: var(--alto); }
+.safety-kicker {
+  margin: 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.safety-score {
+  margin: 0.05rem 0 0;
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-size: clamp(4.6rem, 14vw, 7.4rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+.safety-label {
+  margin: 0.35rem 0 0;
+  font-size: 1.45rem;
+  font-weight: 650;
+}
+.safety-hero .disclaimer {
+  margin: 0.75rem 0 0;
+  max-width: 40rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
 .row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
 .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.8rem; }
 button, .button {

@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { request } from "../api";
 import RiskBadge from "../components/RiskBadge";
 import Timeline from "../components/Timeline";
-import { formatTime, outcomeLabel } from "../lib/format";
+import { formatTime, outcomeLabel, safetyVerdict } from "../lib/format";
 import { loopReviewFinding, pendingChecks, recommendationFor } from "../lib/reportChecks";
 import type { Analysis, Finding, ModuleBlock, Report, VideoRecord } from "../types";
 
@@ -158,13 +158,21 @@ export default function ReportPage() {
     ? { ...report.modules.visual, findings: [...report.modules.visual.findings, loopReview] }
     : report.modules.visual;
   const pending = pendingChecks(report, outcome);
+  const verdict = safetyVerdict(report.global_risk_score);
+  const rawPeak = report.modules.visual.technical_severity_peak_raw;
+  const badgeCategory = verdict.band === "bajo" ? "sin_alertas_importantes" : verdict.band === "alto" ? "riesgo_alto" : "revisar";
 
   return (
     <>
+      <section className={`safety-hero ${verdict.band}`} aria-label="Seguridad estimada">
+        <p className="safety-kicker">Seguridad estimada</p>
+        <p className="safety-score">{verdict.safety.toFixed(2)}</p>
+        <p className="safety-label">{verdict.label}</p>
+        <p className="disclaimer">{report.disclaimer}</p>
+      </section>
       <h1>Informe</h1>
-      <p className="error">{report.disclaimer}</p>
       <div className="row">
-        <RiskBadge category={report.category} />
+        <span className={`badge ${badgeCategory}`}>{verdict.label}</span>
         <span>{report.filename}</span>
       </div>
 
@@ -180,7 +188,12 @@ export default function ReportPage() {
         )}
         <p><strong>Resultado de moderación:</strong> {outcomeLabel(outcome)}. No sale del cálculo del detector.</p>
         <p><strong>Riesgo visual:</strong> {report.modules.visual.risk_score ?? "—"}.</p>
-        <p><strong>Gravedad técnica máxima:</strong> {report.visual_severity_peak ?? "—"}. No es una probabilidad de sanción.</p>
+        <p><strong>Gravedad que entra al riesgo:</strong> {report.visual_severity_peak ?? "—"}. No es una probabilidad de sanción.</p>
+        {rawPeak != null && rawPeak !== report.visual_severity_peak && (
+          <p>
+            <strong>Gravedad de píxeles quietos (nota):</strong> {rawPeak}. No entra al riesgo porque el presentador se mueve dentro del plano.
+          </p>
+        )}
         <p><strong>Riesgo global estimado:</strong> {report.global_risk_score.toFixed(2)}.</p>
         <p><strong>Confianza de la medición:</strong> {report.detector_confidence}. Versión del detector: {report.detector_version ?? "anterior a 2.0.0"}.</p>
         <p>Estas lecturas se mantienen separadas. Ninguna aprueba el video ni predice una sanción de TikTok.</p>
@@ -197,6 +210,7 @@ export default function ReportPage() {
               <li>
                 Riesgo técnico: {report.metricas.riesgo_tecnico?.valor ?? "—"}
                 {report.metricas.riesgo_tecnico?.origen ? ` · ${report.metricas.riesgo_tecnico.origen}` : ""}
+                {report.metricas.riesgo_tecnico?.nota ? `. ${report.metricas.riesgo_tecnico.nota}` : ""}
               </li>
               <li>Confianza: {report.metricas.confianza?.valor ?? "—"}</li>
               <li>

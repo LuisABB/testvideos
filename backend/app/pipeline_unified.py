@@ -103,6 +103,49 @@ def _features_from_structured(structured: dict | None, motion_summary: dict | No
     return features
 
 
+def effective_motion_summary(plan_summary: dict | None, report: dict, duration_s: float | None = None) -> dict:
+    """Riesgo técnico unificado = riesgo visual que ya entró al global."""
+    summary = dict(plan_summary or {})
+    visual = (report.get("modules") or {}).get("visual") or {}
+    if visual.get("risk_score") is not None:
+        summary["risk_score"] = visual["risk_score"]
+    elif not summary.get("risk_score"):
+        summary["risk_score"] = report.get("global_risk_score")
+    if report.get("visual_severity_peak") is not None:
+        summary["technical_severity_peak"] = report.get("visual_severity_peak")
+    elif visual.get("technical_severity_peak") is not None:
+        summary["technical_severity_peak"] = visual.get("technical_severity_peak")
+    raw = visual.get("technical_severity_peak_raw")
+    if raw is not None:
+        summary["gravedad_pixeles_nota"] = raw
+    part = visual.get("participation") or {}
+    summary["discount_static_peak"] = bool(part.get("real_presenter_motion") or part.get("discount_static_peak"))
+    if summary.get("duration_s") is None:
+        summary["duration_s"] = duration_s or (report.get("metadata") or {}).get("duration_s")
+    if summary.get("real_motion_s") is None:
+        summary["real_motion_s"] = visual.get("real_motion_s")
+    if summary.get("longest_low_variation_s") is None:
+        summary["longest_low_variation_s"] = visual.get("longest_low_variation_s")
+    return summary
+
+
+def align_features_with_presenter(features: dict, summary: dict) -> dict:
+    """Si el presentador se mueve, el cierre quieto no baja el cumplimiento visual."""
+    if not summary.get("discount_static_peak"):
+        return features
+    aligned = dict(features)
+    aligned["persona_se_mueve"] = True
+    aligned["movimiento_real"] = True
+    aligned["producto_se_mueve"] = True
+    aligned["interaccion_persona_producto"] = True
+    slideshow = bool(summary.get("slideshow"))
+    aligned["slideshow"] = slideshow
+    aligned["usa_fotografias"] = slideshow
+    aligned["congelamientos_prolongados"] = False
+    aligned["loops"] = False
+    return aligned
+
+
 def _load_penalized_profiles_readonly() -> list[dict]:
     """Perfiles de referencia solo-lectura (no son el análisis del video subido)."""
     profiles: list[dict] = []
@@ -494,18 +537,9 @@ def run_unified_analysis(
             )
         attach_provider("claude", cl_result, duration_s)
 
-    # Motion summary for scores: prefer plan motion from sampling, fall back to report visual
-    motion_summary = plan.get("motion_summary") or {}
-    if not motion_summary.get("risk_score"):
-        visual = (report.get("modules") or {}).get("visual") or {}
-        motion_summary = {
-            "risk_score": visual.get("risk_score") or report.get("global_risk_score"),
-            "technical_severity_peak": report.get("visual_severity_peak")
-            or visual.get("technical_severity_peak"),
-            "longest_low_variation_s": visual.get("longest_low_variation_s"),
-            "duration_s": duration_s or report.get("metadata", {}).get("duration_s"),
-            "real_motion_s": visual.get("real_motion_s"),
-        }
+    # El muestreo guarda el pico de píxeles. El informe ya aplicó el ajuste del
+    # presentador: las métricas unificadas usan ese mismo riesgo efectivo.
+    motion_summary = effective_motion_summary(plan.get("motion_summary") or {}, report, duration_s)
 
     # Primary features: openai if structured else claude
     primary_structured = None
@@ -514,7 +548,10 @@ def run_unified_analysis(
     elif (providers_out.get("claude") or {}).get("structured"):
         primary_structured = providers_out["claude"]["structured"]
 
-    features = _features_from_structured(primary_structured, motion_summary)
+    features = align_features_with_presenter(
+        _features_from_structured(primary_structured, motion_summary),
+        motion_summary,
+    )
     # Blend detector confidence from technical report when IA missing
     if features.get("confianza_global") is None:
         features["confianza_global"] = float(report.get("detector_confidence") or 0.5)

@@ -57,6 +57,7 @@ export interface ModuleBlock {
   repeated_frame_ratio?: number;
   transition_count?: number;
   technical_severity_peak?: number;
+  technical_severity_peak_raw?: number;
   loop_observation?: {
     start_s: number;
     end_s: number;
