@@ -259,6 +259,22 @@ def run_analysis(
     if not transcript_fragments and audio_raw["transcript"].get("text"):
         transcript_fragments.append({"t": 0, "text": audio_raw["transcript"]["text"], "source": "transcript"})
     claims = find_claims(fragments + transcript_fragments)
+    from app.offplatform import (
+        CONTACT_SEVERITY,
+        contact_findings,
+        find_contact,
+        qr_findings,
+        scan_qr,
+        scan_watermarks,
+        watermark_findings,
+    )
+
+    contacts = find_contact(fragments + transcript_fragments)
+    qr_hits = scan_qr(frames)
+    watermark_hits = scan_watermarks(frames) if ocr["status"] == "ok" else []
+    for finding in qr_findings(qr_hits) + watermark_findings(watermark_hits):
+        motion["findings"].append(finding)
+    contact_items = contact_findings(contacts)
     if ocr["status"] == "unavailable" and audio_raw["transcript"]["status"] != "ok":
         commercial_status = "unavailable"
         commercial_score = None
@@ -266,14 +282,16 @@ def run_analysis(
     else:
         commercial_status = "ok"
         commercial_score = claims["risk_score"]
-        commercial_category = claims["category"]
+        if contact_items:
+            commercial_score = max(float(commercial_score or 0), CONTACT_SEVERITY)
+        commercial_category = claims["category"] if not contact_items else "revisar"
     commercial = {
         "status": commercial_status,
         "detail": ocr["detail"] if ocr["status"] != "ok" else "Texto leído en local con Tesseract.",
         "risk_score": commercial_score,
         "formula": claims["score_formula"],
         "category": commercial_category,
-        "findings": _claim_findings(claims) if commercial_status == "ok" else [],
+        "findings": (_claim_findings(claims) if commercial_status == "ok" else []) + contact_items,
         "notes": [ocr["detail"]]
         + (
             [
@@ -421,6 +439,9 @@ def run_analysis(
             "ai_notes": indicators,
             "ai_label_notes": [item["text"] for item in claims["ai_label_texts"]],
             "product_notes": product["notes"],
+            "offplatform_notes": [item["text"] for item in contacts] + [item.get("value") or "qr" for item in qr_hits],
+            "watermark_notes": [item["platform"] for item in watermark_hits],
+            "participation_notes": [motion.get("participation", {}).get("detail") or ""],
         }
     )
     limitations = [

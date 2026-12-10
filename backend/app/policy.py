@@ -21,6 +21,9 @@ def relate(signals: dict) -> list[dict]:
         "ai": signals.get("ai_notes", []),
         "ai_label": signals.get("ai_label_notes", []),
         "product": signals.get("product_notes", []),
+        "offplatform": signals.get("offplatform_notes", []),
+        "watermark": signals.get("watermark_notes", []),
+        "participation": signals.get("participation_notes", []),
         "general": [],
         "none": [],
     }

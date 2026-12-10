@@ -9,7 +9,8 @@ No aprueba videos y no habla en nombre de TikTok.
 - Python 3.12
 - Node.js 20
 - FFmpeg y ffprobe
-- Tesseract con español, o el script de instalación local
+- Tesseract con español e inglés
+- `libegl1` (MediaPipe lo usa para el presentador y las manos; no sale nada del equipo)
 
 En esta máquina FFmpeg ya está en el sistema. Tesseract puede no estar: el proyecto incluye `scripts/install_tesseract_local.sh`, que lo deja en `tools/tesseract` sin permisos de administrador.
 
@@ -56,11 +57,14 @@ También hay dos perfiles de regresión, construidos aquí y no con los archivos
 
 ## Puntuación
 
-Hay tres cifras distintas:
+Hay cuatro cifras distintas:
 
-- **Gravedad técnica** de un hallazgo visual: `min(100, duración del tramo / sat_hold_s × 100)`. Con el valor por defecto de 4 s, un tramo de 1,67 s queda cerca de 42. Describe ese tramo.
+- **Gravedad técnica** de un tramo de píxeles quietos: `min(100, duración del tramo / sat_hold_s × 100)`. Con el valor por defecto de 4 s, un tramo de 1,67 s queda cerca de 42. Describe ese tramo. No fija sola el riesgo global.
 - **Confianza del detector**: calidad del muestreo y acuerdo entre MAD y flujo. No es la probabilidad de una sanción.
-- **Riesgo global estimado**: el máximo entre el promedio ponderado de los módulos y la gravedad técnica visual más alta.
+- **Riesgo visual que entra al global**. Si dentro de un mismo plano se mueve una persona o su mano, una pantalla final, un tramo de píxeles quietos o un bucle corto no ponen el piso: el riesgo visual queda en la suma de componentes. Si no hay ese movimiento, el riesgo de fotograma fijo sí pone el piso (62 como mínimo en un video de 8 s o más; si no, `min(100, segundos sin movimiento local / 4 × 100)`). Un clip de menos de 8 s cuyo movimiento no cabe en una homografía de toda la foto no usa ese piso.
+- **Riesgo global estimado**: el máximo entre el promedio ponderado de los módulos y esa gravedad. Un QR (70), un teléfono o un enlace (60) o una marca de otra plataforma (55) también pueden fijar el piso. No dependen de la duración.
+
+El movimiento del presentador se mide a 4 muestras por segundo. Es movimiento real si la pose normalizada (hombros, codos, muñecas y cadera) cambia con mediana de al menos 0,09 en dos pares del mismo plano, o 0,15 en un solo par, o si la mano cambia con mediana de al menos 0,15 en dos pares. Por debajo de eso, en los videos penalizados de esta cuenta la pose se queda cerca de 0,03: es una foto. El corte 0,09 está en el hueco entre esos grupos. Con 18 videos el margen es fino (el penalizado más alto midió cerca de 0,086). No es una validación externa.
 
 Antes, el riesgo global era solo el promedio. Un cierre casi estático de 12,52 s a 14,19 s (1,67 s) quedaba por debajo de los 3 s que suben la categoría visual, aportaba unos 15 puntos por duración y unos 6 por proporción, y al mezclarlo con módulos bajos el informe podía mostrar cerca de 19/100. El hallazgo existía, pero el promedio lo tapaba. El piso nuevo impide que el promedio baje de la gravedad de ese hallazgo. La categoría sigue usando la suma de componentes, el patrón de presentación y `high_hold_s`. Un tramo más corto que ese umbral permanece en «revisar». No se bajó el umbral para que ese video coincidiera con la sanción.
 
@@ -164,7 +168,7 @@ No hay identificador de música. El informe lo dice y no inventa una pista.
 
 ## Carpetas TRUE y FALSE
 
-`TRUE/` y `FALSE/` son etiquetas asignadas en este equipo. No se tratan como una aprobación o un rechazo oficial de TikTok.
+`TRUE/` y `FALSE/` son etiquetas asignadas en este equipo. No se tratan como una aprobación o un rechazo oficial de TikTok. Son 13 videos aceptados y 5 penalizados, todos por «Still Frame Content». Con 18 videos, un corte que los separe puede estar ajustado a este conjunto. El de la pose (0,09) está en el hueco que se midió aquí; si se recalcula sin el penalizado más cercano, ese video podría quedar del otro lado y solo lo sostendría el bucle. No uses esa cifra como umbral de sanción.
 
 ```bash
 .venv/bin/python backend/scripts/evaluar_dataset.py
@@ -185,6 +189,10 @@ El script solo lee los videos. Escribe el inventario, las métricas, la matriz y
 - Carga de MP4, MOV y WebM, reproducción, duración, resolución, relación de aspecto, fps y pista de audio.
 - Miniaturas y línea de tiempo. El original no se reescribe.
 - Detector de foto sostenida, fotograma congelado, variación casi nula, zoom digital, bucle, pantalla negra, pantalla final y presentación de fotos separada de un corte con movimiento real.
+- Presentador en local: rostro con YuNet (OpenCV DNN) y manos y pose con MediaPipe. Los modelos están en `backend/app/models/`. No hace falta una clave.
+- Fotograma fijo por movimiento: una homografía que explica toda la foto (paneo, zoom, temblor) no cuenta como movimiento del reloj. Si el presentador no se mueve dentro del plano, ese patrón sube el riesgo. Si sí se mueve, la pantalla final y el bucle corto dejan de fijar el piso.
+- Código QR (`cv2.QRCodeDetector`, solo si se decodifica; una esfera no cuenta), teléfono +52, WhatsApp, @usuario, dominio y «link en bio».
+- Marca de agua en las esquinas: TikTok, CapCut, Douyin o Instagram, por OCR.
 - Fórmulas visibles en el informe. Gravedad técnica, confianza del detector y riesgo estimado van aparte. El promedio de módulos no puede ocultar el hallazgo visual más grave.
 - Historial con métricas, puntuación, versión del detector y resultado de moderación anotado a mano.
 - Alerta de posible error de texto, separada de una afirmación comercial exacta.
@@ -200,7 +208,6 @@ El script solo lee los videos. Escribe el inventario, las métricas, la matriz y
 
 - Identificar la música de fondo. Hace falta una base de huellas con licencia.
 - Instalar y descargar `faster-whisper` si quieres transcripción local. No viene en el `requirements.txt` por el tamaño del modelo.
-- Detector de rostros. No hay un modelo de personas en esta instalación, así que no se afirma que haya un modelo generado.
 - Lectura automática del Seller Center el día de la publicación. Las fichas tienen fecha y hay que volver a abrirlas.
 - Autenticidad del reloj. La similitud de color no la demuestra.
 - Reparar el video. Marco no lo edita.

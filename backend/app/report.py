@@ -278,32 +278,42 @@ def build_report(
     settings: dict,
     limitations: list[str],
 ) -> dict:
+    from app.participation import adjusted_visual_scores
+
+    visual_risk, visual_peak, participation_note = adjusted_visual_scores(motion)
+    visual_notes = [
+        f"Movimiento interno: {motion['real_motion_s']:.2f} s. Cortes: {motion['cut_count']} ({motion['cut_s']:.2f} s).",
+        "Un cambio de plano no se suma como movimiento del producto.",
+        (
+            f"Planos: {motion.get('shot_count', 0)}. Transiciones: {motion.get('transition_count', motion['cut_count'])}. "
+            f"Proporción de baja variación: {motion.get('static_ratio', 0):.0%}. "
+            f"Intervalos congelados, entre los que no son corte: {motion.get('repeated_frame_ratio', 0):.0%}."
+        ),
+        (
+            f"Suma de componentes: {motion.get('component_sum', motion['risk_score'])}. "
+            f"Gravedad técnica de píxeles quietos: {motion.get('technical_severity_peak', 0)}. "
+            f"Gravedad que entra al riesgo global: {visual_peak}. "
+            "La gravedad técnica no es una probabilidad de sanción. "
+            "Es distinta del riesgo visual, del riesgo global y de la confianza del detector."
+        ),
+    ]
+    if participation_note:
+        visual_notes.append(participation_note)
+    part = motion.get("participation") or {}
+    if part.get("detail"):
+        visual_notes.append(part["detail"])
     visual = _module(
         "visual",
         "Riesgo visual",
         "ok",
         "Medición local de fotogramas con OpenCV.",
-        motion["risk_score"],
+        visual_risk,
         motion["score_formula"],
         motion["category"],
         motion["confidence"],
         motion["confidence_formula"],
         [item for item in motion["findings"] if item["module"] == "visual"],
-        [
-            f"Movimiento interno: {motion['real_motion_s']:.2f} s. Cortes: {motion['cut_count']} ({motion['cut_s']:.2f} s).",
-            "Un cambio de plano no se suma como movimiento del producto.",
-            (
-                f"Planos: {motion.get('shot_count', 0)}. Transiciones: {motion.get('transition_count', motion['cut_count'])}. "
-                f"Proporción de baja variación: {motion.get('static_ratio', 0):.0%}. "
-                f"Intervalos congelados, entre los que no son corte: {motion.get('repeated_frame_ratio', 0):.0%}."
-            ),
-            (
-                f"Suma de componentes: {motion.get('component_sum', motion['risk_score'])}. "
-                f"Gravedad técnica máxima: {motion.get('technical_severity_peak', 0)}. "
-                "La gravedad técnica no es una probabilidad de sanción. "
-                "Es distinta del riesgo visual, del riesgo global y de la confianza del detector."
-            ),
-        ],
+        visual_notes,
         {
             "segments": motion["segments"],
             "real_motion_s": motion["real_motion_s"],
@@ -316,10 +326,12 @@ def build_report(
             "transition_count": motion.get("transition_count"),
             "repeated_frame_ratio": motion.get("repeated_frame_ratio"),
             "static_ratio": motion.get("static_ratio"),
-            "technical_severity_peak": motion.get("technical_severity_peak"),
+            "technical_severity_peak": visual_peak,
+            "technical_severity_peak_raw": motion.get("technical_severity_peak"),
             "component_sum": motion.get("component_sum"),
             "components": motion.get("components"),
             "loop_observation": motion.get("loop_observation"),
+            "participation": part or None,
         },
     )
     observation = motion.get("loop_observation")
@@ -395,6 +407,8 @@ def build_report(
         "audio": audio_module,
     }
     score, formula, components, average, peak = global_score(modules, settings)
+    if participation_note:
+        formula += " " + participation_note + "No es una probabilidad de sanción ni una lectura del sistema de TikTok."
     category = global_category(modules, score)
     findings = []
     for module in modules.values():
