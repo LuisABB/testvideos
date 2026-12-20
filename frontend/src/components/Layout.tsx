@@ -2,11 +2,8 @@ import { NavLink, Outlet } from "react-router-dom";
 
 const LINKS = [
   ["/", "Inicio"],
-  ["/video/nuevo", "Video"],
-  ["/producto", "Reloj"],
   ["/historial", "Historial"],
   ["/dataset", "TRUE / FALSE"],
-  ["/experimental/informe", "2.1 exp"],
   ["/ajustes", "Ajustes"],
 ];
 

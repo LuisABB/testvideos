@@ -64,8 +64,7 @@ export default function VideoPage() {
         <h1>{parent ? "Versión corregida" : "Cargar video"}</h1>
         <p className="lede">
           MP4, MOV o WebM. El archivo original no se modifica. Si el códec no se puede leer, la carga se rechaza
-          y no se inventa un resultado. Al analizar se ejecuta el flujo unificado (motor técnico 2.0.0 + IA
-          segmentada 2.1.1-exp si está habilitada en Ajustes). Ningún score es probabilidad de sanción TikTok.
+          y no se inventa un resultado. El análisis es local. Ningún score es una aprobación ni una sanción de TikTok.
         </p>
         {error && <p className="error">{error}</p>}
         <div
@@ -142,8 +141,7 @@ export default function VideoPage() {
               <Link className="button secondary" to={`/video/nuevo?parent=${video.id}`}>Subir versión corregida</Link>
             </div>
             <p className="muted">
-              Cada «Analizar» crea un análisis nuevo (no reutiliza corridas batch). La versión corregida se guarda
-              aparte. El laboratorio «2.1 exp» sirve para validación humana y comparaciones, no para subir el video.
+              Cada «Analizar» crea un análisis nuevo. La versión corregida se guarda aparte.
             </p>
           </aside>
         </div>

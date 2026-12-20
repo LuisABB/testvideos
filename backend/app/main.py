@@ -25,22 +25,17 @@ from app.ocr import ocr_status
 from app.policy import load_rules
 from app.report import compare_reports
 from app.store import (
-    add_reference,
     analysis_dir,
     create_analysis,
     delete_all,
-    delete_reference,
     delete_video,
     get_analysis,
-    get_reference,
     get_video,
     insert_video,
     latest_analysis,
     list_analyses,
-    list_references,
     list_videos,
     now,
-    reference_dir,
     update_analysis,
     video_dir,
 )
@@ -56,8 +51,6 @@ app.add_middleware(
 
 _jobs: dict[str, threading.Thread] = {}
 ALLOWED = {".mp4", ".mov", ".webm"}
-IMAGES = {".jpg", ".jpeg", ".png", ".webp"}
-
 
 @app.middleware("http")
 async def local_token(request, call_next):
@@ -83,6 +76,12 @@ def _public_analysis(row: dict | None) -> dict | None:
         return None
     report = row.get("report")
     summary = None
+    if report and not report.get("prompt_mejora"):
+        from app.prompt_mejora import attach_prompt
+
+        report = attach_prompt(report)
+        row["report"] = report
+        update_analysis(row["id"], report_json=json.dumps(report, ensure_ascii=False))
     if report:
         summary = {
             "category": report["category"],
@@ -167,7 +166,6 @@ def write_settings(patch: dict) -> dict:
         "w_loop": (0, 40),
         "gw_visual": (0, 1),
         "gw_commercial": (0, 1),
-        "gw_product": (0, 1),
         "gw_ai": (0, 1),
         "gw_audio": (0, 1),
     }
@@ -296,21 +294,17 @@ def _execute(video_id: str, analysis_id: str) -> None:
         update_analysis(analysis_id, status="error", error="El video ya no está.", progress=1, finished_at=now())
         return
     path = video_dir(video_id) / video["stored_name"]
-    references = [(item["id"], reference_dir() / item["stored_name"]) for item in list_references()]
 
     def progress(fraction: float, stage: str) -> None:
         update_analysis(analysis_id, progress=round(fraction, 3), stage=stage)
 
     try:
-        from app.pipeline_unified import run_unified_analysis
+        from app.pipeline import run_analysis
 
-        # Flujo unificado experimental 2.1.1-exp + motor técnico 2.0.0.
-        # Siempre crea un analysis_id nuevo; no reutiliza batch experimental.
-        report = run_unified_analysis(
+        report = run_analysis(
             video,
             analysis_id,
             path,
-            references,
             analysis_dir(analysis_id) / "evidence",
             get_thresholds(),
             progress,
@@ -549,134 +543,10 @@ def dataset_audit() -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-@app.post("/api/references")
-async def upload_reference(file: UploadFile = File(...), label: str = Form(default="Reloj")) -> dict:
-    suffix = Path(file.filename or "foto.jpg").suffix.lower()
-    if suffix not in IMAGES:
-        raise HTTPException(415, "La referencia tiene que ser JPG, PNG o WebP.")
-    ref_id = _new_id()
-    target = reference_dir() / f"{ref_id}{suffix}"
-    size = 0
-    with target.open("wb") as handle:
-        while chunk := await file.read(1024 * 1024):
-            size += len(chunk)
-            if size > 20 * 1024 * 1024:
-                target.unlink(missing_ok=True)
-                raise HTTPException(413, "La foto supera 20 MB.")
-            handle.write(chunk)
-    add_reference({"id": ref_id, "label": label.strip()[:80] or "Reloj", "stored_name": target.name, "created_at": now()})
-    return _reference_payload(get_reference(ref_id))
-
-
-def _reference_payload(record: dict) -> dict:
-    return {
-        "id": record["id"],
-        "label": record["label"],
-        "created_at": record["created_at"],
-        "url": f"/api/references/{record['id']}/file",
-    }
-
-
-@app.get("/api/references")
-def references() -> dict:
-    return {"references": [_reference_payload(item) for item in list_references()]}
-
-
-@app.get("/api/references/{ref_id}/file")
-def reference_file(ref_id: str):
-    record = get_reference(ref_id)
-    if not record:
-        raise HTTPException(404, "No está esa foto.")
-    path = reference_dir() / record["stored_name"]
-    if not path.is_file():
-        raise HTTPException(404, "Falta el archivo.")
-    return FileResponse(path)
-
-
-@app.delete("/api/references/{ref_id}")
-def remove_reference(ref_id: str) -> dict:
-    if not delete_reference(ref_id):
-        raise HTTPException(404, "No está esa foto.")
-    return {"deleted": ref_id}
-
-
 @app.delete("/api/data")
 def remove_data() -> dict:
     delete_all()
     return {"deleted": True}
-
-
-@app.get("/api/experimental/marco21")
-def experimental_marco21_overview() -> dict:
-    """Resumen de Marco 2.1. No sustituye el detector 2.0.0."""
-    from app.marco21_report import list_experimental_cases
-    from app.penalty_cases import EXPERIMENTAL_VERSION, build_penalty_registry
-
-    registry = build_penalty_registry()
-    files = {
-        "casos": EVAL_DIR / "marco21_casos_penalizados.json",
-        "ia_aprobados": EVAL_DIR / "marco21_ia_perfil_aprobados.json",
-        "ia_penalizados": EVAL_DIR / "marco21_ia_perfil_penalizados.json",
-        "ia_comparacion": EVAL_DIR / "marco21_ia_comparacion.json",
-        "ia_desacuerdos": EVAL_DIR / "marco21_ia_desacuerdos.json",
-        "auditoria_ia": EVAL_DIR / "marco21_ia_auditoria_precondicion.md",
-    }
-    return {
-        "version_experimental": EXPERIMENTAL_VERSION,
-        "detector_produccion": "2.0.0",
-        "conteos": registry["conteos"],
-        "casos_disponibles": list_experimental_cases(),
-        "artefactos": {key: path.is_file() for key, path in files.items()},
-        "nota": (
-            "Investigación IA 2.1.1-exp (OpenAI/Claude). "
-            "Artefactos opencv_proxy están archivados y no cuentan como multimodal. "
-            "No publica probabilidad de aprobación TikTok."
-        ),
-    }
-
-
-@app.get("/api/experimental/informe/{case_id}")
-def experimental_informe(case_id: str) -> dict:
-    from app.marco21_report import build_experimental_report
-
-    if Path(case_id).name != case_id:
-        raise HTTPException(400, "Identificador no válido.")
-    try:
-        return build_experimental_report(case_id)
-    except FileNotFoundError as exc:
-        raise HTTPException(404, str(exc)) from exc
-
-
-@app.get("/api/experimental/frames/{case_id}/{name}")
-def experimental_frame(case_id: str, name: str):
-    from app.marco21_analysis import experimental_root
-
-    if Path(case_id).name != case_id or Path(name).name != name:
-        raise HTTPException(400, "Ruta no válida.")
-    path = experimental_root() / "frames" / case_id / name
-    if not path.is_file():
-        raise HTTPException(404, "No está ese fotograma.")
-    return FileResponse(path)
-
-
-@app.get("/api/experimental/comparacion")
-def experimental_comparacion() -> dict:
-    for name in ("marco21_ia_comparacion.json", "marco21_comparacion.json"):
-        path = EVAL_DIR / name
-        if path.is_file():
-            return json.loads(path.read_text(encoding="utf-8"))
-    raise HTTPException(404, "Todavía no está la comparación Marco 2.1 IA.")
-
-
-@app.get("/api/experimental/indice")
-def experimental_indice() -> dict:
-    path = EVAL_DIR / "marco21_ia_desacuerdos.json"
-    if path.is_file():
-        return json.loads(path.read_text(encoding="utf-8"))
-    legacy = EVAL_DIR / "marco21_indice.json"
-    if legacy.is_file():
-        return json.loads(legacy.read_text(encoding="utf-8"))
-    raise HTTPException(404, "Todavía no está el dual OpenAI/Claude ni el índice legado.")
 
 
 def _mount_frontend() -> None:

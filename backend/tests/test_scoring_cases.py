@@ -87,7 +87,7 @@ def test_case_a_profile_keeps_the_short_static_ending():
     assert "repeated_frame_ratio" in result
     changes = [item for item in result["findings"] if item["type"] == "aspect_change"]
     assert changes
-    assert changes[0]["module"] == "product"
+    assert changes[0]["module"] == "visual"
     assert changes[0]["technical_severity"] > 0
 
 

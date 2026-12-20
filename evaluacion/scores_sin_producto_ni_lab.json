@@ -1,0 +1,128 @@
+[
+  {
+    "id": "false_01",
+    "before": 100.0,
+    "after": 100.0,
+    "safety": 0.0,
+    "label": "Riesgo alto"
+  },
+  {
+    "id": "false_02",
+    "before": 100.0,
+    "after": 100.0,
+    "safety": 0.0,
+    "label": "Riesgo alto"
+  },
+  {
+    "id": "false_03",
+    "before": 100.0,
+    "after": 100.0,
+    "safety": 0.0,
+    "label": "Riesgo alto"
+  },
+  {
+    "id": "false_04",
+    "before": 100.0,
+    "after": 100.0,
+    "safety": 0.0,
+    "label": "Riesgo alto"
+  },
+  {
+    "id": "false_05",
+    "before": 100.0,
+    "after": 100.0,
+    "safety": 0.0,
+    "label": "Riesgo alto"
+  },
+  {
+    "id": "true_01",
+    "before": 6.11,
+    "after": 6.11,
+    "safety": 93.89,
+    "label": "Bajo riesgo"
+  },
+  {
+    "id": "true_02",
+    "before": 9.05,
+    "after": 9.05,
+    "safety": 90.95,
+    "label": "Bajo riesgo"
+  },
+  {
+    "id": "true_03",
+    "before": 2.94,
+    "after": 2.94,
+    "safety": 97.06,
+    "label": "Bajo riesgo"
+  },
+  {
+    "id": "true_04",
+    "before": 13.63,
+    "after": 13.63,
+    "safety": 86.37,
+    "label": "Bajo riesgo"
+  },
+  {
+    "id": "true_05",
+    "before": 7.94,
+    "after": 7.94,
+    "safety": 92.06,
+    "label": "Bajo riesgo"
+  },
+  {
+    "id": "true_06",
+    "before": 10.88,
+    "after": 10.88,
+    "safety": 89.12,
+    "label": "Bajo riesgo"
+  },
+  {
+    "id": "true_07",
+    "before": 16.01,
+    "after": 16.01,
+    "safety": 83.99,
+    "label": "Bajo riesgo"
+  },
+  {
+    "id": "true_08",
+    "before": 2.94,
+    "after": 2.94,
+    "safety": 97.06,
+    "label": "Bajo riesgo"
+  },
+  {
+    "id": "true_09",
+    "before": 0.0,
+    "after": 0.0,
+    "safety": 100.0,
+    "label": "Bajo riesgo"
+  },
+  {
+    "id": "true_10",
+    "before": 7.64,
+    "after": 7.64,
+    "safety": 92.36,
+    "label": "Bajo riesgo"
+  },
+  {
+    "id": "true_11",
+    "before": 15.26,
+    "after": 15.26,
+    "safety": 84.74,
+    "label": "Bajo riesgo"
+  },
+  {
+    "id": "true_12",
+    "before": 10.88,
+    "after": 10.88,
+    "safety": 89.12,
+    "label": "Bajo riesgo"
+  },
+  {
+    "id": "true_13",
+    "before": 7.64,
+    "after": 7.64,
+    "safety": 92.36,
+    "label": "Bajo riesgo"
+  }
+]

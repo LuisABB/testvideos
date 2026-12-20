@@ -56,12 +56,6 @@ def init_db() -> None:
                 moderation_note TEXT,
                 moderation_updated_at TEXT
             );
-            CREATE TABLE IF NOT EXISTS product_refs (
-                id TEXT PRIMARY KEY,
-                label TEXT NOT NULL,
-                stored_name TEXT NOT NULL,
-                created_at TEXT NOT NULL
-            );
             CREATE TABLE IF NOT EXISTS settings (
                 key TEXT PRIMARY KEY,
                 value TEXT NOT NULL

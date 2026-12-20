@@ -4,15 +4,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import cv2
-
 from app.audio import analyze_audio, music_status, transcription_status
 from app.claims import find_claims
 from app.config import get_settings
 from app.motion import analyze_video
 from app.ocr import ocr_status, read_frames
 from app.policy import relate
-from app.product import compare_references, load_image, similarity_score
 from app.report import build_report
 from app.vision import analyze_external, indicator_score, local_observations, vision_status
 from app.media import grab_frames, save_jpeg
@@ -104,113 +101,10 @@ def _claim_findings(claims: dict) -> list[dict]:
     return findings
 
 
-def _product_block(motion: dict, comparison: dict, evidence: dict) -> dict:
-    findings = [item for item in motion["findings"] if item["type"] == "aspect_change"]
-    for finding in findings:
-        finding["evidence"] = evidence.get(finding["id"], [])
-    notes = []
-    status = comparison["status"]
-    detail = comparison["detail"]
-    best = comparison.get("best_similarity")
-    score, category = similarity_score(best if status == "ok" else None)
-    confidence = None
-    basis = ""
-    if findings:
-        score = max(score, 40.0)
-        category = "revisar"
-        notes.append("Hay al menos un salto visual en el centro con el entorno quieto.")
-    if status == "ok" and best is not None:
-        pair = comparison.get("best_pair") or {}
-        notes.append(
-            f"La mejor correlación HSV con tus fotos es {best:.2f} "
-            f"(foto {pair.get('reference_id')} en t={pair.get('t')} s)."
-        )
-        if best >= 0.85:
-            findings.append(
-                {
-                    "id": "similarity-high",
-                    "module": "product",
-                    "type": "similarity_high",
-                    "severity": "info",
-                    "start_s": pair.get("t") or 0,
-                    "end_s": pair.get("t") or 0,
-                    "title": "Similitud de color alta con una foto de referencia",
-                    "reason": (
-                        f"La correlación HSV es {best:.2f}. El encuadre se parece en color. "
-                        "Eso no demuestra que sea el reloj de la foto."
-                    ),
-                    "recommendation": "Revisa a ojo caja, agujas, índices, subesferas y logotipo. No des por cerrada la comparación.",
-                    "confidence": round(min(1.0, max(0.0, best)), 3),
-                    "confidence_basis": "Se muestra la correlación, no una probabilidad de autenticidad.",
-                    "metric_name": "hsv_corr",
-                    "metric_value": best,
-                    "metric_formula": comparison["formula"],
-                    "metrics": {},
-                    "evidence": [],
-                }
-            )
-        else:
-            findings.append(
-                {
-                    "id": "similarity-low",
-                    "module": "product",
-                    "type": "similarity_low",
-                    "severity": "revisar",
-                    "start_s": pair.get("t") or 0,
-                    "end_s": pair.get("t") or 0,
-                    "title": "La referencia y el video no se parecen en el histograma",
-                    "reason": (
-                        f"La mejor correlación HSV es {best:.2f}. Puede deberse a la luz, al encuadre "
-                        "o a un reloj distinto. No se afirma cuál de las tres es."
-                    ),
-                    "recommendation": "Mira las capturas juntas: forma de la caja, color de la esfera, agujas, correa y número de subesferas.",
-                    "confidence": round(min(1.0, max(0.0, 1 - best)), 3),
-                    "confidence_basis": "Confianza = 1 − correlación, recortada a [0, 1]. Baja si la diferencia es pequeña.",
-                    "metric_name": "hsv_corr",
-                    "metric_value": best,
-                    "metric_formula": comparison["formula"],
-                    "metrics": {},
-                    "evidence": [],
-                }
-            )
-        confidence = round(min(1.0, abs(best)), 3)
-        basis = "El valor es la correlación HSV, no una certeza de que el modelo coincida."
-    if status == "skipped" and not findings:
-        return {
-            "status": "skipped",
-            "detail": detail,
-            "risk_score": None,
-            "formula": "Sin fotos de referencia no hay puntuación de fidelidad.",
-            "category": None,
-            "findings": [],
-            "notes": [detail],
-            "best_similarity": None,
-            "confidence": None,
-            "confidence_basis": "",
-        }
-    if status == "skipped" and findings:
-        detail = detail + " Sí se revisó si el centro del video cambia entre fotogramas."
-        status = "ok"
-    return {
-        "status": status,
-        "detail": detail,
-        "risk_score": score if status == "ok" else None,
-        "formula": comparison.get("formula")
-        or "40 puntos si hay un cambio de aspecto en el centro; si no, 0. No acredita autenticidad.",
-        "category": category if status == "ok" else None,
-        "findings": findings,
-        "notes": notes,
-        "best_similarity": best,
-        "confidence": confidence,
-        "confidence_basis": basis,
-    }
-
-
 def run_analysis(
     video: dict,
     analysis_id: str,
     video_path: Path,
-    reference_paths: list[tuple[str, Path]],
     evidence_dir: Path,
     settings: dict,
     progress,
@@ -259,6 +153,22 @@ def run_analysis(
     if not transcript_fragments and audio_raw["transcript"].get("text"):
         transcript_fragments.append({"t": 0, "text": audio_raw["transcript"]["text"], "source": "transcript"})
     claims = find_claims(fragments + transcript_fragments)
+    from app.offplatform import (
+        CONTACT_SEVERITY,
+        contact_findings,
+        find_contact,
+        qr_findings,
+        scan_qr,
+        scan_watermarks,
+        watermark_findings,
+    )
+
+    contacts = find_contact(fragments + transcript_fragments)
+    qr_hits = scan_qr(frames)
+    watermark_hits = scan_watermarks(frames) if ocr["status"] == "ok" else []
+    for finding in qr_findings(qr_hits) + watermark_findings(watermark_hits):
+        motion["findings"].append(finding)
+    contact_items = contact_findings(contacts)
     if ocr["status"] == "unavailable" and audio_raw["transcript"]["status"] != "ok":
         commercial_status = "unavailable"
         commercial_score = None
@@ -266,14 +176,16 @@ def run_analysis(
     else:
         commercial_status = "ok"
         commercial_score = claims["risk_score"]
-        commercial_category = claims["category"]
+        if contact_items:
+            commercial_score = max(float(commercial_score or 0), CONTACT_SEVERITY)
+        commercial_category = claims["category"] if not contact_items else "revisar"
     commercial = {
         "status": commercial_status,
         "detail": ocr["detail"] if ocr["status"] != "ok" else "Texto leído en local con Tesseract.",
         "risk_score": commercial_score,
         "formula": claims["score_formula"],
         "category": commercial_category,
-        "findings": _claim_findings(claims) if commercial_status == "ok" else [],
+        "findings": (_claim_findings(claims) if commercial_status == "ok" else []) + contact_items,
         "notes": [ocr["detail"]]
         + (
             [
@@ -286,36 +198,7 @@ def run_analysis(
         "ocr_status": ocr["status"],
     }
 
-    progress(0.8, "Comparando con las fotos del reloj")
-    references = []
-    for ref_id, path in reference_paths:
-        try:
-            references.append((ref_id, load_image(path)))
-        except ValueError:
-            continue
-    sample_frames = []
-    for stamp in sorted(frames)[:: max(1, len(frames) // 6)]:
-        sample_frames.append((stamp, frames[stamp]))
-    comparison = compare_references(references, sample_frames)
-    if comparison.get("best_pair") and references:
-        pair = comparison["best_pair"]
-        ref_image = next(image for ref_id, image in references if ref_id == pair["reference_id"])
-        nearest = min(frames, key=lambda item: abs(item - pair["t"]))
-        save_jpeg(ref_image, evidence_dir / "reference_best.jpg", max_width=640)
-        save_jpeg(frames[nearest], evidence_dir / "frame_best.jpg")
-        comparison["reference_url"] = f"/api/analyses/{analysis_id}/evidence/reference_best.jpg"
-        comparison["frame_url"] = f"/api/analyses/{analysis_id}/evidence/frame_best.jpg"
-    product = _product_block(motion, comparison, evidence_map)
-    if comparison.get("reference_url"):
-        product["notes"].append("Hay dos capturas comparativas en la evidencia: la foto de referencia y el fotograma más parecido.")
-        for finding in product["findings"]:
-            if finding["type"] in {"similarity_low", "similarity_high"}:
-                finding["evidence"] = [
-                    {"t": None, "url": comparison["reference_url"]},
-                    {"t": pair["t"], "url": comparison["frame_url"]},
-                ]
-
-    progress(0.9, "Revisando indicios y políticas")
+    progress(0.85, "Revisando indicios y políticas")
     aspect_count = sum(1 for item in motion["findings"] if item["type"] == "aspect_change")
     ai_score, ai_category, indicators = indicator_score(motion, aspect_count)
     observations = local_observations(motion)
@@ -420,7 +303,9 @@ def run_analysis(
             "claim_labels": [item["label"] for item in claims["claims"]],
             "ai_notes": indicators,
             "ai_label_notes": [item["text"] for item in claims["ai_label_texts"]],
-            "product_notes": product["notes"],
+            "offplatform_notes": [item["text"] for item in contacts] + [item.get("value") or "qr" for item in qr_hits],
+            "watermark_notes": [item["platform"] for item in watermark_hits],
+            "participation_notes": [motion.get("participation", {}).get("detail") or ""],
         }
     )
     limitations = [
@@ -430,7 +315,6 @@ def run_analysis(
         transcription_status(allow_audio)["detail"],
         music_status()["detail"],
         "Las fichas de política tienen fecha de consulta. Hay que releerlas antes de publicar.",
-        "La similitud de color no demuestra que el producto sea el de la foto.",
         "No se modifica el archivo original.",
         "Dos resultados etiquetados a mano no bastan para calibrar un predictor de sanciones. "
         "El resultado de moderación se anota en este equipo y Marco no consulta a TikTok.",
@@ -443,7 +327,6 @@ def run_analysis(
         analysis_id,
         motion,
         commercial,
-        product,
         ai,
         audio,
         policies,

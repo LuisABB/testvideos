@@ -7,7 +7,6 @@ from app.claims import find_claims
 from app.media import probe
 from app.motion import VideoError
 from app.ocr import ocr_status, read_frame
-from app.product import compare_references, histogram_similarity
 from app.report import DISCLAIMER
 from tests.test_motion import _write_mp4, blank, draw_watch
 
@@ -34,19 +33,6 @@ def test_ai_label_text_is_not_compliance():
     result = find_claims([{"t": 0.4, "text": "Video generado por IA", "source": "ocr"}])
     assert result["ai_label_texts"]
     assert result["ai_label_texts"][0]["text"].startswith("Video")
-
-
-def test_reference_similarity_does_not_claim_authenticity():
-    same = draw_watch(blank(w=200, h=280), (40, 160, 200))
-    other = draw_watch(blank(w=200, h=280, color=(180, 40, 40)), (20, 20, 180))
-    close = histogram_similarity(same, same.copy())
-    far = histogram_similarity(same, other)
-    assert close > 0.9
-    assert far < close
-    report = compare_references([("ref", same)], [(0.5, other)])
-    assert report["best_similarity"] < 0.85
-    assert "auténtico" not in report["detail"].lower()
-    assert "no demuestra" in report["detail"]
 
 
 def test_video_without_audio_track(tmp_path: Path):

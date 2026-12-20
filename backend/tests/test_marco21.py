@@ -166,28 +166,3 @@ def test_phase_a_skips_missing(tmp_path, monkeypatch):
     assert len(skipped) == 2
     assert default_thresholds() == before
 
-
-def test_experimental_api(client):
-    from app.config import get_settings
-    from tests.test_marco21_ia import FakeProvider
-
-    overview = client.get("/api/experimental/marco21")
-    assert overview.status_code == 200
-    body = overview.json()
-    assert body["version_experimental"] == "2.1.1-exp"
-    assert body["detector_produccion"] == "2.0.0"
-    assert "probabilidad de aprobación TikTok" not in body.get("nota", "").lower()
-    sample = next((PROJECT_ROOT / "TRUE" / "True").glob("*.mp4"))
-    analyze_one_ia(
-        sample,
-        sample.stem,
-        asserted_group="aprobado_afirmado",
-        data_dir=get_settings().data_dir,
-        provider=FakeProvider("openai"),
-    )
-    report = client.get(f"/api/experimental/informe/{sample.stem}")
-    assert report.status_code == 200
-    payload = report.json()
-    assert "A_cumplimiento_visual" in payload["lecturas"]
-    assert "no es una probabilidad de aprobación" in payload["explicacion"].lower()
-    assert payload["recomendaciones_edicion"]

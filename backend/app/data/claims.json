@@ -1,0 +1,129 @@
+{
+  "consulted_at": "2026-12-09",
+  "note": "Una coincidencia pide verificación contra la ficha. No clasifica la frase como falsa. Las marcas de lujo se contrastan con la marca de la ficha (en esta cuenta, CURREN); ver el nombre no demuestra que el reloj sea falso.",
+  "groups": [
+    {
+      "id": "agua",
+      "label": "Resistencia al agua",
+      "phrases": [
+        "resistente al agua",
+        "resistencia al agua",
+        "a prueba de agua",
+        "water resistant",
+        "waterproof",
+        "water proof",
+        "3 atm",
+        "5 atm",
+        "10 atm",
+        "30m",
+        "50m",
+        "100m",
+        "200m",
+        "30 m",
+        "50 m",
+        "100 m",
+        "metros de profundidad"
+      ]
+    },
+    {
+      "id": "material",
+      "label": "Material",
+      "phrases": [
+        "acero inoxidable",
+        "acero quirurgico",
+        "zafiro",
+        "cristal de zafiro",
+        "cuero genuino",
+        "piel genuina",
+        "oro macizo",
+        "chapado en oro",
+        "gold plated"
+      ]
+    },
+    {
+      "id": "garantia",
+      "label": "Garantía",
+      "phrases": [
+        "garantía",
+        "garantia",
+        "warranty",
+        "garantía de por vida",
+        "garantia de por vida"
+      ]
+    },
+    {
+      "id": "absoluto",
+      "label": "Afirmación absoluta o de urgencia",
+      "phrases": [
+        "de por vida",
+        "el más barato",
+        "el mas barato",
+        "el más bajo",
+        "el mas bajo",
+        "precio más bajo",
+        "precio mas bajo",
+        "el mejor",
+        "la mejor",
+        "no.1",
+        "no. 1",
+        "nº1",
+        "número 1",
+        "numero 1",
+        "100% natural",
+        "100 % natural",
+        "últimas piezas",
+        "ultimas piezas",
+        "última pieza",
+        "ultima pieza",
+        "solo hoy",
+        "sólo hoy",
+        "últimas horas",
+        "ultimas horas",
+        "se acaban"
+      ]
+    },
+    {
+      "id": "precio",
+      "label": "Precio o descuento",
+      "phrases": [
+        "descuento",
+        "rebaja",
+        "oferta",
+        "antes",
+        "envío gratis",
+        "envio gratis",
+        "gratis"
+      ]
+    },
+    {
+      "id": "marca",
+      "label": "Autenticidad, réplica o marca de lujo",
+      "phrases": [
+        "original",
+        "100% original",
+        "100 % original",
+        "auténtico",
+        "autentico",
+        "certificado",
+        "réplica",
+        "replica",
+        "clon",
+        "imitación",
+        "imitacion",
+        "tipo rolex",
+        "tipo omega",
+        "tipo cartier",
+        "inspirado en",
+        "inspired by",
+        "homage",
+        "rolex",
+        "omega",
+        "cartier",
+        "patek",
+        "audemars",
+        "hublot",
+        "tag heuer"
+      ]
+    }
+  ]
+}

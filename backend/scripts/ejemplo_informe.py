@@ -83,7 +83,6 @@ def main() -> None:
         video,
         "ejemplo",
         video_path,
-        [],
         evidence,
         default_thresholds(),
         progress,

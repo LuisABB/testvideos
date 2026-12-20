@@ -48,14 +48,6 @@ export function pendingChecks(report: Report, moderationOutcome?: string): Pendi
   const stored = report.comprobaciones_pendientes;
   const items: PendingCheck[] = stored ? stored.map((item) => ({ ...item })) : [];
   if (!stored) {
-    const product = report.modules.product;
-    if (product.status === "skipped" || product.status === "unavailable" || product.status === "error") {
-      items.push({
-        id: "fidelidad",
-        estado: "no_ejecutada",
-        texto: "La fidelidad del producto no se evaluó porque no hay fotografías de referencia.",
-      });
-    }
     const transcript = report.modules.audio.transcript;
     if (transcript && ["unavailable", "error", "skipped"].includes(transcript.status)) {
       items.push({

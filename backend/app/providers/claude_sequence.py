@@ -132,10 +132,14 @@ class ClaudeSequenceProvider:
         )
         log.info("Claude HTTP %s en %.1fs", response.status_code, time.monotonic() - t0)
         if response.status_code >= 400:
+            if response.status_code == 404:
+                detail = "Claude no está disponible: el modelo configurado ya no responde. El puntaje no cambia."
+            else:
+                detail = f"Claude no respondió (HTTP {response.status_code}). El puntaje no cambia."
             return {
                 "status": "error",
                 "provider": "claude",
-                "detail": f"HTTP {response.status_code}: {response.text[:300]}",
+                "detail": detail,
                 "resultado": None,
                 "usage": None,
             }

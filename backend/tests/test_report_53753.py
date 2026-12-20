@@ -120,7 +120,7 @@ def test_report_keeps_scores_and_shows_pending_checks():
         "transcript": {"status": "unavailable", "detail": "No hay motor de transcripción.", "text": "", "segments": []},
         "music": {"available": False, "detail": "No hay un identificador de música configurado."},
     }
-    report = build_report(video, "regresion-53753", motion, commercial, product, ai, audio, [], ocr["fragments"], default_thresholds(), [])
+    report = build_report(video, "regresion-53753", motion, commercial, ai, audio, [], ocr["fragments"], default_thresholds(), [])
     loop = next(item for item in report["findings"] if item["type"] == "loop_revision")
     assert loop["start_s"] == observation["start_s"]
     assert loop["end_s"] == observation["end_s"]
@@ -134,7 +134,7 @@ def test_report_keeps_scores_and_shows_pending_checks():
     assert "especificaciones reales del producto" in typo["recommendation"]
     assert "ni infractor" in typo["recommendation"]
     pending = {item["id"]: item["texto"] for item in report["comprobaciones_pendientes"]}
-    assert "fotografías de referencia" in pending["fidelidad"]
+    assert "fidelidad" not in pending
     assert "transcripción" in pending["transcripcion"].lower()
     assert "13.564" in pending["bucle"]
     assert "water resistant" in pending["ocr_agua"]

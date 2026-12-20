@@ -62,7 +62,6 @@ def global_score(modules: dict, settings: dict) -> tuple[float, str, dict, float
     weights = {
         "visual": float(settings["gw_visual"]),
         "commercial": float(settings["gw_commercial"]),
-        "product": float(settings["gw_product"]),
         "ai": float(settings["gw_ai"]),
         "audio": float(settings["gw_audio"]),
     }
@@ -99,7 +98,7 @@ def global_score(modules: dict, settings: dict) -> tuple[float, str, dict, float
         "riesgo_global = suma(peso_normalizado × riesgo_del_módulo). "
         "Los pesos se renormalizan entre los módulos que sí devolvieron puntuación. "
         f"Pesos base: visual {weights['visual']}, comercial {weights['commercial']}, "
-        f"producto {weights['product']}, IA {weights['ai']}, audio {weights['audio']}. "
+        f"IA {weights['ai']}, audio {weights['audio']}. "
         "Esta cifra es un promedio. "
         "riesgo_global = max(promedio, gravedad técnica máxima de los hallazgos visuales). "
         "Así un tramo quieto no desaparece al mezclarlo con módulos de puntuación baja. "
@@ -112,19 +111,48 @@ def global_score(modules: dict, settings: dict) -> tuple[float, str, dict, float
     return final, formula, components, average, peak
 
 
-def global_category(modules: dict, score: float) -> str:
-    visual = modules["visual"]["category"]
-    if visual == "riesgo_alto" or score >= 60:
-        return "riesgo_alto"
-    pending = [item["category"] for item in modules.values() if item.get("category") == "revisar"]
-    if visual == "revisar" or pending or score >= 25:
+def safety_from_risk(risk: float) -> float:
+    """Seguridad estimada: 100 menos el riesgo global. No es una aprobación."""
+    return round(100.0 - float(risk), 2)
+
+
+def safety_band(risk: float) -> str:
+    """Verde si seguridad >= 80, ámbar si 50 <= seguridad < 80, rojo si seguridad < 50."""
+    safety = 100.0 - float(risk)
+    if safety >= 80:
+        return "bajo"
+    if safety >= 50:
         return "revisar"
-    return "sin_alertas_importantes"
+    return "alto"
+
+
+def safety_label(risk: float) -> str:
+    return {"bajo": "Bajo riesgo", "revisar": "Revisar", "alto": "Riesgo alto"}[safety_band(risk)]
+
+
+def global_category(modules: dict, score: float) -> str:
+    """El veredicto del informe sigue la seguridad, no la categoría cruda de un módulo.
+
+    Verde (sin alertas importantes) si seguridad >= 80, revisar si 50 <= seguridad < 80,
+    riesgo alto si seguridad < 50. Así un cierre quieto que ya no entra al riesgo
+    no deja el informe en «Revisar» cuando la seguridad es 83.99.
+    """
+    _ = modules
+    band = safety_band(score)
+    if band == "bajo":
+        return "sin_alertas_importantes"
+    if band == "revisar":
+        return "revisar"
+    return "riesgo_alto"
 
 
 def _summary(category: str, findings: list[dict], motion: dict) -> str:
-    important = [item for item in findings if item["severity"] in {"alto", "revisar"}]
-    if category == "sin_alertas_importantes":
+    important = [
+        item
+        for item in findings
+        if item["severity"] in {"alto", "revisar"} and item.get("cuenta_en_riesgo", True)
+    ]
+    if category == "sin_alertas_importantes" or not important:
         return (
             f"En {motion['duration_s']:.1f} s no hubo alertas importantes en los controles ejecutados. "
             "Eso no significa que TikTok vaya a aceptar el video."
@@ -138,7 +166,7 @@ def _summary(category: str, findings: list[dict], motion: dict) -> str:
     )
 
 
-def _checklist(modules: dict, ocr_status: str, references: bool) -> list[dict]:
+def _checklist(modules: dict, ocr_status: str) -> list[dict]:
     visual = modules["visual"]
     items = [
         {
@@ -158,11 +186,6 @@ def _checklist(modules: dict, ocr_status: str, references: bool) -> list[dict]:
             "id": "texto",
             "text": "Verificar precios, garantía, materiales y resistencia al agua con la ficha del producto.",
             "state": "pendiente" if modules["commercial"]["findings"] else ("no_ejecutado" if ocr_status != "ok" else "sin_hallazgos"),
-        },
-        {
-            "id": "reloj",
-            "text": "Comparar caja, esfera, agujas, correa y logotipo con las fotos reales.",
-            "state": "pendiente" if modules["product"]["findings"] else ("no_ejecutado" if not references else "sin_hallazgos"),
         },
         {
             "id": "ia",
@@ -224,13 +247,6 @@ def _review_loop(observation: dict) -> dict:
 def comprobaciones_pendientes(modules: dict, checklist: list[dict] | None = None) -> list[dict]:
     """Verificaciones que no se ejecutaron o que una persona tiene que revisar."""
     items = []
-    product = modules.get("product") or {}
-    if product.get("status") in {"skipped", "unavailable", "error"}:
-        items.append({
-            "id": "fidelidad",
-            "estado": "no_ejecutada",
-            "texto": "La fidelidad del producto no se evaluó porque no hay fotografías de referencia.",
-        })
     transcript = (modules.get("audio") or {}).get("transcript") or {}
     if transcript.get("status") in {"unavailable", "error", "skipped"}:
         detail = transcript.get("detail") or "La transcripción de audio no está disponible."
@@ -265,12 +281,38 @@ def comprobaciones_pendientes(modules: dict, checklist: list[dict] | None = None
     return items
 
 
+def _visual_formula(motion: dict, visual_risk: float, part: dict) -> str:
+    """La frase final del módulo visual usa el riesgo que sí entra al global."""
+    base = motion.get("score_formula") or ""
+    marker = " En este video la suma de componentes es "
+    head = base.split(marker)[0] if marker in base else base
+    component = float(motion.get("component_sum") or 0)
+    raw_peak = float(motion.get("technical_severity_peak") or 0)
+    still = float(part.get("still_frame_risk") or 0)
+    if part.get("discount_static_peak"):
+        return (
+            head
+            + f" En este video la suma de componentes es {component:.2f}. "
+            + f"La gravedad de píxeles quietos es {raw_peak:.2f} y queda como nota: "
+            + "no entra al riesgo porque el presentador se mueve dentro del plano. "
+            + f"El riesgo visual mostrado es {visual_risk:.2f}."
+        )
+    if still > 0 and visual_risk > max(component, raw_peak) + 0.01:
+        return (
+            head
+            + f" En este video la suma de componentes es {component:.2f} "
+            + f"y la gravedad del tramo de píxeles es {raw_peak:.2f}. "
+            + "Sin movimiento real del presentador, el piso de fotograma fijo deja "
+            + f"el riesgo visual mostrado en {visual_risk:.2f}."
+        )
+    return base
+
+
 def build_report(
     video: dict,
     analysis_id: str,
     motion: dict,
     commercial: dict,
-    product: dict,
     ai: dict,
     audio: dict,
     policies: list,
@@ -278,32 +320,53 @@ def build_report(
     settings: dict,
     limitations: list[str],
 ) -> dict:
+    from app.participation import adjusted_visual_scores
+
+    visual_risk, visual_peak, participation_note = adjusted_visual_scores(motion)
+    part = motion.get("participation") or {}
+    visual_formula = _visual_formula(motion, visual_risk, part)
+    visual_category = motion["category"]
+    if part.get("discount_static_peak"):
+        still_drives = any(
+            item.get("module") == "visual"
+            and item.get("severity") in {"alto", "revisar"}
+            and item.get("cuenta_en_riesgo", True)
+            for item in motion.get("findings") or []
+        )
+        if not still_drives:
+            visual_category = "sin_alertas_importantes"
+    visual_notes = [
+        f"Movimiento interno: {motion['real_motion_s']:.2f} s. Cortes: {motion['cut_count']} ({motion['cut_s']:.2f} s).",
+        "Un cambio de plano no se suma como movimiento del producto.",
+        (
+            f"Planos: {motion.get('shot_count', 0)}. Transiciones: {motion.get('transition_count', motion['cut_count'])}. "
+            f"Proporción de baja variación: {motion.get('static_ratio', 0):.0%}. "
+            f"Intervalos congelados, entre los que no son corte: {motion.get('repeated_frame_ratio', 0):.0%}."
+        ),
+        (
+            f"Suma de componentes: {motion.get('component_sum', motion['risk_score'])}. "
+            f"Gravedad técnica de píxeles quietos: {motion.get('technical_severity_peak', 0)}. "
+            f"Gravedad que entra al riesgo global: {visual_peak}. "
+            "La gravedad técnica no es una probabilidad de sanción. "
+            "Es distinta del riesgo visual, del riesgo global y de la confianza del detector."
+        ),
+    ]
+    if participation_note:
+        visual_notes.append(participation_note)
+    if part.get("detail"):
+        visual_notes.append(part["detail"])
     visual = _module(
         "visual",
         "Riesgo visual",
         "ok",
         "Medición local de fotogramas con OpenCV.",
-        motion["risk_score"],
-        motion["score_formula"],
-        motion["category"],
+        visual_risk,
+        visual_formula,
+        visual_category,
         motion["confidence"],
         motion["confidence_formula"],
         [item for item in motion["findings"] if item["module"] == "visual"],
-        [
-            f"Movimiento interno: {motion['real_motion_s']:.2f} s. Cortes: {motion['cut_count']} ({motion['cut_s']:.2f} s).",
-            "Un cambio de plano no se suma como movimiento del producto.",
-            (
-                f"Planos: {motion.get('shot_count', 0)}. Transiciones: {motion.get('transition_count', motion['cut_count'])}. "
-                f"Proporción de baja variación: {motion.get('static_ratio', 0):.0%}. "
-                f"Intervalos congelados, entre los que no son corte: {motion.get('repeated_frame_ratio', 0):.0%}."
-            ),
-            (
-                f"Suma de componentes: {motion.get('component_sum', motion['risk_score'])}. "
-                f"Gravedad técnica máxima: {motion.get('technical_severity_peak', 0)}. "
-                "La gravedad técnica no es una probabilidad de sanción. "
-                "Es distinta del riesgo visual, del riesgo global y de la confianza del detector."
-            ),
-        ],
+        visual_notes,
         {
             "segments": motion["segments"],
             "real_motion_s": motion["real_motion_s"],
@@ -316,10 +379,12 @@ def build_report(
             "transition_count": motion.get("transition_count"),
             "repeated_frame_ratio": motion.get("repeated_frame_ratio"),
             "static_ratio": motion.get("static_ratio"),
-            "technical_severity_peak": motion.get("technical_severity_peak"),
+            "technical_severity_peak": visual_peak,
+            "technical_severity_peak_raw": motion.get("technical_severity_peak"),
             "component_sum": motion.get("component_sum"),
             "components": motion.get("components"),
             "loop_observation": motion.get("loop_observation"),
+            "participation": part or None,
         },
     )
     observation = motion.get("loop_observation")
@@ -337,20 +402,6 @@ def build_report(
         "La confianza de cada frase es la del OCR o de la transcripción, no una probabilidad de que sea falsa.",
         commercial["findings"],
         commercial["notes"],
-    )
-    product_module = _module(
-        "product",
-        "Riesgo de fidelidad del producto",
-        product["status"],
-        product["detail"],
-        product["risk_score"],
-        product["formula"],
-        product["category"],
-        product.get("confidence"),
-        product.get("confidence_basis", ""),
-        product["findings"],
-        product["notes"],
-        {"best_similarity": product.get("best_similarity")},
     )
     ai_module = _module(
         "ai",
@@ -390,27 +441,31 @@ def build_report(
     modules = {
         "visual": visual,
         "commercial": commercial_module,
-        "product": product_module,
         "ai": ai_module,
         "audio": audio_module,
     }
     score, formula, components, average, peak = global_score(modules, settings)
+    if participation_note:
+        formula += " " + participation_note + "No es una probabilidad de sanción ni una lectura del sistema de TikTok."
     category = global_category(modules, score)
     findings = []
     for module in modules.values():
         findings.extend(module["findings"])
     findings.sort(key=lambda item: (item["start_s"], item["end_s"], item["id"]))
-    checklist = _checklist(modules, commercial["ocr_status"], product["status"] != "skipped")
-    return {
+    checklist = _checklist(modules, commercial["ocr_status"])
+    report = {
         "analysis_id": analysis_id,
         "video_id": video["id"],
         "filename": video["filename"],
         "created_at": datetime.now(timezone.utc).isoformat(),
         "disclaimer": DISCLAIMER,
         "category": category,
-        "category_label": label_of(category),
+        "category_label": safety_label(score),
         "detector_version": DETECTOR_VERSION,
         "global_risk_score": score,
+        "safety_score": safety_from_risk(score),
+        "safety_band": safety_band(score),
+        "safety_label": safety_label(score),
         "global_average": average,
         "visual_severity_peak": peak,
         "global_formula": formula,
@@ -437,17 +492,32 @@ def build_report(
         "limitations": limitations,
         "parent_video_id": video.get("parent_id"),
     }
+    return _with_prompt(report)
+
+
+def _with_prompt(report: dict) -> dict:
+    from app.prompt_mejora import attach_prompt
+
+    return attach_prompt(report)
 
 
 def to_markdown(report: dict) -> str:
+    risk = float(report.get("global_risk_score") or 0)
+    safety = safety_from_risk(risk)
     lines = [
         f"# Informe {report['analysis_id']}",
         "",
         f"Archivo: {report['filename']}",
         "",
+        "## Seguridad estimada",
+        "",
+        f"**{safety:.2f}**",
+        "",
+        safety_label(risk),
+        "",
         f"> {report['disclaimer']}",
         "",
-        f"**Categoría:** {report['category_label']}",
+        f"**Categoría:** {safety_label(risk)}",
         f"**Resultado de moderación:** {report.get('moderation_outcome') or 'no forma parte de este cálculo'}",
         f"**Riesgo visual:** {report.get('modules', {}).get('visual', {}).get('risk_score', '—')}",
         f"**Gravedad técnica máxima:** {report.get('visual_severity_peak', '—')}. No es una probabilidad de sanción.",
@@ -476,10 +546,12 @@ def to_markdown(report: dict) -> str:
         "",
     ]
     for section, module in enumerate(
-        ("visual", "commercial", "product", "ai", "audio"),
+        ("visual", "commercial", "ai", "audio"),
         start=2,
     ):
-        block = report["modules"][module]
+        block = (report.get("modules") or {}).get(module)
+        if not block:
+            continue
         lines += [
             f"## {section}. {block['title']}",
             "",
@@ -512,6 +584,9 @@ def to_markdown(report: dict) -> str:
     lines += ["", "## Limitaciones", ""]
     for item in report["limitations"]:
         lines.append(f"- {item}")
+    prompt = report.get("prompt_mejora")
+    if prompt:
+        lines += ["", "## Prompt para rehacer el video", "", prompt.rstrip(), ""]
     lines.append("")
     return "\n".join(lines)
 
