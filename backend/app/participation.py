@@ -41,6 +41,18 @@ _POSE = _MODEL_DIR / "pose_landmarker_lite.task"
 REAL_POSE_MEDIAN = 0.09
 REAL_POSE_SINGLE = 0.15
 REAL_HAND_MEDIAN = 0.15
+# Ancho de hombros / ancho del cuadro. Por debajo, MediaPipe a veces marca
+# una pose diminuta sobre la esfera del reloj, sin persona.
+PERSON_SHOULDER = 0.12
+# Una pose chica solo cuenta si en los dos fotogramas hay una mano de este tamaño.
+REAL_HAND_SIZE = 0.10
+# true_06 se queda quieto al inicio y se mueve después: la mediana baja, pero
+# hay pares locales de una pose de persona que cambian al menos esto.
+LOCAL_POSE_BURST = 0.10
+# Al girar, el ancho de hombros puede bajar un poco de 0,12. Un par mixto
+# cuenta para ese movimiento local solo si el hombro más chico sigue en 0,10.
+# Una esfera de 0,03–0,09 no entra.
+TURN_SHOULDER = 0.10
 _POSE_INDEXES = (11, 12, 13, 14, 15, 16, 23, 24)
 
 
@@ -152,12 +164,118 @@ def _pose_shape(landmarks) -> np.ndarray | None:
     return _shape(np.array([[point.x, point.y] for point in subset], dtype=np.float32))
 
 
+def _pose_scale(landmarks) -> float | None:
+    """Ancho de hombros normalizado al ancho del cuadro. None si no hay pose usable."""
+    if _pose_shape(landmarks) is None:
+        return None
+    person = landmarks[0]
+    return abs(float(person[11].x) - float(person[12].x))
+
+
+def _hand_scale(landmarks) -> float | None:
+    """Lado mayor de la caja de la mano, en coordenadas normalizadas."""
+    if not landmarks:
+        return None
+    best = max(landmarks, key=lambda item: float(np.ptp([point.x for point in item])))
+    width = float(np.ptp([point.x for point in best]))
+    height = float(np.ptp([point.y for point in best]))
+    return max(width, height)
+
+
+def _is_person_pose(scale: float | None) -> bool:
+    return scale is not None and scale >= PERSON_SHOULDER
+
+
+def _real_hand(scale: float | None) -> bool:
+    return scale is not None and scale >= REAL_HAND_SIZE
+
+
+def select_pose_moves(pairs: list[dict]) -> tuple[list[float], bool]:
+    """Pares de pose que entran a la mediana.
+
+    Sin ningún par de poses de persona, se devuelven todos los pares: así un
+    primer plano de muñeca, sin hombros anchos, conserva la regla anterior.
+    Si hay poses de persona, se ignoran los pares mixtos y las poses chicas
+    sin una mano de tamaño real en los dos fotogramas.
+    """
+    person_pairs = [
+        pair for pair in pairs
+        if _is_person_pose(pair.get("scale_a")) and _is_person_pose(pair.get("scale_b"))
+    ]
+    if not person_pairs:
+        return [float(pair["motion"]) for pair in pairs], True
+    moves = []
+    for pair in pairs:
+        left = _is_person_pose(pair.get("scale_a"))
+        right = _is_person_pose(pair.get("scale_b"))
+        if left and right:
+            moves.append(float(pair["motion"]))
+        elif not left and not right and _real_hand(pair.get("hand_a")) and _real_hand(pair.get("hand_b")):
+            moves.append(float(pair["motion"]))
+    return moves, False
+
+
+def select_hand_moves(pairs: list[dict], fallback: bool) -> list[float]:
+    if fallback:
+        return [float(pair["motion"]) for pair in pairs]
+    return [
+        float(pair["motion"])
+        for pair in pairs
+        if _real_hand(pair.get("scale_a")) and _real_hand(pair.get("scale_b"))
+    ]
+
+
+def local_pose_bursts(pairs: list[dict]) -> int:
+    """Pares locales de una pose de persona que sí se mueven.
+
+    Un par mixto cuenta solo si el hombro más chico sigue cerca del corte
+    (giro del mismo cuerpo). Una pose diminuta de esfera no cuenta.
+    """
+    count = 0
+    for pair in pairs:
+        if pair.get("kind") != "local" or float(pair["motion"]) < LOCAL_POSE_BURST:
+            continue
+        left = float(pair.get("scale_a") or 0.0)
+        right = float(pair.get("scale_b") or 0.0)
+        if left >= PERSON_SHOULDER and right >= PERSON_SHOULDER:
+            count += 1
+        elif max(left, right) >= PERSON_SHOULDER and min(left, right) >= TURN_SHOULDER:
+            count += 1
+    return count
+
+
 def _real_presenter(pose_median: float, pose_pairs: int, hand_median: float, hand_pairs: int) -> bool:
     if pose_pairs >= 2 and pose_median >= REAL_POSE_MEDIAN:
         return True
     if pose_pairs >= 1 and pose_median >= REAL_POSE_SINGLE:
         return True
     return hand_pairs >= 2 and hand_median >= REAL_HAND_MEDIAN
+
+
+def presenter_is_real(pose_pairs: list[dict], hand_pairs: list[dict]) -> dict:
+    """Decide si hay movimiento real de presentador a partir de los pares ya medidos."""
+    pose_moves, fallback = select_pose_moves(pose_pairs)
+    hand_moves = select_hand_moves(hand_pairs, fallback)
+    pose_median = _median(pose_moves)
+    hand_median = _median(hand_moves)
+    bursts = 0 if fallback else local_pose_bursts(pose_pairs)
+    real = _real_presenter(pose_median, len(pose_moves), hand_median, len(hand_moves))
+    if not fallback and bursts >= 2:
+        real = True
+    person_pairs = sum(
+        1 for pair in pose_pairs
+        if _is_person_pose(pair.get("scale_a")) and _is_person_pose(pair.get("scale_b"))
+    )
+    return {
+        "real_presenter_motion": real,
+        "pose_fallback": fallback,
+        "pose_moves": pose_moves,
+        "hand_moves": hand_moves,
+        "pose_motion_median": pose_median,
+        "hand_motion_median": hand_median,
+        "person_pose_pairs": person_pairs,
+        "local_pose_bursts": bursts,
+    }
 
 
 def _still_risk(duration: float, frozen_s: float, global_s: float, local_s: float, real: bool) -> float:
@@ -205,8 +323,10 @@ def _assess_locked(path: str) -> dict:
     prev_gray = None
     prev_hand = None
     prev_pose = None
-    pose_moves: list[float] = []
-    hand_moves: list[float] = []
+    prev_hand_scale = None
+    prev_pose_scale = None
+    pose_pair_rows: list[dict] = []
+    hand_pair_rows: list[dict] = []
     faces = hands = poses = samples = 0
     frozen_s = global_s = local_s = cut_s = 0.0
     index = 0
@@ -233,6 +353,8 @@ def _assess_locked(path: str) -> dict:
         pose_result = pose_detector.detect(image)
         hand_shape = _hand_shape(hand_result.hand_landmarks)
         pose_shape = _pose_shape(pose_result.pose_landmarks)
+        hand_scale = _hand_scale(hand_result.hand_landmarks)
+        pose_scale = _pose_scale(pose_result.pose_landmarks)
         if hand_shape is not None:
             hands += 1
         if pose_shape is not None:
@@ -250,18 +372,34 @@ def _assess_locked(path: str) -> dict:
             else:
                 cut_s += dt
         if same and prev_hand is not None and hand_shape is not None:
-            hand_moves.append(float(np.mean(np.linalg.norm(prev_hand - hand_shape, axis=1))))
+            hand_pair_rows.append({
+                "motion": float(np.mean(np.linalg.norm(prev_hand - hand_shape, axis=1))),
+                "scale_a": prev_hand_scale,
+                "scale_b": hand_scale,
+            })
         if same and prev_pose is not None and pose_shape is not None:
-            pose_moves.append(float(np.mean(np.linalg.norm(prev_pose - pose_shape, axis=1))))
+            pose_pair_rows.append({
+                "motion": float(np.mean(np.linalg.norm(prev_pose - pose_shape, axis=1))),
+                "kind": kind,
+                "scale_a": prev_pose_scale,
+                "scale_b": pose_scale,
+                "hand_a": prev_hand_scale,
+                "hand_b": hand_scale,
+            })
         prev_gray = gray
         prev_hand = hand_shape
         prev_pose = pose_shape
+        prev_hand_scale = hand_scale
+        prev_pose_scale = pose_scale
     capture.release()
     if duration <= 0:
         duration = samples * dt
-    pose_median = _median(pose_moves)
-    hand_median = _median(hand_moves)
-    real = _real_presenter(pose_median, len(pose_moves), hand_median, len(hand_moves))
+    decision = presenter_is_real(pose_pair_rows, hand_pair_rows)
+    pose_moves = decision["pose_moves"]
+    hand_moves = decision["hand_moves"]
+    pose_median = decision["pose_motion_median"]
+    hand_median = decision["hand_motion_median"]
+    real = decision["real_presenter_motion"]
     still = _still_risk(duration, frozen_s, global_s, local_s, real)
     detail = (
         f"Rostro en {faces}/{samples} muestras, manos en {hands}/{samples}, "
@@ -269,6 +407,9 @@ def _assess_locked(path: str) -> dict:
         f"Cambio de pose dentro del plano: mediana {pose_median:.3f} en {len(pose_moves)} pares "
         f"(corte de movimiento real {REAL_POSE_MEDIAN} si hay al menos 2 pares; "
         f"un solo par cuenta desde {REAL_POSE_SINGLE}). "
+        f"Pares de pose de persona {decision['person_pose_pairs']}, "
+        f"pares locales con movimiento {decision['local_pose_bursts']}"
+        f"{', sin filtro de tamaño' if decision['pose_fallback'] else ''}. "
         f"Cambio de la mano: mediana {hand_median:.3f} en {len(hand_moves)} pares. "
         f"Segundos foto/zoom {global_s:.2f}, congelados {frozen_s:.2f}, "
         f"movimiento local {local_s:.2f}, cortes {cut_s:.2f}."
@@ -286,8 +427,13 @@ def _assess_locked(path: str) -> dict:
         "pose_fraction": round(poses / samples, 3) if samples else 0.0,
         "pose_motion_median": round(pose_median, 4),
         "pose_pairs": len(pose_moves),
+        "pose_pairs_raw": len(pose_pair_rows),
+        "person_pose_pairs": decision["person_pose_pairs"],
+        "local_pose_bursts": decision["local_pose_bursts"],
+        "pose_fallback": decision["pose_fallback"],
         "hand_motion_median": round(hand_median, 4),
         "hand_pairs": len(hand_moves),
+        "hand_pairs_raw": len(hand_pair_rows),
         "real_presenter_motion": real,
         "discount_static_peak": real,
         "global_motion_s": round(global_s, 3),
@@ -299,6 +445,9 @@ def _assess_locked(path: str) -> dict:
             "pose_median": REAL_POSE_MEDIAN,
             "pose_single": REAL_POSE_SINGLE,
             "hand_median": REAL_HAND_MEDIAN,
+            "person_shoulder": PERSON_SHOULDER,
+            "real_hand_size": REAL_HAND_SIZE,
+            "local_pose_burst": LOCAL_POSE_BURST,
             "sample_hz": 4.0,
         },
     }
@@ -409,8 +558,11 @@ def still_frame_finding(part: dict) -> dict | None:
         "metric_value": round(float(part.get("pose_motion_median") or 0.0), 4),
         "metric_formula": (
             "Mediana de la distancia entre poses normalizadas en pares consecutivos del mismo plano. "
+            f"Una pose cuenta como persona si el ancho de hombros es ≥ {PERSON_SHOULDER} del ancho del cuadro. "
+            "Los pares mixtos y las poses chicas sin una mano real no entran, salvo que no haya ningún par de persona. "
             f"Movimiento real si esa mediana ≥ {REAL_POSE_MEDIAN} con al menos 2 pares, "
-            f"o ≥ {REAL_POSE_SINGLE} con un par, o si la mano cambia con mediana ≥ {REAL_HAND_MEDIAN} en 2 pares."
+            f"o ≥ {REAL_POSE_SINGLE} con un par, o si hay al menos 2 pares locales de persona con cambio ≥ {LOCAL_POSE_BURST}, "
+            f"o si la mano cambia con mediana ≥ {REAL_HAND_MEDIAN} en 2 pares."
         ),
         "metrics": {
             "pose_pairs": float(part.get("pose_pairs") or 0),
