@@ -79,7 +79,8 @@ def test_false_case_rewrites_the_still_frame_and_names_only_read_text():
     assert "Reino Unido" not in prompt
     assert "En pantalla se leyó: CURREN." in prompt
     assert "reloj CURREN" not in prompt
-    assert "9:16" in prompt
+    assert "9:16" not in prompt
+    assert "Formato vertical" not in prompt
     assert "15.0 segundos" in prompt
     assert "MAD" not in prompt
     assert "50m" not in prompt

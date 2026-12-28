@@ -16,6 +16,7 @@ const PLAIN: Record<string, string> = {
   watermark: "Hay una marca de otra plataforma en una esquina.",
   offplatform_contact: "Hay un teléfono, un usuario o un enlace fuera de TikTok Shop.",
   aspect_change: "El centro del encuadre cambia mientras el entorno sigue quieto.",
+  product_mismatch: "El producto del video no coincide con las fotos de la ficha.",
   claim_precio: "Hay un precio o un descuento en pantalla que hay que contrastar con la ficha.",
 };
 

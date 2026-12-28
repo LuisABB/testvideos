@@ -108,6 +108,9 @@ def run_analysis(
     evidence_dir: Path,
     settings: dict,
     progress,
+    product_refs: list | None = None,
+    product_url: str | None = None,
+    vision_fn=None,
 ) -> dict:
     progress(0.08, "Leyendo fotogramas y midiendo movimiento")
     motion, _samples = analyze_video(str(video_path), settings)
@@ -321,6 +324,42 @@ def run_analysis(
     ]
     if ocr["status"] != "ok":
         limitations.append(ocr["detail"])
+    product = None
+    if product_refs:
+        progress(0.9, "Comparando el producto con las fotos de la ficha")
+        from app.product_match import compare_product
+
+        product = compare_product(
+            product_refs,
+            frames,
+            evidence_dir,
+            analysis_id,
+            motion["duration_s"],
+            product_url or "",
+            vision_fn=vision_fn,
+        )
+        limitations.append(product["detail"])
+        policies = relate(
+            {
+                "static_spans": [
+                    f"{item['start_s']:.2f}–{item['end_s']:.2f}s {item['title']}"
+                    for item in motion["findings"]
+                    if item["module"] == "visual" and item["severity"] in {"alto", "revisar"}
+                ],
+                "audio_notes": ["sin pista de audio"] if not audio_raw["has_audio"] else [],
+                "claim_labels": [item["label"] for item in claims["claims"]],
+                "ai_notes": indicators,
+                "ai_label_notes": [item["text"] for item in claims["ai_label_texts"]],
+                "product_notes": [
+                    f"{item['start_s']:.2f}s {item['reason']}" for item in product.get("findings") or []
+                ]
+                or product.get("notes")
+                or [],
+                "offplatform_notes": [item["text"] for item in contacts] + [item.get("value") or "qr" for item in qr_hits],
+                "watermark_notes": [item["platform"] for item in watermark_hits],
+                "participation_notes": [motion.get("participation", {}).get("detail") or ""],
+            }
+        )
     progress(0.97, "Cerrando el informe")
     return build_report(
         video,
@@ -333,4 +372,5 @@ def run_analysis(
         fragments,
         settings,
         limitations,
+        product=product,
     )

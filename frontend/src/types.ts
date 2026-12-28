@@ -69,6 +69,8 @@ export interface ModuleBlock {
   } | null;
   component_sum?: number;
   best_similarity?: number | null;
+  comparison?: ProductComparison | null;
+  product_url?: string | null;
   model_comment?: string | null;
   indicators?: string[];
   has_audio?: boolean;
@@ -138,6 +140,24 @@ export interface UnifiedRecommendation {
   fin?: number | null;
   fuente?: string;
   nota?: string;
+}
+
+export interface ProductComparisonPair {
+  reference_url: string;
+  reference_label: string;
+  frame_url: string;
+  frame_label: string;
+  t: number;
+  mismatch?: boolean;
+}
+
+export interface ProductComparison {
+  product_url?: string;
+  caption?: string;
+  references?: { id: string; url: string; source_url?: string; label: string }[];
+  frames?: { t: number; url: string; sharpness?: number; label: string }[];
+  pairs?: ProductComparisonPair[];
+  vision?: { status: string; detail: string };
 }
 
 export interface Report {
@@ -254,9 +274,17 @@ export interface VideoRecord {
 
 export interface ReferencePhoto {
   id: string;
-  label: string;
-  created_at: string;
-  url: string;
+  source_url: string;
+  preview_url: string;
+  width: number;
+  height: number;
+  selected: boolean;
+}
+
+export interface ProductGallery {
+  gallery_id: string;
+  product_url: string;
+  photos: ReferencePhoto[];
 }
 
 export interface HistoryItem {

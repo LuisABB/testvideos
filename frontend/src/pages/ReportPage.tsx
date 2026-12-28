@@ -101,6 +101,28 @@ export default function ReportPage() {
         <video ref={videoRef} src={video.file_url} controls playsInline />
       </div>
 
+      {report.modules.product?.comparison && (report.modules.product.comparison.pairs?.length ?? 0) > 0 && (
+        <section className="card">
+          <h2>Coincidencia con el producto</h2>
+          <p className="muted">{report.modules.product.status_detail}</p>
+          <p>{report.modules.product.comparison.caption || "Foto de referencia vs. Cuadro del video"}</p>
+          <div className="compare-list">
+            {report.modules.product.comparison.pairs?.map((pair) => (
+              <article className={`compare-pair ${pair.mismatch ? "mismatch" : ""}`} key={`${pair.frame_url}-${pair.t}`}>
+                <figure>
+                  <img src={pair.reference_url} alt="Foto de referencia" />
+                  <figcaption>Foto de referencia</figcaption>
+                </figure>
+                <figure>
+                  <img src={pair.frame_url} alt="Cuadro del video" />
+                  <figcaption>Cuadro del video · {formatTime(pair.t)}</figcaption>
+                </figure>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="card">
         <h2>Problemas encontrados</h2>
         {problems.length === 0 && <p>No hay problemas en los controles de este video.</p>}

@@ -70,6 +70,7 @@ const FINDINGS: Record<string, string> = {
   no_audio: "Sin audio",
   silence: "Silencio",
   similarity_low: "Poca similitud con la foto",
+  product_mismatch: "El producto no coincide con la ficha",
   ai_hint: "Indicio visual",
 };
 
