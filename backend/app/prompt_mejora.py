@@ -33,6 +33,7 @@ _POLICY_BY_TYPE = {
     "claim_material": ("mx-afirmaciones",),
     "claim_garantia": ("mx-afirmaciones",),
     "claim_marca": ("mx-afirmaciones", "mx-falsificacion"),
+    "product_mismatch": ("mx-producto",),
 }
 
 _NOUNS = {
@@ -178,6 +179,11 @@ def _action(finding: dict, noun: str | None) -> str:
         "claim_material": "contrasta el material con la ficha y quítalo si no puedes respaldarlo",
         "claim_garantia": "contrasta la garantía con la ficha y quítala si no puedes respaldarla",
         "ai_label_text": "deja visible la etiqueta de contenido generado por IA",
+        "product_mismatch": (
+            f"corta o rehaz este tramo para que el {name} se vea igual que en las fotos de la ficha: "
+            "mismo diseño visible, mismos detalles, mismos colores y la misma variante. "
+            "Si es un reloj, copia la esfera real, con sus subesferas, ventana de fecha, índices y logotipo"
+        ),
     }
     if kind in actions:
         return actions[kind]
@@ -272,6 +278,11 @@ def _requirements(findings: list[dict], policies: list[dict]) -> list[str]:
         lines.append("Sin códigos QR, teléfonos, usuarios, enlaces ni marcas de agua de otra plataforma.")
     if any(kind.startswith("claim_") for kind in types):
         lines.append("Sin afirmaciones absolutas ni de resistencia al agua, salvo que la ficha las respalde.")
+    if "product_mismatch" in types:
+        lines.append(
+            "El producto del video tiene que coincidir con las fotos de la ficha, "
+            "incluido el diseño visible de la esfera si es un reloj."
+        )
     wanted: list[str] = []
     for kind in types:
         for policy_id in _POLICY_BY_TYPE.get(kind, ()):
@@ -348,7 +359,7 @@ def build_improvement_prompt(report: dict) -> str:
         change_lines.extend(f"- {line}" for line in optional_lines)
 
     requirements = _requirements(actionable, list(report.get("policies") or []))
-    duration_lines = [f"Conserva la duración original: {duration:.1f} segundos.", "Formato vertical 9:16."]
+    duration_lines = [f"Conserva la duración original: {duration:.1f} segundos."]
     product_line = _product_line(noun, brand)
     if product_line:
         duration_lines.append(product_line)
@@ -366,7 +377,7 @@ def build_improvement_prompt(report: dict) -> str:
         "4. Requisitos generales",
         *[f"- {line}" for line in requirements],
         "",
-        "5. Duración y formato",
+        "5. Duración",
         *[f"- {line}" for line in duration_lines],
     ]
     return "\n".join(blocks).rstrip() + "\n"

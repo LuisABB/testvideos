@@ -9,7 +9,7 @@ import threading
 import uuid
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -288,7 +288,7 @@ def remove_video(video_id: str) -> dict:
     return {"deleted": video_id}
 
 
-def _execute(video_id: str, analysis_id: str) -> None:
+def _execute(video_id: str, analysis_id: str, product_refs: list | None = None, product_url: str | None = None) -> None:
     video = get_video(video_id)
     if not video:
         update_analysis(analysis_id, status="error", error="El video ya no está.", progress=1, finished_at=now())
@@ -308,6 +308,8 @@ def _execute(video_id: str, analysis_id: str) -> None:
             analysis_dir(analysis_id) / "evidence",
             get_thresholds(),
             progress,
+            product_refs=product_refs,
+            product_url=product_url,
         )
         import json
 
@@ -332,13 +334,77 @@ def _execute(video_id: str, analysis_id: str) -> None:
         )
 
 
+@app.post("/api/product-photos")
+def extract_product_photos(body: dict) -> dict:
+    from app.product_page import ProductPageError, cache_gallery
+
+    url = str((body or {}).get("url") or "").strip()
+    if not url:
+        raise HTTPException(422, "Pega un solo enlace de la ficha del producto.")
+    try:
+        return cache_gallery(url)
+    except ProductPageError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.get("/api/product-galleries/{gallery_id}/{name}")
+def product_gallery_file(gallery_id: str, name: str):
+    from app.product_page import ProductPageError, gallery_dir
+
+    if "/" in name or ".." in name or "/" in gallery_id or ".." in gallery_id:
+        raise HTTPException(404, "Foto no válida.")
+    try:
+        path = gallery_dir(gallery_id) / name
+    except ProductPageError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    if not path.is_file():
+        raise HTTPException(404, "No está esa foto.")
+    return FileResponse(path)
+
+
+def _product_refs_from_body(body: dict | None) -> tuple[list | None, str | None]:
+    if not body:
+        return None, None
+    gallery_id = str(body.get("gallery_id") or "").strip()
+    product_url = str(body.get("product_url") or "").strip() or None
+    selected = body.get("selected_ids")
+    selected_ids = [str(item) for item in selected] if isinstance(selected, list) else None
+    if not gallery_id and not product_url:
+        return None, None
+    from app.product_page import ProductPageError, cache_gallery, selected_photo_paths
+
+    try:
+        if not gallery_id:
+            gallery = cache_gallery(product_url or "")
+            gallery_id = gallery["gallery_id"]
+            product_url = gallery["product_url"]
+        refs = selected_photo_paths(gallery_id, selected_ids)
+    except ProductPageError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return refs, product_url
+
+
 @app.post("/api/videos/{video_id}/analyze")
-def analyze(video_id: str) -> dict:
+async def analyze(video_id: str, request: Request) -> dict:
     if not get_video(video_id):
         raise HTTPException(404, "No está ese video.")
+    body = None
+    content_type = (request.headers.get("content-type") or "").lower()
+    if "application/json" in content_type:
+        try:
+            payload = await request.json()
+        except Exception as exc:  # noqa: BLE001
+            raise HTTPException(422, "El cuerpo del análisis no es JSON válido.") from exc
+        if isinstance(payload, dict):
+            body = payload
+    product_refs, product_url = _product_refs_from_body(body)
     analysis_id = _new_id()
     create_analysis(analysis_id, video_id)
-    thread = threading.Thread(target=_execute, args=(video_id, analysis_id), daemon=True)
+    thread = threading.Thread(
+        target=_execute,
+        args=(video_id, analysis_id, product_refs, product_url),
+        daemon=True,
+    )
     _jobs[analysis_id] = thread
     thread.start()
     return {"analysis_id": analysis_id}

@@ -319,6 +319,7 @@ def build_report(
     ocr_fragments: list,
     settings: dict,
     limitations: list[str],
+    product: dict | None = None,
 ) -> dict:
     from app.participation import adjusted_visual_scores
 
@@ -444,15 +445,51 @@ def build_report(
         "ai": ai_module,
         "audio": audio_module,
     }
+    if product is not None:
+        modules["product"] = _module(
+            "product",
+            "Coincidencia con el producto",
+            product["status"],
+            product["detail"],
+            product.get("risk_score"),
+            product.get("formula") or "Sin fotos de referencia no hay puntuación de coincidencia.",
+            product.get("category"),
+            None,
+            "La comparación automática usa visión solo si hay OPENAI_API_KEY. No es una probabilidad de sanción.",
+            product.get("findings") or [],
+            product.get("notes") or [],
+            {"comparison": product.get("comparison"), "product_url": (product.get("comparison") or {}).get("product_url")},
+        )
     score, formula, components, average, peak = global_score(modules, settings)
     if participation_note:
         formula += " " + participation_note + "No es una probabilidad de sanción ni una lectura del sistema de TikTok."
+    product_risk = None if product is None else product.get("risk_score")
+    if product_risk is not None and float(product_risk) > score:
+        score = round(float(product_risk), 2)
+        formula += (
+            f" El módulo de coincidencia con el producto fija un piso de {score:.2f}. "
+            "Un desajuste de diseño no puede quedar tapado por un riesgo visual bajo."
+        )
     category = global_category(modules, score)
     findings = []
     for module in modules.values():
         findings.extend(module["findings"])
     findings.sort(key=lambda item: (item["start_s"], item["end_s"], item["id"]))
     checklist = _checklist(modules, commercial["ocr_status"])
+    if product is not None:
+        mismatch = any(item.get("type") == "product_mismatch" for item in product.get("findings") or [])
+        if product.get("status") == "ok":
+            state = "pendiente" if mismatch else "sin_hallazgos"
+        else:
+            state = "no_ejecutado"
+        checklist.insert(
+            0,
+            {
+                "id": "producto",
+                "text": "Comparar el producto del video con las fotos de la ficha, incluido el diseño visible.",
+                "state": state,
+            },
+        )
     report = {
         "analysis_id": analysis_id,
         "video_id": video["id"],
@@ -545,10 +582,11 @@ def to_markdown(report: dict) -> str:
         report["summary"],
         "",
     ]
-    for section, module in enumerate(
-        ("visual", "commercial", "ai", "audio"),
-        start=2,
-    ):
+    section_ids = ["visual", "commercial"]
+    if (report.get("modules") or {}).get("product"):
+        section_ids.append("product")
+    section_ids.extend(["ai", "audio"])
+    for section, module in enumerate(section_ids, start=2):
         block = (report.get("modules") or {}).get(module)
         if not block:
             continue

@@ -76,7 +76,18 @@ Dos ejemplos etiquetados no bastan para entrenar ni para validar un predictor de
 
 ## Análisis
 
-Al pulsar **Analizar**, Marco corre el motor técnico local (OpenCV, FFmpeg, OCR). El riesgo global sale de ese motor. No depende del laboratorio 2.1 ni de fotos de referencia. Ningún score es una aprobación o una sanción de TikTok.
+Al pulsar **Analizar**, Marco corre el motor técnico local (OpenCV, FFmpeg, OCR). Si no pegas un enlace de producto, el riesgo global sale de ese motor y el flujo queda igual que antes. Si pegas **un** enlace de la ficha, Marco extrae las fotos de esa galería, deja marcar cuáles usar y compara los cuadros más nítidos del video con esas fotos. Ningún score es una aprobación o una sanción de TikTok.
+
+### Link del producto (opcional)
+
+1. Carga el video.
+2. Pega un solo enlace de la ficha, por ejemplo `https://www.relojescurrenmexico.com.mx/producto/curren-8321-dorado/`.
+3. Pulsa **Cargar fotos** (también se leen al salir del campo o al pegar). Quita con un clic las miniaturas que no correspondan.
+4. Analiza. El informe muestra **Foto de referencia vs. Cuadro del video** con el segundo exacto.
+
+La extracción se queda con la galería y las variantes de esa ficha. Descarta logotipos, banners, iconos, miniaturas de otros productos y duplicados jpg/webp o de tamaño.
+
+Para detectar un desajuste de diseño hace falta `OPENAI_API_KEY` en `.env`. El modelo revisa detalles finos: si el producto es un reloj, mira esfera, subesferas, ventana de fecha, índices, logotipo, colores y variante. Sin clave, Marco no inventa una coincidencia: deja la comparación lado a lado y un aviso claro, y el riesgo visual no cambia. Con clave y un desajuste real, el hallazgo nombra la variante, el segundo y qué difiere, el informe deja de mostrar 100/100 y el prompt de **Cómo corregirlo** indica qué tramo cortar o cómo rehacer el producto para que coincida con la ficha.
 
 El laboratorio «2.1 exp» y la pestaña de fotos del reloj se quitaron de la aplicación. Los scripts offline de esa investigación siguen en `backend/scripts/` y no entran en el puntaje.
 
@@ -142,7 +153,8 @@ El script solo lee los videos. Escribe el inventario, las métricas, la matriz y
 - Capturas de los hallazgos, informe, historial, borrado y comparación entre una versión y la corregida.
 - OCR con Tesseract si el binario está disponible. Las afirmaciones de agua, material, garantía, precio o superioridad se marcan para verificar, no como falsas.
 - Silencio con FFmpeg. Un video sin voz no sube solo a riesgo alto.
-- Salto de color en el centro del encuadre, dentro del módulo visual. No hay comparación con fotos de referencia.
+- Salto de color en el centro del encuadre, dentro del módulo visual.
+- Enlace opcional de la ficha: galería de fotos, comparación lado a lado y revisión de coincidencia del producto.
 - Adaptadores reales para OpenAI visión y para transcripción, apagados hasta que se configuren.
 - Fichas de política con URL y fecha de consulta. Ninguna se marca cumplida.
 - Umbrales editables. Límite de tamaño y de duración.
@@ -152,7 +164,7 @@ El script solo lee los videos. Escribe el inventario, las métricas, la matriz y
 - Identificar la música de fondo. Hace falta una base de huellas con licencia.
 - Instalar y descargar `faster-whisper` si quieres transcripción local. No viene en el `requirements.txt` por el tamaño del modelo.
 - Lectura automática del Seller Center el día de la publicación. Las fichas tienen fecha y hay que volver a abrirlas.
-- Autenticidad del reloj. La similitud de color no la demuestra.
+- Autenticidad del producto. Que el diseño coincida con la ficha no demuestra que sea original.
 - Reparar el video. Marco no lo edita.
 
 ## Despliegue privado
