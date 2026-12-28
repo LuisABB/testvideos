@@ -121,9 +121,10 @@ def run_analysis(
         times.add(finding["start_s"])
         times.add((finding["start_s"] + finding["end_s"]) / 2)
         times.add(max(finding["start_s"], finding["end_s"] - 0.05))
-    step = 1.0
+    step = 0.5 if product_refs else 1.0
+    max_times = 80 if product_refs else 40
     cursor = 0.0
-    while cursor < motion["duration_s"] and len(times) < 40:
+    while cursor < motion["duration_s"] and len(times) < max_times:
         times.add(round(cursor, 3))
         cursor += step
     frames = grab_frames(video_path, sorted(times))

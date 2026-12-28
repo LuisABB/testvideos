@@ -152,6 +152,27 @@ def _product_line(noun: str | None, brand: str | None) -> str | None:
     )
 
 
+def _product_mismatch_action(finding: dict, name: str) -> str:
+    metrics = finding.get("metrics") or {}
+    differences = [str(part).strip() for part in (metrics.get("differences") or []) if str(part).strip()]
+    reason = str(finding.get("reason") or "")
+    recommendation = str(finding.get("recommendation") or "")
+    blob = " ".join(differences + [reason, recommendation]).casefold()
+    detail = ", ".join(differences)
+    text = (
+        f"corta o rehaz este tramo para que el {name} se vea igual que en las fotos de la ficha"
+    )
+    if detail:
+        text += f": mismo {detail}"
+    else:
+        text += ": mismo diseño visible, mismos detalles, mismos colores y la misma variante"
+    if differences:
+        text += ". Copia de la ficha exactamente esos detalles visibles"
+    elif "esfera" in blob or "dial" in blob:
+        text += ". Copia el diseño de la esfera tal como aparece en la foto de esa variante"
+    return text
+
+
 def _action(finding: dict, noun: str | None) -> str:
     kind = str(finding.get("type") or "")
     name = noun or "producto"
@@ -179,11 +200,7 @@ def _action(finding: dict, noun: str | None) -> str:
         "claim_material": "contrasta el material con la ficha y quítalo si no puedes respaldarlo",
         "claim_garantia": "contrasta la garantía con la ficha y quítala si no puedes respaldarla",
         "ai_label_text": "deja visible la etiqueta de contenido generado por IA",
-        "product_mismatch": (
-            f"corta o rehaz este tramo para que el {name} se vea igual que en las fotos de la ficha: "
-            "mismo diseño visible, mismos detalles, mismos colores y la misma variante. "
-            "Si es un reloj, copia la esfera real, con sus subesferas, ventana de fecha, índices y logotipo"
-        ),
+        "product_mismatch": _product_mismatch_action(finding, name),
     }
     if kind in actions:
         return actions[kind]
@@ -236,6 +253,10 @@ def _merged(findings: list[dict]) -> list[tuple[float, float]]:
     for finding in findings:
         start = max(0.0, float(finding.get("start_s") or 0))
         end = max(start, float(finding.get("end_s") or start))
+        # Un hallazgo puntual (inicio = fin) ocupa un instante; si no se ensancha,
+        # «Qué conservar» puede decir que ese segundo no tiene hallazgos.
+        if end - start < 0.15:
+            end = start + 0.5
         spans.append((start, end))
     spans.sort()
     merged: list[tuple[float, float]] = []

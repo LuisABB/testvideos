@@ -477,9 +477,10 @@ def build_report(
     findings.sort(key=lambda item: (item["start_s"], item["end_s"], item["id"]))
     checklist = _checklist(modules, commercial["ocr_status"])
     if product is not None:
-        mismatch = any(item.get("type") == "product_mismatch" for item in product.get("findings") or [])
         if product.get("status") == "ok":
-            state = "pendiente" if mismatch else "sin_hallazgos"
+            # La comparación con fotos y visión ya se ejecutó. El hallazgo, si hay,
+            # queda en Problemas encontrados; esta casilla no sigue pendiente.
+            state = "hecho"
         else:
             state = "no_ejecutado"
         checklist.insert(

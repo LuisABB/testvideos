@@ -149,6 +149,60 @@ def test_claim_and_qr_add_only_their_requirements_and_do_not_invent_specs():
     assert again is updated
 
 
+def test_product_mismatch_keep_span_does_not_cover_the_finding_second():
+    findings = [
+        {
+            "id": "product-mismatch-1",
+            "module": "product",
+            "type": "product_mismatch",
+            "severity": "alto",
+            "cuenta_en_riesgo": True,
+            "start_s": 0.0,
+            "end_s": 0.0,
+            "title": "El producto del video no coincide con la ficha",
+            "reason": (
+                "El reloj de pulsera plateado con esfera negra que aparece en el video "
+                "difiere del reloj de pulsera correspondiente que se vende en cuanto al diseño de la esfera."
+            ),
+            "recommendation": "Corta o rehaz el tramo.",
+            "metrics": {"differences": ["diseño de la esfera", "números 12/3/6/9", "anillo interior"]},
+        }
+    ]
+    prompt = build_improvement_prompt(_report(findings, metadata={"duration_s": 15.0}))
+    keep_section = prompt.split("3. Cambios por tramo")[0]
+    assert "0:00.0" not in keep_section or "no tiene hallazgos" not in keep_section
+    assert "De 0:00.0 a 0:14.0: consérvalo. Este tramo no tiene hallazgos." not in prompt
+    assert "De 0:00.0 a 0:15.0: consérvalo. Este tramo no tiene hallazgos." not in prompt
+    assert "diseño de la esfera" in prompt
+    assert "subesferas" not in prompt
+    assert "ventana de fecha" not in prompt
+    assert "9:16" not in prompt
+    assert "vertical" not in prompt.lower()
+
+
+def test_product_mismatch_prompt_does_not_invent_subdials_or_date():
+    findings = [
+        {
+            "id": "product-mismatch-1",
+            "module": "product",
+            "type": "product_mismatch",
+            "severity": "alto",
+            "cuenta_en_riesgo": True,
+            "start_s": 2.5,
+            "end_s": 2.5,
+            "title": "El producto del video no coincide con la ficha",
+            "reason": "El reloj plateado del video difiere en el diseño de la esfera.",
+            "recommendation": "Copia la esfera de la ficha.",
+            "metrics": {"differences": ["diseño de la esfera"]},
+        }
+    ]
+    prompt = build_improvement_prompt(_report(findings, metadata={"duration_s": 12.0}))
+    assert "subesferas" not in prompt
+    assert "ventana de fecha" not in prompt
+    assert "diseño de la esfera" in prompt
+    assert "9:16" not in prompt
+
+
 def test_high_safety_without_findings_lists_a_small_optional_improvement():
     report = _report([], global_risk_score=0, safety_score=100)
     text = build_improvement_prompt(report)
