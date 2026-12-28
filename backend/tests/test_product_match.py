@@ -5,7 +5,17 @@ import numpy as np
 
 from app.config import default_thresholds
 from app.pipeline import run_analysis
-from app.product_match import closest_reference, compare_product, findings_from_payload, pick_sharp_frames
+from app.product_match import (
+    closest_reference,
+    compare_product,
+    findings_from_payload,
+    pick_representative_frames,
+    pick_sharp_frames,
+    product_region_crop,
+    product_vision_model,
+    select_references_for_vision,
+    variant_key,
+)
 from app.prompt_mejora import build_improvement_prompt
 from app.report import build_report, safety_from_risk, safety_label
 from tests.test_motion import _write_mp4, blank, draw_watch
@@ -178,6 +188,10 @@ def test_mocked_mismatch_raises_risk_and_feeds_prompt(tmp_path: Path):
     assert "esfera" in prompt.lower()
     assert "9:16" not in prompt
     assert "Formato vertical" not in prompt
+    checklist = {item["id"]: item["state"] for item in report["checklist"]}
+    assert checklist["producto"] == "hecho"
+    pending_ids = {item["id"] for item in report["comprobaciones_pendientes"]}
+    assert "producto" not in pending_ids
 
 
 def test_missing_api_key_keeps_comparison_without_changing_risk(tmp_path: Path, monkeypatch):
@@ -295,3 +309,247 @@ def test_findings_from_payload_mirror_listing_language():
     )
     assert "0:01.2" in prompt
     assert "ficha" in prompt
+
+
+def _front_watch(color: tuple[int, int, int], size: int = 240) -> np.ndarray:
+    image = np.full((size, size, 3), 245, dtype=np.uint8)
+    cv2.circle(image, (size // 2, size // 2), int(size * 0.32), color, -1)
+    cv2.circle(image, (size // 2, size // 2), int(size * 0.32), (30, 30, 30), 3)
+    cv2.circle(image, (size // 2, size // 2), int(size * 0.22), (40, 40, 40), 1)
+    for angle in range(0, 360, 30):
+        rad = np.deg2rad(angle)
+        x = int(size // 2 + np.cos(rad) * size * 0.26)
+        y = int(size // 2 + np.sin(rad) * size * 0.26)
+        cv2.circle(image, (x, y), 3, (20, 20, 20), -1)
+    return image
+
+
+def _clasp_photo(size: int = 240) -> np.ndarray:
+    image = np.full((size, size, 3), (40, 50, 70), dtype=np.uint8)
+    for y in range(30, size - 20, 18):
+        cv2.rectangle(image, (40, y), (size - 40, y + 10), (170, 170, 180), -1)
+    cv2.putText(image, "BROCHE", (50, size - 24), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (240, 240, 240), 2)
+    return image
+
+
+def _spec_card(size: int = 240) -> np.ndarray:
+    image = np.full((size, size, 3), 250, dtype=np.uint8)
+    for y in range(24, size - 16, 16):
+        cv2.rectangle(image, (18, y), (size - 18, y + 6), (30, 30, 30), -1)
+    return image
+
+
+def _group_shot(size: int = 240) -> np.ndarray:
+    image = np.full((size, size, 3), 235, dtype=np.uint8)
+    colors = [(20, 180, 220), (180, 80, 20), (30, 30, 30), (190, 190, 190), (80, 80, 90)]
+    for index, color in enumerate(colors):
+        cv2.circle(image, (28 + index * 44, size // 2), 18, color, -1)
+        cv2.circle(image, (28 + index * 44, size // 2), 18, (20, 20, 20), 2)
+    return image
+
+
+def _save(path: Path, image: np.ndarray) -> Path:
+    cv2.imwrite(str(path), image)
+    return path
+
+
+def test_variant_key_groups_curren_filenames():
+    assert variant_key("https://tienda.example/wp-content/uploads/2019/11/moond3.jpg") == "moond"
+    assert variant_key("https://tienda.example/wp-content/uploads/2019/11/moond2-1.jpg") == "moond"
+    assert variant_key("https://tienda.example/wp-content/uploads/2024/04/8321pn1.jpg") == "8321pn"
+    assert variant_key("https://tienda.example/wp-content/uploads/2019/11/moonp5-1.jpg") == "moonp"
+    assert variant_key("https://tienda.example/wp-content/uploads/2019/11/portada321.png") == "portada"
+
+
+def test_select_references_keeps_every_variant_and_skips_clasp(tmp_path: Path):
+    photos = [
+        ("ref01", _save(tmp_path / "moond3.jpg", _front_watch((20, 180, 220))), "https://cdn.example/moond3.jpg"),
+        ("ref06", _save(tmp_path / "moond1.jpg", _clasp_photo()), "https://cdn.example/moond1.jpg"),
+        ("ref08", _save(tmp_path / "moond2.jpg", _front_watch((20, 180, 220))), "https://cdn.example/moond2-1.jpg"),
+        ("ref09", _save(tmp_path / "moona.jpg", _front_watch((180, 70, 20))), "https://cdn.example/moona.jpg"),
+        ("ref16", _save(tmp_path / "moonn.jpg", _front_watch((25, 25, 25))), "https://cdn.example/moonn.jpg"),
+        ("ref24", _save(tmp_path / "moonp.jpg", _front_watch((190, 190, 195))), "https://cdn.example/moonp.jpg"),
+        ("ref28", _save(tmp_path / "moonp3.jpg", _clasp_photo()), "https://cdn.example/moonp3.jpg"),
+        ("ref31", _save(tmp_path / "8321pn.jpg", _front_watch((50, 50, 55))), "https://cdn.example/8321pn.jpg"),
+        ("ref32", _save(tmp_path / "8321pn1.jpg", _front_watch((50, 50, 55))), "https://cdn.example/8321pn1.jpg"),
+        ("ref33", _save(tmp_path / "spec.jpg", _spec_card()), "https://cdn.example/moonn9.jpg"),
+        ("ref35", _save(tmp_path / "portada.jpg", _group_shot()), "https://cdn.example/portada321.png"),
+    ]
+    loaded = []
+    for ref_id, path, source in photos:
+        loaded.append((ref_id, cv2.imread(str(path)), source))
+    chosen = select_references_for_vision(loaded)
+    ids = {item[0] for item in chosen}
+    sources = " ".join(item[2] for item in chosen)
+    assert "8321pn" in sources
+    assert any(variant_key(item[2]) == "moond" for item in chosen)
+    assert any(variant_key(item[2]) == "moona" for item in chosen)
+    assert any(variant_key(item[2]) == "moonn" for item in chosen)
+    assert any(variant_key(item[2]) == "moonp" for item in chosen)
+    assert "ref06" not in ids
+    assert "ref28" not in ids
+    assert "ref33" not in ids
+
+
+def test_pick_representative_frames_covers_middle_closeups():
+    frames = {}
+    group = _group_shot(160)
+    # Planos de grupo muy nítidos al inicio y al final, como en la prueba en vivo.
+    sharp_group = group.copy()
+    cv2.rectangle(sharp_group, (4, 4), (156, 156), (0, 0, 0), 2)
+    for stamp in (0.0, 1.0, 14.0, 14.97):
+        frames[stamp] = sharp_group
+    frames[2.5] = _front_watch((50, 50, 55), 160)
+    frames[4.5] = _front_watch((180, 70, 20), 160)
+    frames[7.0] = _front_watch((20, 180, 220), 160)
+    frames[8.5] = _front_watch((25, 25, 25), 160)
+    frames[11.0] = _front_watch((190, 190, 195), 160)
+    chosen = pick_representative_frames(frames, limit=8)
+    stamps = [stamp for stamp, _frame, _score in chosen]
+    assert any(2.0 <= stamp <= 3.5 for stamp in stamps)
+    assert any(abs(stamp - 4.5) < 0.2 for stamp in stamps)
+    assert any(abs(stamp - 7.0) < 0.2 for stamp in stamps)
+    assert any(abs(stamp - 8.5) < 0.2 for stamp in stamps)
+    assert min(stamps) <= 1.0
+    assert max(stamps) >= 14.0
+
+
+def test_pairing_prefers_front_photo_over_clasp():
+    front = _front_watch((190, 190, 195))
+    clasp = _clasp_photo()
+    clasp[:] = (190, 190, 195)
+    cv2.rectangle(clasp, (30, 80), (210, 160), (160, 160, 170), -1)
+    frame = _front_watch((190, 190, 195))
+    chosen = closest_reference(
+        frame,
+        [("clasp", clasp, "/clasp.jpg"), ("front", front, "/front.jpg")],
+    )
+    assert chosen is not None
+    assert chosen[0] == "front"
+
+
+def test_product_crop_returns_zoomed_region():
+    frame = _front_watch((20, 20, 20), 200)
+    crop = product_region_crop(frame)
+    assert crop.shape[0] >= 200
+    assert crop.shape[1] >= 200
+
+
+def test_product_vision_model_defaults_to_gpt4o(monkeypatch):
+    monkeypatch.delenv("MARCO_PRODUCT_VISION_MODEL", raising=False)
+    monkeypatch.delenv("OPENAI_VISION_MODEL", raising=False)
+    from app.config import get_settings
+
+    get_settings.cache_clear()
+    assert product_vision_model() == "gpt-4o"
+    monkeypatch.setenv("OPENAI_VISION_MODEL", "gpt-4o-mini")
+    get_settings.cache_clear()
+    assert product_vision_model() == "gpt-4o-mini"
+    monkeypatch.setenv("MARCO_PRODUCT_VISION_MODEL", "gpt-4o")
+    get_settings.cache_clear()
+    assert product_vision_model() == "gpt-4o"
+    get_settings.cache_clear()
+
+
+def test_checklist_completed_when_vision_ran_without_mismatch(tmp_path: Path):
+    ref = _jpeg(tmp_path / "ficha.jpg", (180, 180, 190))
+    frame = _front_watch((180, 180, 190))
+
+    def fake_vision(_refs, _frames):
+        return {
+            "status": "ok",
+            "detail": "visión simulada",
+            "payload": {"match": True, "severity": "none", "mismatches": [], "notes": "coincide"},
+        }
+
+    product = compare_product(
+        [("ref01", ref, "https://tienda.example/ficha.jpg")],
+        {1.0: frame},
+        tmp_path / "evidence",
+        "analisis3",
+        3.0,
+        "https://tienda.example/producto/modelo/",
+        vision_fn=fake_vision,
+    )
+    video = {
+        "id": "v",
+        "filename": "clip.mp4",
+        "duration_s": 3.0,
+        "width": 360,
+        "height": 640,
+        "fps": 25,
+        "aspect": "9:16",
+        "has_audio": False,
+        "video_codec": "h264",
+        "audio_codec": "",
+        "size_bytes": 1,
+        "parent_id": None,
+    }
+    motion = {
+        "duration_s": 3.0,
+        "real_motion_s": 2.8,
+        "cut_s": 0.0,
+        "cut_count": 0,
+        "shot_count": 1,
+        "transition_count": 0,
+        "static_ratio": 0.05,
+        "repeated_frame_ratio": 0.0,
+        "low_variation_s": 0.2,
+        "longest_low_variation_s": 0.2,
+        "slideshow": False,
+        "interval_counts": {},
+        "segments": [],
+        "shots": [],
+        "loop_observation": None,
+        "component_sum": 3.0,
+        "components": {},
+        "risk_score": 3.0,
+        "technical_severity_peak": 3.0,
+        "score_formula": "El riesgo visual mostrado es 3.00.",
+        "category": "sin_alertas_importantes",
+        "confidence": 1.0,
+        "confidence_formula": "muestreo",
+        "participation": {
+            "available": True,
+            "discount_static_peak": True,
+            "real_presenter_motion": True,
+            "detail": "Hay movimiento.",
+            "still_frame_risk": 0,
+        },
+        "findings": [],
+    }
+    empty = {
+        "status": "ok",
+        "detail": "",
+        "risk_score": 0,
+        "formula": "",
+        "category": "sin_alertas_importantes",
+        "findings": [],
+        "notes": [],
+        "ocr_status": "ok",
+    }
+    audio = {
+        "status": "ok",
+        "detail": "",
+        "findings": [],
+        "notes": [],
+        "has_audio": False,
+        "silence": None,
+        "transcript": {"status": "unavailable", "detail": "sin transcripción", "text": "", "segments": []},
+        "music": {"available": False, "detail": ""},
+    }
+    report = build_report(
+        video,
+        "analisis3",
+        motion,
+        empty,
+        empty,
+        audio,
+        [],
+        [],
+        default_thresholds(),
+        [],
+        product=product,
+    )
+    checklist = {item["id"]: item["state"] for item in report["checklist"]}
+    assert checklist["producto"] == "hecho"

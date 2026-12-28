@@ -91,7 +91,7 @@ h2 { font-size: 1.35rem; margin: 0 0 0.6rem; }
 .badge.sin_alertas_importantes { background: var(--ok-bg); color: var(--ok); }
 .badge.info, .badge.manual, .badge.no_ejecutado { background: var(--info-bg); color: var(--info); }
 .badge.pendiente { background: var(--revisar-bg); color: var(--revisar); }
-.badge.sin_hallazgos { background: var(--ok-bg); color: var(--ok); }
+.badge.sin_hallazgos, .badge.hecho { background: var(--ok-bg); color: var(--ok); }
 .badge.alto { background: var(--alto-bg); color: var(--alto); }
 
 .safety-hero {

@@ -76,7 +76,7 @@ Dos ejemplos etiquetados no bastan para entrenar ni para validar un predictor de
 
 ## Análisis
 
-Al pulsar **Analizar**, Marco corre el motor técnico local (OpenCV, FFmpeg, OCR). Si no pegas un enlace de producto, el riesgo global sale de ese motor y el flujo queda igual que antes. Si pegas **un** enlace de la ficha, Marco extrae las fotos de esa galería, deja marcar cuáles usar y compara los cuadros más nítidos del video con esas fotos. Ningún score es una aprobación o una sanción de TikTok.
+Al pulsar **Analizar**, Marco corre el motor técnico local (OpenCV, FFmpeg, OCR). Si no pegas un enlace de producto, el riesgo global sale de ese motor y el flujo queda igual que antes. Si pegas **un** enlace de la ficha, Marco extrae las fotos de esa galería, deja marcar cuáles usar y compara cuadros repartidos a lo largo del video con una foto frontal de cada variante. Ningún score es una aprobación o una sanción de TikTok.
 
 ### Link del producto (opcional)
 
@@ -87,7 +87,7 @@ Al pulsar **Analizar**, Marco corre el motor técnico local (OpenCV, FFmpeg, OCR
 
 La extracción se queda con la galería y las variantes de esa ficha. Descarta logotipos, banners, iconos, miniaturas de otros productos y duplicados jpg/webp o de tamaño.
 
-Para detectar un desajuste de diseño hace falta `OPENAI_API_KEY` en `.env`. El modelo revisa detalles finos: si el producto es un reloj, mira esfera, subesferas, ventana de fecha, índices, logotipo, colores y variante. Sin clave, Marco no inventa una coincidencia: deja la comparación lado a lado y un aviso claro, y el riesgo visual no cambia. Con clave y un desajuste real, el hallazgo nombra la variante, el segundo y qué difiere, el informe deja de mostrar 100/100 y el prompt de **Cómo corregirlo** indica qué tramo cortar o cómo rehacer el producto para que coincida con la ficha.
+Para detectar un desajuste de diseño hace falta `OPENAI_API_KEY` en `.env`. La comparación usa `gpt-4o` por defecto (`MARCO_PRODUCT_VISION_MODEL` o, si no está, `OPENAI_VISION_MODEL`). El modelo revisa detalles finos de la variante emparejada: números e índices, anillo interior, logotipo, agujas, colores y, solo si aparecen, subesferas o ventana de fecha. Cada cuadro va con un recorte ampliado del producto. Sin clave, Marco no inventa una coincidencia: deja la comparación lado a lado y un aviso claro, y el riesgo visual no cambia. Con clave y un desajuste real, el hallazgo nombra la variante, el segundo y qué difiere, el informe deja de mostrar 100/100 y el prompt de **Cómo corregirlo** indica qué tramo cortar o cómo rehacer el producto para que coincida con la ficha.
 
 El laboratorio «2.1 exp» y la pestaña de fotos del reloj se quitaron de la aplicación. Los scripts offline de esa investigación siguen en `backend/scripts/` y no entran en el puntaje.
 
@@ -110,7 +110,7 @@ Para usar un modelo multimodal:
 3. En Ajustes, activa «Permitir enviar fotogramas». Hasta ese interruptor, no se sube nada aunque la clave exista.
 4. El informe dirá cuántos JPEG se enviaron. Son fotogramas sueltos con su segundo, no el video continuo.
 
-OpenAI cobra por tokens de imagen según el modelo de `OPENAI_VISION_MODEL`. Consulta el precio vigente antes de activarlo. Con el interruptor apagado el coste externo es cero.
+OpenAI cobra por tokens de imagen según el modelo de `OPENAI_VISION_MODEL`. La comparación con la ficha usa `MARCO_PRODUCT_VISION_MODEL` (`gpt-4o` si no defines otra cosa). Consulta el precio vigente antes de activarlo. Con el interruptor apagado el coste externo es cero.
 
 Transcripción:
 
