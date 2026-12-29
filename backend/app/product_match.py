@@ -24,11 +24,11 @@ MATCH_RISK_ALTO = 62.0
 MATCH_RISK_REVISAR = 35.0
 MAX_REFERENCE_SEND = 12
 MAX_FRAME_SEND = 12
-DEFAULT_PRODUCT_VISION_MODEL = "gpt-4o"
+DEFAULT_PRODUCT_VISION_MODEL = "gpt-6.1-terra"
 
 
 def product_vision_model() -> str:
-    """Modelo de la comparación con la ficha. gpt-4o por defecto."""
+    """Modelo de la comparación con la ficha. gpt-6.1-terra por defecto."""
     dedicated = os.environ.get("MARCO_PRODUCT_VISION_MODEL", "").strip()
     if dedicated:
         return dedicated
@@ -858,11 +858,13 @@ def call_product_vision(references: list[tuple[str, np.ndarray]], frames: list[t
     if sent_refs == 0 or sent_frames == 0:
         return {"status": "error", "detail": "No se pudieron preparar las fotos para comparar.", "payload": None}
     model = product_vision_model()
+    from app.openai_chat import post_chat_completions
+    from app.providers.sequence_contract import extract_openai_message_text
+
     try:
-        response = httpx.post(
-            "https://api.openai.com/v1/chat/completions",
-            headers={"Authorization": f"Bearer {settings.openai_api_key}"},
-            json={
+        response = post_chat_completions(
+            settings.openai_api_key,
+            {
                 "model": model,
                 "messages": [{"role": "user", "content": content}],
                 "max_completion_tokens": 2000,
@@ -883,7 +885,7 @@ def call_product_vision(references: list[tuple[str, np.ndarray]], frames: list[t
             "payload": None,
         }
     try:
-        message = response.json()["choices"][0]["message"]["content"]
+        message = extract_openai_message_text(response.json()["choices"][0]["message"])
         payload = _parse_vision_json(message)
     except (KeyError, IndexError, TypeError, ValueError, json.JSONDecodeError):
         return {

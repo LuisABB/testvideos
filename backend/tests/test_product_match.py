@@ -602,19 +602,19 @@ def test_product_crop_returns_zoomed_region():
     assert crop.shape[1] >= 200
 
 
-def test_product_vision_model_defaults_to_gpt4o(monkeypatch):
+def test_product_vision_model_defaults_to_terra(monkeypatch):
     monkeypatch.delenv("MARCO_PRODUCT_VISION_MODEL", raising=False)
     monkeypatch.delenv("OPENAI_VISION_MODEL", raising=False)
     from app.config import get_settings
 
     get_settings.cache_clear()
-    assert product_vision_model() == "gpt-4o"
+    assert product_vision_model() == "gpt-6.1-terra"
     monkeypatch.setenv("OPENAI_VISION_MODEL", "gpt-4o-mini")
     get_settings.cache_clear()
     assert product_vision_model() == "gpt-4o-mini"
-    monkeypatch.setenv("MARCO_PRODUCT_VISION_MODEL", "gpt-4o")
+    monkeypatch.setenv("MARCO_PRODUCT_VISION_MODEL", "gpt-6.1-terra")
     get_settings.cache_clear()
-    assert product_vision_model() == "gpt-4o"
+    assert product_vision_model() == "gpt-6.1-terra"
     get_settings.cache_clear()
 
 

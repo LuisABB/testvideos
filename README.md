@@ -84,11 +84,14 @@ Al pulsar **Analizar**, Marco corre el motor técnico local (OpenCV, FFmpeg, OCR
 2. Pega un solo enlace de la ficha, por ejemplo `https://www.relojescurrenmexico.com.mx/producto/curren-8321-dorado/` o un enlace corto de TikTok Shop como `https://vt.tiktok.com/…`.
 3. Pulsa **Cargar fotos** (también se leen al salir del campo o al pegar). Quita con un clic las miniaturas que no correspondan. En TikTok Shop se leen la galería y las fotos de cada variante; el nombre de la variante aparece debajo de la miniatura.
 4. También puedes subir las fotos exactas de tu ficha de TikTok Shop, junto al enlace o en lugar de él. Aparecen en la misma cuadrícula, con casillas.
-5. Analiza. El informe muestra **Foto de referencia vs. Cuadro del video** con el segundo exacto. Cada cuadro se empareja con la variante del mismo color. Si subiste fotos, el informe indica que la comparación es contra esas fotos de la ficha.
+5. Opcional: pega **Prompt con el que se generó el video**. Queda guardado en el informe.
+6. Analiza. El informe muestra **Foto de referencia vs. Cuadro del video** con el segundo exacto. Cada cuadro se empareja con la variante del mismo color. Si subiste fotos, el informe indica que la comparación es contra esas fotos de la ficha.
+
+Después del informe, si hay `OPENAI_API_KEY`, Marco llama al modelo del prompt corregido con el informe, las fotos de la ficha, los cuadros de desajuste y el prompt original. El modelo se elige así: `MARCO_PROMPT_MODEL`, si no está `OPENAI_VISION_MODEL`, y si tampoco está, `gpt-6.1-terra`. Devuelve un **Análisis**, un **Prompt corregido** (máximo 4000 caracteres, sin `9:16` y sin etiquetas `@`) y, si pegaste el original, **Cambios vs. tu prompt**. Sin clave o si la llamada falla, se muestra el prompt de plantilla y un aviso. El prompt corregido no aprueba el video.
 
 La extracción se queda con la galería y las variantes de esa ficha. En TikTok Shop lee el JSON embebido de la página (`__MODERN_ROUTER_DATA__` o `__MODERN_SSR_DATA__`) y junta las fotos de galería con las de cada variante, sin repetir el mismo `uri`. Si ese JSON no se puede leer, usa la extracción genérica de la página. Descarta logotipos, banners, iconos, miniaturas de otros productos y duplicados jpg/webp o de tamaño.
 
-Para detectar un desajuste de diseño hace falta `OPENAI_API_KEY` en `.env`. La comparación usa `gpt-4o` por defecto (`MARCO_PRODUCT_VISION_MODEL` o, si no está, `OPENAI_VISION_MODEL`). El modelo revisa detalles finos de la variante emparejada: números e índices, anillo interior, logotipo, agujas, colores y, solo si aparecen, subesferas o ventana de fecha. Cada cuadro va con un recorte ampliado del producto. Sin clave, Marco no inventa una coincidencia: deja la comparación lado a lado y un aviso claro, y el riesgo visual no cambia. Con clave y un desajuste real, el hallazgo nombra la variante, el segundo y qué difiere, el informe deja de mostrar 100/100 y el prompt de **Cómo corregirlo** indica qué tramo cortar o cómo rehacer el producto para que coincida con la ficha.
+Para detectar un desajuste de diseño hace falta `OPENAI_API_KEY` en `.env`. La comparación usa `gpt-6.1-terra` por defecto (`MARCO_PRODUCT_VISION_MODEL` o, si no está, `OPENAI_VISION_MODEL`). El modelo revisa detalles finos de la variante emparejada: números e índices, anillo interior, logotipo, agujas, colores y, solo si aparecen, subesferas o ventana de fecha. Cada cuadro va con un recorte ampliado del producto. Sin clave, Marco no inventa una coincidencia: deja la comparación lado a lado y un aviso claro, y el riesgo visual no cambia. Con clave y un desajuste real, el hallazgo nombra la variante, el segundo y qué difiere, el informe deja de mostrar 100/100 y el prompt de **Cómo corregirlo** indica qué tramo cortar o cómo rehacer el producto para que coincida con la ficha.
 
 El laboratorio «2.1 exp» y la pestaña de fotos del reloj se quitaron de la aplicación. Los scripts offline de esa investigación siguen en `backend/scripts/` y no entran en el puntaje.
 
@@ -111,7 +114,7 @@ Para usar un modelo multimodal:
 3. En Ajustes, activa «Permitir enviar fotogramas». Hasta ese interruptor, no se sube nada aunque la clave exista.
 4. El informe dirá cuántos JPEG se enviaron. Son fotogramas sueltos con su segundo, no el video continuo.
 
-OpenAI cobra por tokens de imagen según el modelo de `OPENAI_VISION_MODEL`. La comparación con la ficha usa `MARCO_PRODUCT_VISION_MODEL` (`gpt-4o` si no defines otra cosa). Consulta el precio vigente antes de activarlo. Con el interruptor apagado el coste externo es cero.
+OpenAI cobra por tokens de imagen según el modelo de `OPENAI_VISION_MODEL`. La comparación con la ficha usa `MARCO_PRODUCT_VISION_MODEL` (`gpt-6.1-terra` si no defines otra cosa). El prompt corregido usa `MARCO_PROMPT_MODEL`, luego `OPENAI_VISION_MODEL`, y si no hay ninguna, `gpt-6.1-terra`. Consulta el precio vigente antes de activarlo. Con el interruptor apagado el coste externo es cero.
 
 Transcripción:
 
@@ -156,6 +159,7 @@ El script solo lee los videos. Escribe el inventario, las métricas, la matriz y
 - Silencio con FFmpeg. Un video sin voz no sube solo a riesgo alto.
 - Salto de color en el centro del encuadre, dentro del módulo visual.
 - Enlace opcional de la ficha: galería de fotos, comparación lado a lado y revisión de coincidencia del producto.
+- Prompt original opcional, análisis del informe con el modelo de visión y prompt corregido para regenerar el video.
 - Adaptadores reales para OpenAI visión y para transcripción, apagados hasta que se configuren.
 - Fichas de política con URL y fecha de consulta. Ninguna se marca cumplida.
 - Umbrales editables. Límite de tamaño y de duración.

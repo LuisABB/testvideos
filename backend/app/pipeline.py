@@ -112,6 +112,8 @@ def run_analysis(
     product_url: str | None = None,
     vision_fn=None,
     reference_origin: str = "url",
+    generation_prompt: str | None = None,
+    prompt_fn=None,
 ) -> dict:
     progress(0.08, "Leyendo fotogramas y midiendo movimiento")
     motion, _samples = analyze_video(str(video_path), settings)
@@ -365,7 +367,7 @@ def run_analysis(
             }
         )
     progress(0.97, "Cerrando el informe")
-    return build_report(
+    report = build_report(
         video,
         analysis_id,
         motion,
@@ -377,4 +379,15 @@ def run_analysis(
         settings,
         limitations,
         product=product,
+    )
+    progress(0.98, "Analizando el informe y el prompt")
+    from app.prompt_correccion import attach_prompt_correction, clip_original_prompt
+
+    report["prompt_entrada"] = clip_original_prompt(generation_prompt)
+    return attach_prompt_correction(
+        report,
+        original_prompt=report["prompt_entrada"],
+        evidence_dir=evidence_dir,
+        product_refs=product_refs,
+        call_fn=prompt_fn,
     )

@@ -76,10 +76,18 @@ def _public_analysis(row: dict | None) -> dict | None:
         return None
     report = row.get("report")
     summary = None
+    dirty = False
     if report and not report.get("prompt_mejora"):
         from app.prompt_mejora import attach_prompt
 
         report = attach_prompt(report)
+        dirty = True
+    if report and not report.get("prompt_correccion"):
+        from app.prompt_correccion import attach_prompt_correction
+
+        report = attach_prompt_correction(report, allow_model=False)
+        dirty = True
+    if dirty and report:
         row["report"] = report
         update_analysis(row["id"], report_json=json.dumps(report, ensure_ascii=False))
     if report:
@@ -294,6 +302,7 @@ def _execute(
     product_refs: list | None = None,
     product_url: str | None = None,
     reference_origin: str = "url",
+    generation_prompt: str | None = None,
 ) -> None:
     video = get_video(video_id)
     if not video:
@@ -317,6 +326,7 @@ def _execute(
             product_refs=product_refs,
             product_url=product_url,
             reference_origin=reference_origin,
+            generation_prompt=generation_prompt,
         )
         import json
 
@@ -442,11 +452,16 @@ async def analyze(video_id: str, request: Request) -> dict:
         if isinstance(payload, dict):
             body = payload
     product_refs, product_url, reference_origin = _product_refs_from_body(body)
+    generation_prompt = ""
+    if body:
+        from app.prompt_correccion import clip_original_prompt
+
+        generation_prompt = clip_original_prompt(str(body.get("generation_prompt") or body.get("prompt_entrada") or ""))
     analysis_id = _new_id()
     create_analysis(analysis_id, video_id)
     thread = threading.Thread(
         target=_execute,
-        args=(video_id, analysis_id, product_refs, product_url, reference_origin),
+        args=(video_id, analysis_id, product_refs, product_url, reference_origin, generation_prompt),
         daemon=True,
     )
     _jobs[analysis_id] = thread

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { request } from "../api";
 import PromptBox from "../components/PromptBox";
+import PromptCorrection from "../components/PromptCorrection";
 import Timeline from "../components/Timeline";
 import { formatTime, outcomeLabel, safetyVerdict } from "../lib/format";
 import {
@@ -220,6 +221,8 @@ export default function ReportPage() {
           <p>Cambio del riesgo estimado: {comparison.delta_risk}.</p>
         </section>
       )}
+
+      <PromptCorrection original={report.prompt_entrada} correction={report.prompt_correccion} />
 
       <details className="card tech-detail">
         <summary>Ver detalle técnico</summary>
