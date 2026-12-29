@@ -311,6 +311,8 @@ aside.card label + label { margin-top: 0.7rem; }
   background: #fff;
 }
 .compare-pair.mismatch { border-color: var(--alto); background: var(--alto-bg); }
+.judge-notes { grid-column: 1 / -1; }
+.judge-notes p { margin: 0.2rem 0; }
 .compare-pair figure { margin: 0; }
 .compare-pair img { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
 .compare-pair figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 0.3rem; }

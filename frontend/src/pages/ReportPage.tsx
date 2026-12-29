@@ -129,6 +129,30 @@ export default function ReportPage() {
                   <img src={pair.frame_url} alt="Cuadro del video" />
                   <figcaption>Cuadro del video · {formatTime(pair.t)}</figcaption>
                 </figure>
+                {(pair.judges?.length ?? 0) > 0 && (
+                  <div className="judge-notes">
+                    <p className="muted">
+                      {(pair.judges?.filter((judge) => judge.ran).length ?? 0) < 2
+                        ? "En este cuadro no corrieron los dos jueces."
+                        : pair.judges_agreed
+                          ? "Los jueces coinciden en este cuadro."
+                          : "Los jueces no coinciden en este cuadro."}
+                    </p>
+                    <ul className="list">
+                      {pair.judges?.map((judge) => (
+                        <li key={judge.id}>
+                          <strong>{judge.label}</strong>
+                          {": "}
+                          {!judge.ran
+                            ? (judge.detail || "No se ejecutó.")
+                            : judge.flagged
+                              ? (judge.reason || "Marcó un desajuste.")
+                              : "No marcó este cuadro."}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </article>
             ))}
           </div>

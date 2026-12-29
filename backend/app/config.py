@@ -37,6 +37,8 @@ class Settings:
     openai_api_key: str
     openai_vision_model: str
     product_vision_model: str
+    product_judge_primary: str
+    product_judge_secondary: str
     prompt_model: str
     anthropic_api_key: str
     claude_vision_model: str
@@ -63,19 +65,26 @@ def get_settings() -> Settings:
         app_token=os.environ.get("APP_TOKEN", "").strip(),
         ai_provider=os.environ.get("AI_PROVIDER", "none").strip().lower(),
         openai_api_key=os.environ.get("OPENAI_API_KEY", "").strip(),
-        openai_vision_model=os.environ.get("OPENAI_VISION_MODEL", "gpt-4o-mini").strip(),
+        openai_vision_model=os.environ.get("OPENAI_VISION_MODEL", "gpt-5.4").strip(),
         product_vision_model=(
-            os.environ.get("MARCO_PRODUCT_VISION_MODEL", "").strip()
+            os.environ.get("MARCO_PRODUCT_JUDGE_SECONDARY", "").strip()
+            or os.environ.get("MARCO_PRODUCT_VISION_MODEL", "").strip()
             or os.environ.get("OPENAI_VISION_MODEL", "").strip()
-            or "gpt-6.1-terra"
+            or "gpt-5.4"
+        ),
+        product_judge_primary=os.environ.get("MARCO_PRODUCT_JUDGE_PRIMARY", "").strip() or "claude-opus-5-6",
+        product_judge_secondary=(
+            os.environ.get("MARCO_PRODUCT_JUDGE_SECONDARY", "").strip()
+            or os.environ.get("MARCO_PRODUCT_VISION_MODEL", "").strip()
+            or "gpt-5.4"
         ),
         prompt_model=(
             os.environ.get("MARCO_PROMPT_MODEL", "").strip()
             or os.environ.get("OPENAI_VISION_MODEL", "").strip()
-            or "gpt-6.1-terra"
+            or "gpt-5.4"
         ),
         anthropic_api_key=os.environ.get("ANTHROPIC_API_KEY", "").strip(),
-        claude_vision_model=os.environ.get("CLAUDE_VISION_MODEL", "claude-sonnet-4-5").strip(),
+        claude_vision_model=os.environ.get("CLAUDE_VISION_MODEL", "claude-opus-5-6").strip(),
         whisper_provider=os.environ.get("WHISPER_PROVIDER", "none").strip().lower(),
         whisper_model=os.environ.get("WHISPER_MODEL", "small").strip(),
         openai_transcribe_model=os.environ.get("OPENAI_TRANSCRIBE_MODEL", "whisper-1").strip(),

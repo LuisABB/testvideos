@@ -24,45 +24,49 @@ MATCH_RISK_ALTO = 62.0
 MATCH_RISK_REVISAR = 35.0
 MAX_REFERENCE_SEND = 12
 MAX_FRAME_SEND = 12
-DEFAULT_PRODUCT_VISION_MODEL = "gpt-6.1-terra"
+DEFAULT_PRODUCT_VISION_MODEL = "gpt-5.4"
 
 
 def product_vision_model() -> str:
-    """Modelo de la comparación con la ficha. gpt-6.1-terra por defecto."""
-    dedicated = os.environ.get("MARCO_PRODUCT_VISION_MODEL", "").strip()
-    if dedicated:
-        return dedicated
-    shared = os.environ.get("OPENAI_VISION_MODEL", "").strip()
-    if shared:
-        return shared
-    settings = get_settings()
-    configured = (settings.product_vision_model or "").strip()
-    return configured or DEFAULT_PRODUCT_VISION_MODEL
+    """Segundo juez de la ficha. gpt-5.4 por defecto."""
+    from app.product_judges import judge_secondary_model
+
+    return judge_secondary_model()
 
 
 def product_vision_status() -> dict:
+    from app.product_judges import judge_primary_model, judge_secondary_model
+
     settings = get_settings()
-    model = product_vision_model()
-    if not settings.openai_api_key:
+    primary = judge_primary_model()
+    secondary = judge_secondary_model()
+    if not settings.openai_api_key and not settings.anthropic_api_key:
         return {
             "available": False,
             "provider": "none",
-            "model": model,
+            "model": secondary,
             "detail": (
-                "Falta OPENAI_API_KEY en el servidor. Se muestran las fotos de referencia "
-                "junto a los cuadros del video para revisarlas a ojo. "
-                "No se inventa una coincidencia ni un desajuste."
+                "Faltan ANTHROPIC_API_KEY y OPENAI_API_KEY. Se muestran las fotos de referencia "
+                "junto a los cuadros del video y sigue la revisión local de la esfera. "
+                "No se inventa una coincidencia de los jueces."
             ),
         }
+    missing = []
+    if not settings.anthropic_api_key:
+        missing.append(f"Falta ANTHROPIC_API_KEY: no corre el juez principal ({primary}).")
+    if not settings.openai_api_key:
+        missing.append(f"Falta OPENAI_API_KEY: no corre el segundo juez ({secondary}).")
+    detail = (
+        f"Doble juez: {primary} y {secondary}. Cada cuadro se compara con la foto de la misma variante. "
+        "Un cuadro se marca si cualquiera de los jueces, o la revisión local de la esfera, ve un desajuste."
+    )
+    if missing:
+        detail += " " + " ".join(missing)
     return {
         "available": True,
-        "provider": "openai",
-        "model": model,
-        "detail": (
-            f"La comparación del producto usa el modelo {model}. "
-            "Se envían fotos frontales de cada variante de la ficha y cuadros repartidos "
-            "en el tiempo, con un recorte del producto para leer la esfera."
-        ),
+        "provider": "dual",
+        "model": primary,
+        "detail": detail,
     }
 
 
@@ -811,96 +815,16 @@ def _image_part(encoded: str) -> dict:
 def call_product_vision(references: list[tuple[str, np.ndarray]], frames: list[tuple[float, np.ndarray]]) -> dict:
     status = product_vision_status()
     if not status["available"]:
-        return {"status": "unavailable", "detail": status["detail"], "payload": None}
-    settings = get_settings()
-    import httpx
+        return {"status": "unavailable", "detail": status["detail"], "payload": None, "judges": {}}
+    from app.product_judges import run_dual_judges
 
     selected_refs = select_references_for_vision(references) if references else []
-    content: list[dict] = [{"type": "text", "text": VISION_PROMPT}]
-    sent_refs = 0
-    for item in selected_refs:
-        ref_id, image = item[0], item[1]
-        encoded = _jpeg_b64(image)
-        if not encoded:
-            continue
-        content.append(
-            {
-                "type": "text",
-                "text": (
-                    f"Foto de referencia de la ficha ({ref_id}, índice {sent_refs}). "
-                    "Variante listada."
-                ),
-            }
-        )
-        content.append(_image_part(encoded))
-        sent_refs += 1
-    sent_frames = 0
-    for stamp, frame in frames[:MAX_FRAME_SEND]:
-        encoded = _jpeg_b64(frame)
-        if not encoded:
-            continue
-        content.append({"type": "text", "text": f"Cuadro del video en t={stamp:.2f}s."})
-        content.append(_image_part(encoded))
-        crop = product_region_crop(frame)
-        crop_encoded = _jpeg_b64(crop, quality=90)
-        if crop_encoded:
-            content.append(
-                {
-                    "type": "text",
-                    "text": (
-                        f"Recorte ampliado del producto en t={stamp:.2f}s. "
-                        "Úsalo para leer números, índices, anillo interior, logotipo y agujas."
-                    ),
-                }
-            )
-            content.append(_image_part(crop_encoded))
-        sent_frames += 1
-    if sent_refs == 0 or sent_frames == 0:
-        return {"status": "error", "detail": "No se pudieron preparar las fotos para comparar.", "payload": None}
-    model = product_vision_model()
-    from app.openai_chat import post_chat_completions
-    from app.providers.sequence_contract import extract_openai_message_text
-
-    try:
-        response = post_chat_completions(
-            settings.openai_api_key,
-            {
-                "model": model,
-                "messages": [{"role": "user", "content": content}],
-                "max_completion_tokens": 2000,
-                "response_format": {"type": "json_object"},
-            },
-            timeout=180,
-        )
-    except httpx.HTTPError:
-        return {
-            "status": "error",
-            "detail": "No se pudo contactar al modelo de visión. La comparación automática no se inventa.",
-            "payload": None,
-        }
-    if response.status_code >= 400:
-        return {
-            "status": "error",
-            "detail": f"El modelo respondió HTTP {response.status_code}. No se inventa un desajuste.",
-            "payload": None,
-        }
-    try:
-        message = extract_openai_message_text(response.json()["choices"][0]["message"])
-        payload = _parse_vision_json(message)
-    except (KeyError, IndexError, TypeError, ValueError, json.JSONDecodeError):
-        return {
-            "status": "error",
-            "detail": "El modelo no devolvió una comparación usable. No se inventa un desajuste.",
-            "payload": None,
-        }
-    return {
-        "status": "ok",
-        "detail": status["detail"] + f" Se enviaron {sent_refs} fotos de la ficha y {sent_frames} cuadros.",
-        "payload": payload,
-        "frames_sent": sent_frames,
-        "references_sent": sent_refs,
-        "model": model,
-    }
+    chosen_frames = frames[:MAX_FRAME_SEND]
+    if not selected_refs or not chosen_frames:
+        return {"status": "error", "detail": "No se pudieron preparar las fotos para comparar.", "payload": None, "judges": {}}
+    result = run_dual_judges(selected_refs, chosen_frames, pair_fn=closest_reference)
+    result["detail"] = status["detail"] + " " + (result.get("detail") or "")
+    return result
 
 
 def _finding_reason(item: dict) -> str:
@@ -1284,6 +1208,8 @@ def compare_product(
         [(stamp, frame) for stamp, frame, _score in chosen_frames],
     )
     comparison["vision"] = {"status": vision["status"], "detail": vision["detail"]}
+    if vision.get("judges"):
+        comparison["judges"] = vision["judges"]
     local_findings = findings_from_dial_spans(dial_spans, duration_s)
     if vision["status"] != "ok" or not vision.get("payload"):
         if local_findings:
@@ -1311,6 +1237,13 @@ def compare_product(
                     save_jpeg(side_by_side(frame_img, ref[1]), evidence_dir / pair_name, max_width=960)
                     evidence.append({"t": stamp, "url": f"/api/analyses/{analysis_id}/evidence/{pair_name}"})
                 finding["evidence"] = evidence
+            from app.product_judges import annotate_pair_judges
+
+            comparison["pairs"] = annotate_pair_judges(
+                comparison.get("pairs") or [],
+                findings,
+                vision.get("judges"),
+            )
             score, category = risk_from_findings(findings)
             detail = (
                 "Revisión local de la esfera: logotipo, números e índices contra la foto del mismo SKU. "
@@ -1392,7 +1325,9 @@ def compare_product(
             continue
         seen.add(key)
         unique_pairs.append(pair)
-    comparison["pairs"] = unique_pairs
+    from app.product_judges import annotate_pair_judges
+
+    comparison["pairs"] = annotate_pair_judges(unique_pairs, local_findings, vision.get("judges"))
     score, category = risk_from_findings(findings)
     notes = [vision["detail"]]
     if origin_note:

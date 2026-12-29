@@ -18,7 +18,7 @@ TARGET_PROMPT_CHARS = 3000
 MAX_ORIGINAL_PROMPT_CHARS = 8000
 MAX_SKU_IMAGES = 12
 MAX_EVIDENCE_IMAGES = 8
-DEFAULT_PROMPT_MODEL = "gpt-6.1-terra"
+DEFAULT_PROMPT_MODEL = "gpt-5.4"
 MAX_ATTEMPTS = 3
 
 NOTICE_NO_KEY = (
@@ -63,7 +63,7 @@ Si no hay prompt original, genera uno igual a partir del informe y de las fotos,
 
 
 def prompt_model() -> str:
-    """MARCO_PROMPT_MODEL, luego OPENAI_VISION_MODEL, luego gpt-6.1-terra."""
+    """MARCO_PROMPT_MODEL, luego OPENAI_VISION_MODEL, luego gpt-5.4."""
     dedicated = os.environ.get("MARCO_PROMPT_MODEL", "").strip()
     if dedicated:
         return dedicated

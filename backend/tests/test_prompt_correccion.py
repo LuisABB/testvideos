@@ -56,7 +56,7 @@ def _report(**overrides) -> dict:
 def _ok_payload(prompt: str, analisis: str = "La esfera se deformó porque el prompt no fijó el diseño.") -> dict:
     return {
         "status": "ok",
-        "model": "gpt-6.1-terra",
+        "model": "gpt-5.4",
         "payload": {
             "analisis": analisis,
             "prompt_corregido": prompt,
@@ -71,11 +71,11 @@ def test_prompt_model_resolution_order(monkeypatch):
     monkeypatch.delenv("MARCO_PROMPT_MODEL", raising=False)
     monkeypatch.delenv("OPENAI_VISION_MODEL", raising=False)
     get_settings.cache_clear()
-    assert prompt_model() == "gpt-6.1-terra"
+    assert prompt_model() == "gpt-5.4"
 
-    monkeypatch.setenv("OPENAI_VISION_MODEL", "gpt-6.1-terra")
+    monkeypatch.setenv("OPENAI_VISION_MODEL", "gpt-5.4")
     get_settings.cache_clear()
-    assert prompt_model() == "gpt-6.1-terra"
+    assert prompt_model() == "gpt-5.4"
 
     monkeypatch.setenv("OPENAI_VISION_MODEL", "otro-modelo")
     get_settings.cache_clear()
@@ -114,7 +114,7 @@ def test_chat_retries_without_temperature_and_swaps_max_tokens(monkeypatch):
     monkeypatch.setattr("app.openai_chat.httpx.post", fake_post)
     response = post_chat_completions(
         "sk-test",
-        {"model": "gpt-6.1-terra", "messages": [], "temperature": 0.2, "max_tokens": 800},
+        {"model": "gpt-5.4", "messages": [], "temperature": 0.2, "max_tokens": 800},
     )
     assert response.status_code == 200
     assert len(calls) >= 2

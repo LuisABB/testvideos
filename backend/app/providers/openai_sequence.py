@@ -127,7 +127,7 @@ class OpenAISequenceProvider:
                 # Modelos nuevos (p. ej. gpt-6.x): max_completion_tokens;
                 # temperature solo default (1) — no enviar el campo.
                 # 1600 truncaba el JSON a mitad de hallazgos (causa raíz de parse_error).
-                "max_completion_tokens": 4096,
+                "max_completion_tokens": 8000,
             },
             timeout=180,
         )
