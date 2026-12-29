@@ -24,7 +24,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 a { color: inherit; }
-button, input, select { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 img, video { max-width: 100%; }
 
 .shell { min-height: 100vh; }
@@ -251,12 +251,30 @@ table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 0.55rem 0.3rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .score { font-variant-numeric: tabular-nums; font-size: 1.8rem; font-family: Georgia, serif; margin: 0; }
 label { display: grid; gap: 0.25rem; font-size: 0.92rem; }
-input[type="number"], input[type="text"], input[type="url"], input[type="file"] {
+input[type="number"], input[type="text"], input[type="url"], input[type="file"], textarea {
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 0.45rem 0.6rem;
   background: #fff;
 }
+textarea { resize: vertical; min-height: 7rem; width: 100%; }
+.prompt-correction h3 { margin: 1rem 0 0.4rem; font-size: 1.05rem; }
+.prompt-correction .notice {
+  background: var(--revisar-bg);
+  color: var(--revisar);
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+}
+.original-prompt pre {
+  margin: 0.45rem 0 0;
+  white-space: pre-wrap;
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+  font-family: ui-monospace, "Cascadia Mono", "Liberation Mono", monospace;
+  font-size: 0.86rem;
+}
+.char-counter { margin: 0 0 0.45rem; font-variant-numeric: tabular-nums; }
 aside.card label + label { margin-top: 0.7rem; }
 .ref-picker { margin-top: 0.8rem; }
 .ref-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; align-items: start; }

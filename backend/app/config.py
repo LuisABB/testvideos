@@ -37,6 +37,7 @@ class Settings:
     openai_api_key: str
     openai_vision_model: str
     product_vision_model: str
+    prompt_model: str
     anthropic_api_key: str
     claude_vision_model: str
     whisper_provider: str
@@ -66,7 +67,12 @@ def get_settings() -> Settings:
         product_vision_model=(
             os.environ.get("MARCO_PRODUCT_VISION_MODEL", "").strip()
             or os.environ.get("OPENAI_VISION_MODEL", "").strip()
-            or "gpt-4o"
+            or "gpt-6.1-terra"
+        ),
+        prompt_model=(
+            os.environ.get("MARCO_PROMPT_MODEL", "").strip()
+            or os.environ.get("OPENAI_VISION_MODEL", "").strip()
+            or "gpt-6.1-terra"
         ),
         anthropic_api_key=os.environ.get("ANTHROPIC_API_KEY", "").strip(),
         claude_vision_model=os.environ.get("CLAUDE_VISION_MODEL", "claude-sonnet-4-5").strip(),

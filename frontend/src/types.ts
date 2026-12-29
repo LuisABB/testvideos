@@ -165,6 +165,20 @@ export interface ProductComparison {
   vision?: { status: string; detail: string };
 }
 
+export interface PromptCorrection {
+  status: string;
+  source: string;
+  notice?: string;
+  analisis?: string;
+  prompt_corregido?: string;
+  cambios?: string[];
+  sin_prompt_original?: boolean;
+  prompt_entrada?: string;
+  char_count?: number;
+  char_limit?: number;
+  model?: string | null;
+}
+
 export interface Report {
   analysis_id: string;
   video_id: string;
@@ -222,6 +236,8 @@ export interface Report {
   };
   findings: Finding[];
   prompt_mejora?: string;
+  prompt_entrada?: string;
+  prompt_correccion?: PromptCorrection;
   checklist: ChecklistItem[];
   comprobaciones_pendientes?: { id: string; estado: string; texto: string }[];
   policies: PolicyRule[];

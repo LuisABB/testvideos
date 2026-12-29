@@ -23,6 +23,7 @@ export default function VideoPage() {
   const [uploadPhotos, setUploadPhotos] = useState<ReferencePhoto[]>([]);
   const [loadingPhotos, setLoadingPhotos] = useState(false);
   const [uploadingPhotos, setUploadingPhotos] = useState(false);
+  const [generationPrompt, setGenerationPrompt] = useState("");
 
   useEffect(() => {
     if (!id) return;
@@ -137,6 +138,9 @@ export default function VideoPage() {
       if (uploadGallery && uploadSelected.length > 0) {
         body.upload_gallery_id = uploadGallery.gallery_id;
         body.upload_selected_ids = uploadSelected;
+      }
+      if (generationPrompt.trim()) {
+        body.generation_prompt = generationPrompt.trim();
       }
       if (Object.keys(body).length > 0) {
         init.headers = { "Content-Type": "application/json" };
@@ -259,6 +263,18 @@ export default function VideoPage() {
             </label>
             <p className="muted">
               Pega el enlace, sube las fotos de tu publicación en TikTok Shop, o usa ambas. Las fotos subidas se comparan igual que la galería.
+            </p>
+            <label>
+              Prompt con el que se generó el video (opcional)
+              <textarea
+                value={generationPrompt}
+                rows={6}
+                placeholder="Pega el prompt de Dreamina, Seedance u otra herramienta."
+                onChange={(event) => setGenerationPrompt(event.target.value)}
+              />
+            </label>
+            <p className="muted">
+              Si lo pegas, el informe lo guarda y lo usa para explicar las fallas y redactar un prompt corregido.
             </p>
             <div className="actions">
               <button type="button" className="secondary" disabled={loadingPhotos || !productUrl.trim()} onClick={() => void loadProductPhotos()}>

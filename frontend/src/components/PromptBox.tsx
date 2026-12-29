@@ -1,7 +1,15 @@
 import { useState } from "react";
 import { copyPrompt } from "../lib/copyPrompt";
 
-export default function PromptBox({ text }: { text: string }) {
+export default function PromptBox({
+  text,
+  title = "Prompt para rehacer el video",
+  copyLabel = "Copiar prompt",
+}: {
+  text: string;
+  title?: string;
+  copyLabel?: string;
+}) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
 
   async function onCopy() {
@@ -14,9 +22,9 @@ export default function PromptBox({ text }: { text: string }) {
   return (
     <div className="prompt-box">
       <div className="row">
-        <strong>Prompt para rehacer el video</strong>
+        <strong>{title}</strong>
         <button type="button" onClick={() => void onCopy()}>
-          {state === "copied" ? "Copiado" : "Copiar prompt"}
+          {state === "copied" ? "Copiado" : copyLabel}
         </button>
       </div>
       <pre>{text}</pre>

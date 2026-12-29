@@ -623,9 +623,28 @@ def to_markdown(report: dict) -> str:
     lines += ["", "## Limitaciones", ""]
     for item in report["limitations"]:
         lines.append(f"- {item}")
+    original = (report.get("prompt_entrada") or "").strip()
+    if original:
+        lines += ["", "## Prompt con el que se generó el video", "", original, ""]
     prompt = report.get("prompt_mejora")
     if prompt:
         lines += ["", "## Prompt para rehacer el video", "", prompt.rstrip(), ""]
+    correction = report.get("prompt_correccion") or {}
+    if correction:
+        lines += ["", "## Análisis del prompt y prompt corregido", ""]
+        if correction.get("notice"):
+            lines += [str(correction["notice"]), ""]
+        if correction.get("analisis"):
+            lines += ["### Análisis", "", str(correction["analisis"]), ""]
+        corrected = str(correction.get("prompt_corregido") or "").rstrip()
+        if corrected:
+            lines += ["### Prompt corregido", "", corrected, ""]
+        changes = correction.get("cambios") or []
+        if changes:
+            lines += ["### Cambios vs. tu prompt", ""]
+            for item in changes:
+                lines.append(f"- {item}")
+            lines.append("")
     lines.append("")
     return "\n".join(lines)
 
