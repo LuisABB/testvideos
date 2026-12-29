@@ -288,7 +288,13 @@ def remove_video(video_id: str) -> dict:
     return {"deleted": video_id}
 
 
-def _execute(video_id: str, analysis_id: str, product_refs: list | None = None, product_url: str | None = None) -> None:
+def _execute(
+    video_id: str,
+    analysis_id: str,
+    product_refs: list | None = None,
+    product_url: str | None = None,
+    reference_origin: str = "url",
+) -> None:
     video = get_video(video_id)
     if not video:
         update_analysis(analysis_id, status="error", error="El video ya no está.", progress=1, finished_at=now())
@@ -310,6 +316,7 @@ def _execute(video_id: str, analysis_id: str, product_refs: list | None = None, 
             progress,
             product_refs=product_refs,
             product_url=product_url,
+            reference_origin=reference_origin,
         )
         import json
 
@@ -347,6 +354,20 @@ def extract_product_photos(body: dict) -> dict:
         raise HTTPException(422, str(exc)) from exc
 
 
+@app.post("/api/product-uploads")
+async def upload_product_photos(files: list[UploadFile] = File(...)) -> dict:
+    from app.product_page import ProductPageError, cache_uploaded_photos
+
+    payloads: list[tuple[str, bytes]] = []
+    for item in files:
+        payload = await item.read()
+        payloads.append((item.filename or "foto.jpg", payload))
+    try:
+        return cache_uploaded_photos(payloads)
+    except ProductPageError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
 @app.get("/api/product-galleries/{gallery_id}/{name}")
 def product_gallery_file(gallery_id: str, name: str):
     from app.product_page import ProductPageError, gallery_dir
@@ -362,26 +383,49 @@ def product_gallery_file(gallery_id: str, name: str):
     return FileResponse(path)
 
 
-def _product_refs_from_body(body: dict | None) -> tuple[list | None, str | None]:
+def _product_refs_from_body(body: dict | None) -> tuple[list | None, str | None, str]:
     if not body:
-        return None, None
+        return None, None, "url"
     gallery_id = str(body.get("gallery_id") or "").strip()
+    upload_gallery_id = str(body.get("upload_gallery_id") or "").strip()
     product_url = str(body.get("product_url") or "").strip() or None
     selected = body.get("selected_ids")
     selected_ids = [str(item) for item in selected] if isinstance(selected, list) else None
-    if not gallery_id and not product_url:
-        return None, None
+    upload_selected = body.get("upload_selected_ids")
+    upload_selected_ids = [str(item) for item in upload_selected] if isinstance(upload_selected, list) else None
+    if not gallery_id and not product_url and not upload_gallery_id:
+        return None, None, "url"
     from app.product_page import ProductPageError, cache_gallery, selected_photo_paths
 
+    refs: list = []
+    used_url = False
+    used_upload = False
     try:
-        if not gallery_id:
-            gallery = cache_gallery(product_url or "")
-            gallery_id = gallery["gallery_id"]
-            product_url = gallery["product_url"]
-        refs = selected_photo_paths(gallery_id, selected_ids)
+        if gallery_id or product_url:
+            if not gallery_id:
+                gallery = cache_gallery(product_url or "")
+                gallery_id = gallery["gallery_id"]
+                product_url = gallery["product_url"]
+            url_selected = selected_ids
+            if url_selected is None or url_selected:
+                refs.extend(selected_photo_paths(gallery_id, url_selected))
+                used_url = True
+        if upload_gallery_id:
+            upload_ids = upload_selected_ids
+            if upload_ids is None or upload_ids:
+                refs.extend(selected_photo_paths(upload_gallery_id, upload_ids))
+                used_upload = True
     except ProductPageError as exc:
         raise HTTPException(422, str(exc)) from exc
-    return refs, product_url
+    if not refs:
+        raise HTTPException(422, "No quedó ninguna foto de referencia seleccionada.")
+    if used_url and used_upload:
+        origin = "mixed"
+    elif used_upload:
+        origin = "upload"
+    else:
+        origin = "url"
+    return refs, product_url, origin
 
 
 @app.post("/api/videos/{video_id}/analyze")
@@ -397,12 +441,12 @@ async def analyze(video_id: str, request: Request) -> dict:
             raise HTTPException(422, "El cuerpo del análisis no es JSON válido.") from exc
         if isinstance(payload, dict):
             body = payload
-    product_refs, product_url = _product_refs_from_body(body)
+    product_refs, product_url, reference_origin = _product_refs_from_body(body)
     analysis_id = _new_id()
     create_analysis(analysis_id, video_id)
     thread = threading.Thread(
         target=_execute,
-        args=(video_id, analysis_id, product_refs, product_url),
+        args=(video_id, analysis_id, product_refs, product_url, reference_origin),
         daemon=True,
     )
     _jobs[analysis_id] = thread

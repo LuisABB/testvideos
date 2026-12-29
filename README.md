@@ -76,14 +76,15 @@ Dos ejemplos etiquetados no bastan para entrenar ni para validar un predictor de
 
 ## Análisis
 
-Al pulsar **Analizar**, Marco corre el motor técnico local (OpenCV, FFmpeg, OCR). Si no pegas un enlace de producto, el riesgo global sale de ese motor y el flujo queda igual que antes. Si pegas **un** enlace de la ficha, Marco extrae las fotos de esa galería, deja marcar cuáles usar y compara cuadros repartidos a lo largo del video con una foto frontal de cada variante. Ningún score es una aprobación o una sanción de TikTok.
+Al pulsar **Analizar**, Marco corre el motor técnico local (OpenCV, FFmpeg, OCR). Si no pegas un enlace de producto ni subes fotos, el riesgo global sale de ese motor y el flujo queda igual que antes. Si pegas **un** enlace de la ficha, subes las fotos de tu publicación, o ambas, Marco deja marcar cuáles usar y compara cuadros repartidos a lo largo del video con la foto de la misma variante (color de caja y de esfera). Ningún score es una aprobación o una sanción de TikTok.
 
 ### Link del producto (opcional)
 
 1. Carga el video.
 2. Pega un solo enlace de la ficha, por ejemplo `https://www.relojescurrenmexico.com.mx/producto/curren-8321-dorado/`.
 3. Pulsa **Cargar fotos** (también se leen al salir del campo o al pegar). Quita con un clic las miniaturas que no correspondan.
-4. Analiza. El informe muestra **Foto de referencia vs. Cuadro del video** con el segundo exacto.
+4. También puedes subir las fotos exactas de tu ficha de TikTok Shop, junto al enlace o en lugar de él. Aparecen en la misma cuadrícula, con casillas.
+5. Analiza. El informe muestra **Foto de referencia vs. Cuadro del video** con el segundo exacto. Cada cuadro se empareja con la variante del mismo color. Si subiste fotos, el informe indica que la comparación es contra esas fotos de la ficha.
 
 La extracción se queda con la galería y las variantes de esa ficha. Descarta logotipos, banners, iconos, miniaturas de otros productos y duplicados jpg/webp o de tamaño.
 

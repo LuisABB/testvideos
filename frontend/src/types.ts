@@ -143,17 +143,22 @@ export interface UnifiedRecommendation {
 }
 
 export interface ProductComparisonPair {
+  reference_id?: string;
   reference_url: string;
   reference_label: string;
   frame_url: string;
   frame_label: string;
   t: number;
   mismatch?: boolean;
+  matching_reference_ids?: string[];
+  matching_reference_urls?: string[];
 }
 
 export interface ProductComparison {
   product_url?: string;
   caption?: string;
+  origin_note?: string;
+  reference_origin?: string;
   references?: { id: string; url: string; source_url?: string; label: string }[];
   frames?: { t: number; url: string; sharpness?: number; label: string }[];
   pairs?: ProductComparisonPair[];
@@ -284,6 +289,7 @@ export interface ReferencePhoto {
 export interface ProductGallery {
   gallery_id: string;
   product_url: string;
+  source?: string;
   photos: ReferencePhoto[];
 }
 

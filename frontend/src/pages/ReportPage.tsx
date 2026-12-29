@@ -105,6 +105,10 @@ export default function ReportPage() {
         <section className="card">
           <h2>Coincidencia con el producto</h2>
           <p className="muted">{report.modules.product.status_detail}</p>
+          {report.modules.product.comparison.origin_note
+            && !(report.modules.product.status_detail || "").includes(report.modules.product.comparison.origin_note) && (
+            <p>{report.modules.product.comparison.origin_note}</p>
+          )}
           <p>{report.modules.product.comparison.caption || "Foto de referencia vs. Cuadro del video"}</p>
           <div className="compare-list">
             {report.modules.product.comparison.pairs?.map((pair) => (
@@ -112,6 +116,13 @@ export default function ReportPage() {
                 <figure>
                   <img src={pair.reference_url} alt="Foto de referencia" />
                   <figcaption>Foto de referencia</figcaption>
+                  {(pair.matching_reference_urls?.length ?? 0) > 0 && (
+                    <div className="compare-extra">
+                      {pair.matching_reference_urls?.map((url) => (
+                        <img key={url} src={url} alt="Variante del grupo" />
+                      ))}
+                    </div>
+                  )}
                 </figure>
                 <figure>
                   <img src={pair.frame_url} alt="Cuadro del video" />

@@ -6,9 +6,11 @@ import numpy as np
 from app.config import default_thresholds
 from app.pipeline import run_analysis
 from app.product_match import (
+    apply_vision_pairings,
     closest_reference,
     compare_product,
     findings_from_payload,
+    pairing_candidates,
     pick_representative_frames,
     pick_sharp_frames,
     product_region_crop,
@@ -412,6 +414,171 @@ def test_pick_representative_frames_covers_middle_closeups():
     assert any(abs(stamp - 8.5) < 0.2 for stamp in stamps)
     assert min(stamps) <= 1.0
     assert max(stamps) >= 14.0
+
+
+def _variant_watch(case: tuple[int, int, int], dial: tuple[int, int, int], size: int = 240, studio: bool = True) -> np.ndarray:
+    background = 250 if studio else (70, 78, 92)
+    image = np.full((size, size, 3), background, dtype=np.uint8)
+    radius = 0.34 if studio else 0.30
+    cv2.circle(image, (size // 2, size // 2), int(size * radius), case, -1)
+    cv2.circle(image, (size // 2, size // 2), int(size * 0.24), dial, -1)
+    return image
+
+
+def _video_variant(case: tuple[int, int, int], dial: tuple[int, int, int], size: int = 240) -> np.ndarray:
+    image = np.full((size, size, 3), (36, 42, 55), dtype=np.uint8)
+    cv2.rectangle(image, (40, 150), (200, 230), (90, 120, 160), -1)
+    cv2.circle(image, (size // 2, size // 2 - 10), int(size * 0.28), case, -1)
+    cv2.circle(image, (size // 2, size // 2 - 10), int(size * 0.20), dial, -1)
+    return image
+
+
+CURREN_VARIANTS = {
+    "gold_white": ((20, 180, 220), (230, 230, 235)),
+    "blue": ((180, 80, 20), (40, 40, 90)),
+    "black": ((25, 25, 25), (20, 20, 20)),
+    "silver_white": ((190, 190, 195), (235, 235, 240)),
+    "silver_black": ((80, 80, 90), (25, 25, 25)),
+}
+
+
+def test_pairing_matches_each_curren_variant_not_the_same_front_photo():
+    refs = []
+    for name, (case, dial) in CURREN_VARIANTS.items():
+        # La plata/blanco es la foto de estudio más frontal; el resto son de estilo de vida.
+        studio = name == "silver_white"
+        refs.append((name, _variant_watch(case, dial, studio=studio), f"/{name}.jpg"))
+    paired = []
+    for name, (case, dial) in CURREN_VARIANTS.items():
+        chosen = closest_reference(_video_variant(case, dial), refs)
+        assert chosen is not None
+        paired.append(chosen[0])
+        assert chosen[0] == name
+    assert len(set(paired)) == len(CURREN_VARIANTS)
+
+
+def test_front_bonus_only_breaks_ties_between_similar_colors():
+    gold = _variant_watch((20, 180, 220), (230, 230, 235), studio=False)
+    silver_front = _variant_watch((190, 190, 195), (235, 235, 240), studio=True)
+    frame = _video_variant((20, 180, 220), (230, 230, 235))
+    chosen = closest_reference(
+        frame,
+        [("gold", gold, "/gold.jpg"), ("silver", silver_front, "/silver.jpg")],
+    )
+    assert chosen is not None
+    assert chosen[0] == "gold"
+
+
+def test_group_frame_pairs_with_group_photo():
+    group = _group_shot()
+    refs = [
+        ("gold", _variant_watch((20, 180, 220), (230, 230, 235)), "/gold.jpg", "https://cdn.example/moond3.jpg"),
+        ("silver", _variant_watch((190, 190, 195), (235, 235, 240)), "/silver.jpg", "https://cdn.example/moonp.jpg"),
+        ("group", group, "/group.jpg", "https://cdn.example/portada321.png"),
+    ]
+    frame = group.copy()
+    frame[:] = np.clip(frame.astype(np.int16) - 8, 0, 255).astype(np.uint8)
+    chosen = closest_reference(frame, refs)
+    assert chosen is not None
+    assert chosen[0] == "group"
+
+
+def test_vision_pairings_override_fallback_when_ids_are_known(tmp_path: Path):
+    gold = _save(tmp_path / "gold.jpg", _variant_watch((20, 180, 220), (230, 230, 235)))
+    silver = _save(tmp_path / "silver.jpg", _variant_watch((190, 190, 195), (235, 235, 240)))
+    frames = {
+        1.0: _video_variant((20, 180, 220), (230, 230, 235)),
+        2.0: _video_variant((190, 190, 195), (235, 235, 240)),
+    }
+
+    def fake_vision(_refs, sent_frames):
+        pairings = []
+        for stamp, _frame in sent_frames:
+            pairings.append(
+                {
+                    "timestamp_s": stamp,
+                    "reference_id": "gold" if stamp < 1.5 else "silver",
+                    "variant": "oro esfera blanca" if stamp < 1.5 else "plata esfera blanca",
+                    "group_shot": False,
+                }
+            )
+        return {
+            "status": "ok",
+            "detail": "visión simulada",
+            "payload": {"match": True, "severity": "none", "mismatches": [], "pairings": pairings, "notes": "ok"},
+        }
+
+    product = compare_product(
+        [("gold", gold, "https://cdn.example/moond3.jpg"), ("silver", silver, "https://cdn.example/moonp.jpg")],
+        frames,
+        tmp_path / "evidence",
+        "pair-vision",
+        3.0,
+        "https://tienda.example/producto/modelo/",
+        vision_fn=fake_vision,
+    )
+    pairs = {round(item["t"], 1): item["reference_id"] for item in product["comparison"]["pairs"]}
+    assert pairs[1.0] == "gold"
+    assert pairs[2.0] == "silver"
+
+
+def test_uploaded_photos_are_noted_in_the_report(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "")
+    from app.config import get_settings
+
+    get_settings.cache_clear()
+    ref = _save(tmp_path / "subida.jpg", _variant_watch((190, 190, 195), (235, 235, 240)))
+    product = compare_product(
+        [("up01", ref, "upload://ficha.jpg")],
+        {0.5: _video_variant((190, 190, 195), (235, 235, 240))},
+        tmp_path / "evidence-up",
+        "analisis-up",
+        2.0,
+        "",
+        reference_origin="upload",
+    )
+    assert "fotos de la ficha que subiste" in product["detail"]
+    assert product["comparison"]["origin_note"]
+    assert product["comparison"]["pairs"]
+    get_settings.cache_clear()
+
+
+def test_pairing_candidates_keep_lifestyle_variant_and_drop_clasp():
+    refs = [
+        ("gold", _variant_watch((20, 180, 220), (230, 230, 235), studio=False), "/gold.jpg"),
+        ("clasp", _clasp_photo(), "/clasp.jpg"),
+        ("spec", _spec_card(), "/spec.jpg"),
+        ("silver", _variant_watch((190, 190, 195), (235, 235, 240), studio=True), "/silver.jpg"),
+        ("group", _group_shot(), "/group.jpg"),
+    ]
+    ids = {item[0] for item in pairing_candidates(refs)}
+    assert "gold" in ids
+    assert "silver" in ids
+    assert "group" in ids
+    assert "clasp" not in ids
+    assert "spec" not in ids
+
+
+def test_apply_vision_pairings_ignores_unknown_ids():
+    refs = [("gold", _variant_watch((20, 180, 220), (230, 230, 235)), "/gold.jpg")]
+    pairs = [
+        {
+            "reference_id": "gold",
+            "reference_url": "/gold.jpg",
+            "reference_label": "Foto de referencia",
+            "frame_url": "/frame.jpg",
+            "frame_label": "Cuadro del video",
+            "t": 1.0,
+        }
+    ]
+    updated = apply_vision_pairings(
+        pairs,
+        {"pairings": [{"timestamp_s": 1.0, "reference_id": "no-existe"}]},
+        refs,
+        refs,
+        {1.0: _video_variant((20, 180, 220), (230, 230, 235))},
+    )
+    assert updated[0]["reference_id"] == "gold"
 
 
 def test_pairing_prefers_front_photo_over_clasp():

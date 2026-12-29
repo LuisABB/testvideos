@@ -111,6 +111,7 @@ def run_analysis(
     product_refs: list | None = None,
     product_url: str | None = None,
     vision_fn=None,
+    reference_origin: str = "url",
 ) -> dict:
     progress(0.08, "Leyendo fotogramas y midiendo movimiento")
     motion, _samples = analyze_video(str(video_path), settings)
@@ -338,6 +339,7 @@ def run_analysis(
             motion["duration_s"],
             product_url or "",
             vision_fn=vision_fn,
+            reference_origin=reference_origin,
         )
         limitations.append(product["detail"])
         policies = relate(
