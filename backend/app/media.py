@@ -132,7 +132,7 @@ def load_thumbnails(dest: Path) -> list[dict]:
     return json.loads(meta.read_text(encoding="utf-8"))
 
 
-def grab_frames(path: Path, times: list[float]) -> dict[float, np.ndarray]:
+def grab_frames(path: Path, times: list[float], progress=None) -> dict[float, np.ndarray]:
     """Un solo recorrido del archivo. Evita saltos imprecisos del códec."""
     if not times:
         return {}
@@ -142,6 +142,7 @@ def grab_frames(path: Path, times: list[float]) -> dict[float, np.ndarray]:
     found: dict[float, np.ndarray] = {}
     index = 0
     cursor = 0
+    total = max(1, len(wanted))
     while cursor < len(wanted):
         ok, frame = capture.read()
         if not ok:
@@ -151,6 +152,8 @@ def grab_frames(path: Path, times: list[float]) -> dict[float, np.ndarray]:
         while cursor < len(wanted) and wanted[cursor] <= timestamp + 0.5 / fps:
             found[wanted[cursor]] = frame.copy()
             cursor += 1
+            if progress and (cursor == 1 or cursor == total or cursor % 12 == 0):
+                progress(cursor / total, f"Leyendo fotogramas ({cursor}/{total})")
     capture.release()
     return found
 

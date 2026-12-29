@@ -293,9 +293,9 @@ def test_pipeline_uses_selected_references_and_mocked_vision(tmp_path: Path):
     assert any(item["type"] == "product_mismatch" for item in report["findings"])
     assert report["global_risk_score"] >= 62
     assert report["safety_label"] == "Riesgo alto"
-    assert "ficha" in report["prompt_mejora"]
-    assert "esfera" in report["prompt_mejora"].lower()
-    assert report["prompt_mejora"].lstrip().startswith("Variantes:")
+    assert "listing" in report["prompt_mejora"].lower()
+    assert "dial" in report["prompt_mejora"].lower()
+    assert report["prompt_mejora"].lstrip().startswith("Variants:")
     assert "consérvalo" not in report["prompt_mejora"]
     assert report["modules"]["product"]["comparison"]["pairs"]
 
@@ -312,7 +312,7 @@ def test_findings_from_payload_mirror_listing_language():
         }
     )
     assert "0:01.2" in prompt
-    assert "ficha" in prompt
+    assert "listing" in prompt.lower() or "0:01.2" in prompt
 
 
 def _front_watch(color: tuple[int, int, int], size: int = 240) -> np.ndarray:

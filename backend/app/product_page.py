@@ -757,7 +757,7 @@ def selected_photo_paths(gallery_id: str, selected_ids: list[str] | None) -> lis
         original = folder / f"{item['id']}.bin"
         path = preview if preview.is_file() else original
         if path.is_file():
-            chosen.append((item["id"], path, item["source_url"]))
+            chosen.append((item["id"], path, item["source_url"], str(item.get("label") or "")))
     if not chosen:
         raise ProductPageError("No quedó ninguna foto de referencia seleccionada.")
     return chosen

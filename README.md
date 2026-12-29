@@ -92,7 +92,7 @@ Si pegas un enlace, subes fotos de tu publicación, o ambas, Marco compara el pr
 8. El doble juez corre en paralelo: `claude-opus-5-6` como juez principal y `gpt-5.4` como segunda opinión. Cada cuadro se manda con la foto de la misma variante. El juez revisa letra por letra el logotipo (por ejemplo que se lea CURREN y no CUKREN), la orientación del logotipo en la esfera, la forma de los números, los índices, las agujas y el bisel.
 9. Un cuadro queda marcado si lo marca la revisión local, el juez principal o el segundo juez. El informe dice qué juez lo marcó, su razón y si coincidieron.
 10. El riesgo de producto pone piso al riesgo global cuando hay un desajuste de diseño. El informe muestra el lado a lado, los problemas, la plantilla de corrección y, debajo, el análisis del prompt.
-11. Si hay `OPENAI_API_KEY`, el prompt corregido se pide con el informe, las fotos, los cuadros marcados y el prompt original. Dreamina y Seedance no editan un video ya hecho: el texto es un prompt completo, escrito desde cero, para todo el video. Empieza por **Variantes:**, con el diseño correcto de cada color. Después van la escena, la secuencia de tomas con tiempos, los requisitos y el estilo. No dice qué tramo conservar ni qué tramo cortar. Otras reglas: menos de 4000 caracteres, sin `9:16` y sin etiquetas `@`. Si la respuesta trae lenguaje de edición o no empieza por las variantes, Marco la rechaza o la repara. Si falta la clave o la llamada falla, se muestra la plantilla, con la misma estructura, y un aviso. En las notas del informe, los defectos van como «En el video: …» y el diseño correcto como «En la ficha: …».
+11. Si hay `OPENAI_API_KEY`, el prompt corregido se pide con el informe, las fotos, los cuadros marcados y el prompt original. Ese paso no depende de `AI_PROVIDER` ni del interruptor «Permitir enviar fotogramas»: esos controles son del módulo de video. Dreamina y Seedance no editan un video ya hecho: el texto es un prompt completo, escrito desde cero, para todo el video. Va **en inglés a propósito**, porque esas herramientas siguen mejor un prompt en inglés. El resto del informe sigue en español: el análisis, «Cambios vs. tu prompt», los avisos y las etiquetas. El prompt empieza por **Variants:**, con todas las variantes de la ficha y del video, cada una con caja, correa, esfera, logotipo, números e índices concretos. Después van Scene, Shot sequence con tiempos, Requirements y Style. No dice qué tramo conservar ni qué tramo cortar. Otras reglas: menos de 4000 caracteres, sin `9:16` y sin etiquetas `@`. Si la respuesta trae lenguaje de edición, no empieza por Variants, o sale mayormente en español, Marco la rechaza o la repara. Si falta la clave o la llamada falla, se muestra la plantilla, con la misma estructura, y un aviso con la causa exacta (clave ausente, HTTP, timeout o JSON ilegible). En las notas del prompt, un instante se escribe «at 0:01.9» y los hallazgos seguidos de la misma variante se juntan.
 
 Si falta una clave o un juez falla, el otro juez y la revisión local siguen. El informe muestra un aviso en español. Sin ninguna clave, no se inventa el dictamen de los jueces.
 
@@ -146,7 +146,7 @@ Por defecto:
 
 - Juez principal de la ficha: `MARCO_PRODUCT_JUDGE_PRIMARY=claude-opus-5-6`
 - Segundo juez: `MARCO_PRODUCT_JUDGE_SECONDARY=gpt-5.4`
-- Prompt corregido: `MARCO_PROMPT_MODEL=gpt-5.4`
+- Prompt corregido: `MARCO_PROMPT_MODEL=gpt-5.4`. Si no está definido, Marco usa `gpt-5.4` y no hereda `OPENAI_VISION_MODEL`.
 - Módulo de video con `AI_PROVIDER=both`: `OPENAI_VISION_MODEL=gpt-5.4` y `CLAUDE_VISION_MODEL=claude-opus-5-6`
 
 Un valor explícito en `.env` pisa el valor por defecto.
@@ -202,7 +202,7 @@ No hay identificador de música. El informe lo dice y no inventa una pista.
 - **La API rechaza `temperature` o `max_tokens`.** Marco reintenta sin `temperature` o cambia `max_tokens` por `max_completion_tokens`.
 - **TikTok Shop no entrega las fotos.** Pega el enlace otra vez o sube las fotos de tu ficha. Sin fotos no hay comparación de producto.
 - **Tesseract no está.** Ejecuta `scripts/install_tesseract_local.sh` o instala `tesseract-ocr` con español e inglés.
-- **El prompt corregido sale de plantilla.** Falta `OPENAI_API_KEY` o la llamada falló. El aviso del informe lo dice.
+- **El prompt corregido sale de plantilla.** Falta `OPENAI_API_KEY` o la llamada falló. El aviso del informe dice la causa exacta: clave ausente, timeout, HTTP del modelo o JSON ilegible. El interruptor de Ajustes y `AI_PROVIDER` no apagan este paso.
 
 ## Carpetas TRUE y FALSE
 
@@ -239,7 +239,7 @@ El script solo lee los videos. Escribe el inventario, las métricas, la matriz y
 - Silencio con FFmpeg. Un video sin voz no sube solo a riesgo alto.
 - Salto de color en el centro del encuadre, dentro del módulo visual.
 - Enlace opcional de la ficha: galería de TikTok Shop, comparación lado a lado, revisión local de la esfera y doble juez.
-- Prompt original opcional, análisis del informe y prompt corregido para regenerar el video.
+- Prompt original opcional, análisis del informe y prompt corregido en inglés para regenerar el video.
 - Adaptadores reales para OpenAI visión y para transcripción, apagados hasta que se configuren.
 - Fichas de política con URL y fecha de consulta. Ninguna se marca cumplida.
 - Umbrales editables. Límite de tamaño y de duración.

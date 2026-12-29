@@ -993,6 +993,7 @@ def inspect_frames_against_skus(
     frames: dict[float, np.ndarray],
     references: list[tuple],
     pair_fn,
+    progress=None,
 ) -> dict:
     """Recorre los cuadros, empareja cada esfera legible con su SKU y marca desajustes."""
     profiles: dict[str, dict] = {}
@@ -1009,7 +1010,10 @@ def inspect_frames_against_skus(
     observations = []
     stamps = sorted(frames)
     previous_gray = None
-    for stamp in stamps:
+    total = max(1, len(stamps))
+    for index, stamp in enumerate(stamps, start=1):
+        if progress and (index == 1 or index == total or index % 8 == 0):
+            progress(index / total, f"Revisando la esfera contra la ficha ({index}/{total})")
         frame = frames[stamp]
         if frame is None or frame.size == 0:
             continue
