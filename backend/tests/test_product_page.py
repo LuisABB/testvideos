@@ -2,10 +2,15 @@ from pathlib import Path
 
 import pytest
 
+import cv2
+import numpy as np
+
 from app.product_page import (
     ProductPageError,
+    cache_uploaded_photos,
     extract_product_images,
     fetch_html,
+    selected_photo_paths,
     validate_product_url,
 )
 
@@ -69,6 +74,45 @@ def test_fetch_error_is_clean(monkeypatch):
     monkeypatch.setattr("app.product_page._host_is_public", lambda host: True)
     with pytest.raises(ProductPageError, match="No se pudo abrir"):
         fetch_html("https://tienda.example/producto/modelo/")
+
+
+def _png_bytes(color: tuple[int, int, int]) -> bytes:
+    image = np.zeros((80, 80, 3), dtype=np.uint8)
+    image[:] = color
+    ok, encoded = cv2.imencode(".png", image)
+    assert ok
+    return encoded.tobytes()
+
+
+def test_uploaded_photos_are_cached_like_a_gallery(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv("DATA_DIR", str(tmp_path / "data"))
+    from app.config import get_settings
+
+    get_settings.cache_clear()
+    gallery = cache_uploaded_photos([("oro.png", _png_bytes((20, 180, 220))), ("plata.png", _png_bytes((190, 190, 195)))])
+    assert gallery["source"] == "upload"
+    assert [item["id"] for item in gallery["photos"]] == ["up01", "up02"]
+    paths = selected_photo_paths(gallery["gallery_id"], ["up02"])
+    assert len(paths) == 1
+    assert paths[0][0] == "up02"
+    get_settings.cache_clear()
+
+
+def test_upload_endpoint_and_analyze_accept_listing_photos(client, tmp_path: Path):
+    first = client.post(
+        "/api/product-uploads",
+        files=[
+            ("files", ("oro.png", _png_bytes((20, 180, 220)), "image/png")),
+            ("files", ("plata.png", _png_bytes((190, 190, 195)), "image/png")),
+        ],
+    )
+    assert first.status_code == 200, first.text
+    gallery = first.json()
+    assert gallery["photos"]
+    preview = client.get(gallery["photos"][0]["preview_url"])
+    assert preview.status_code == 200
+    empty = client.post("/api/product-uploads", files=[("files", ("nota.txt", b"no soy foto", "text/plain"))])
+    assert empty.status_code == 422
 
 
 def test_product_photos_endpoint_handles_fetch_errors(client, monkeypatch):

@@ -422,6 +422,57 @@ def load_gallery(gallery_id: str) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def cache_uploaded_photos(files: list[tuple[str, bytes]]) -> dict:
+    """Guarda fotos que el usuario sube de su ficha. Quedan como galería local."""
+    if not files:
+        raise ProductPageError("Sube al menos una foto de la ficha.")
+    if len(files) > MAX_PHOTOS:
+        raise ProductPageError(f"Puedes subir hasta {MAX_PHOTOS} fotos de la ficha.")
+    gallery_id = hashlib.sha256(os_urandom_id()).hexdigest()[:16]
+    folder = gallery_dir(gallery_id)
+    folder.mkdir(parents=True, exist_ok=True)
+    photos = []
+    for index, (filename, payload) in enumerate(files, start=1):
+        if not payload:
+            continue
+        if len(payload) > MAX_IMAGE_BYTES:
+            raise ProductPageError("Una foto supera el tamaño permitido.")
+        if _decode_image(payload) is None:
+            raise ProductPageError("Uno de los archivos no es una imagen legible.")
+        photo_id = f"up{index:02d}"
+        original = folder / f"{photo_id}.bin"
+        preview = folder / f"{photo_id}.jpg"
+        original.write_bytes(payload)
+        width, height = _save_preview(payload, preview)
+        safe_name = Path(filename or f"{photo_id}.jpg").name
+        photos.append(
+            {
+                "id": photo_id,
+                "source_url": f"upload://{safe_name}",
+                "preview_url": f"/api/product-galleries/{gallery_id}/{photo_id}.jpg",
+                "width": width,
+                "height": height,
+                "selected": True,
+            }
+        )
+    if not photos:
+        raise ProductPageError("No se pudo leer ninguna foto subida.")
+    meta = {
+        "gallery_id": gallery_id,
+        "product_url": "",
+        "source": "upload",
+        "photos": photos,
+    }
+    (folder / "gallery.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    return meta
+
+
+def os_urandom_id() -> bytes:
+    import uuid
+
+    return uuid.uuid4().bytes
+
+
 def selected_photo_paths(gallery_id: str, selected_ids: list[str] | None) -> list[tuple[str, Path, str]]:
     meta = load_gallery(gallery_id)
     wanted = set(selected_ids or [item["id"] for item in meta["photos"]])

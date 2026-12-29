@@ -244,24 +244,248 @@ def _pair_image(item: tuple) -> np.ndarray:
     return item[1]
 
 
-def closest_reference(frame: np.ndarray, references: list[tuple]) -> tuple | None:
-    """Elige la foto frontal de la ficha más parecida. Evita broches y fichas."""
+def _ref_source(item: tuple) -> str:
+    if len(item) > 3 and isinstance(item[3], str) and item[3]:
+        return item[3]
+    for part in item[2:]:
+        if isinstance(part, str) and part.startswith(("http://", "https://", "upload://")):
+            return part
+    if len(item) > 2 and isinstance(item[2], str) and not str(item[2]).startswith("/"):
+        return item[2]
+    return ""
+
+
+def _hist_correl(left: np.ndarray | None, right: np.ndarray | None) -> float:
+    if left is None or right is None:
+        return 0.0
+    value = float(cv2.compareHist(left, right, cv2.HISTCMP_CORREL))
+    if np.isnan(value):
+        return 0.0
+    return value
+
+
+def _hsv3_hist(image: np.ndarray, mask: np.ndarray | None = None) -> np.ndarray:
+    hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
+    hist = cv2.calcHist([hsv], [0, 1, 2], mask, [18, 8, 8], [0, 180, 0, 256, 0, 256])
+    cv2.normalize(hist, hist)
+    return hist
+
+
+def _lab_mean(image: np.ndarray, mask: np.ndarray | None = None) -> np.ndarray:
+    lab = cv2.cvtColor(image, cv2.COLOR_BGR2LAB).astype(np.float32)
+    if mask is None:
+        return lab.reshape(-1, 3).mean(axis=0)
+    selected = mask > 0
+    if not np.any(selected):
+        return lab.reshape(-1, 3).mean(axis=0)
+    return lab[selected].mean(axis=0)
+
+
+def _lab_similarity(left: np.ndarray, right: np.ndarray) -> float:
+    distance = float(np.linalg.norm(left.astype(np.float32) - right.astype(np.float32)))
+    return max(0.0, 1.0 - distance / 80.0)
+
+
+def _watch_center(image: np.ndarray) -> tuple[int, int, int]:
+    height, width = image.shape[:2]
+    circles = detect_dials(image)
+    if circles:
+        return circles[0]
+    return width // 2, height // 2, max(8, int(min(height, width) * 0.28))
+
+
+def _dial_and_case_masks(image: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    height, width = image.shape[:2]
+    x, y, radius = _watch_center(image)
+    dial = np.zeros((height, width), dtype=np.uint8)
+    case = np.zeros((height, width), dtype=np.uint8)
+    cv2.circle(dial, (x, y), max(4, int(radius * 0.70)), 255, -1)
+    cv2.circle(case, (x, y), max(6, int(radius * 1.22)), 255, -1)
+    cv2.circle(case, (x, y), max(4, int(radius * 0.88)), 0, -1)
+    return dial, case
+
+
+def _edge_orientation_ratio(image: np.ndarray) -> float:
+    gray = _gray(image)
+    vertical = float(np.mean(np.abs(cv2.Sobel(gray, cv2.CV_32F, 0, 1, ksize=3))))
+    horizontal = float(np.mean(np.abs(cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3))))
+    return vertical / max(horizontal, 1e-6)
+
+
+def _circular_blobs(image: np.ndarray) -> list[tuple[int, int, int]]:
+    """Manchas redondas tipo esfera. Sirve para portadas con varios relojes chicos."""
+    if image is None or image.size == 0:
+        return []
+    hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
+    white = (hsv[:, :, 1] < 40) & (hsv[:, :, 2] > 200)
+    mask = ((~white).astype(np.uint8)) * 255
+    mask = cv2.medianBlur(mask, 5)
+    contours, _unused = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    side = float(min(image.shape[:2]))
+    found: list[tuple[int, int, int]] = []
+    for contour in contours:
+        area = float(cv2.contourArea(contour))
+        if area < (side * 0.05) ** 2:
+            continue
+        (x, y), radius = cv2.minEnclosingCircle(contour)
+        if radius < side * 0.045:
+            continue
+        circularity = area / max(np.pi * radius * radius, 1.0)
+        if circularity < 0.55:
+            continue
+        found.append((int(round(x)), int(round(y)), int(round(radius))))
+    found.sort(key=lambda item: item[2], reverse=True)
+    return found
+
+
+def is_spec_card(image: np.ndarray) -> bool:
+    if image is None or image.size == 0:
+        return False
+    return _white_ratio(image) > 0.55 and _textiness(image) > 0.085 and _border_white_ratio(image) > 0.5
+
+
+def is_clasp_photo(image: np.ndarray) -> bool:
+    if image is None or image.size == 0:
+        return False
+    if is_spec_card(image):
+        return False
+    if front_shot_score(image) >= 0.4:
+        return False
+    return _edge_orientation_ratio(image) >= 2.4 and _white_ratio(image) < 0.35
+
+
+def is_group_shot(image: np.ndarray, source_url: str = "") -> bool:
+    """Plano con varios relojes o foto de portada / todas las variantes."""
+    source = (source_url or "").lower()
+    if source:
+        key = variant_key(source) if source.startswith(("http://", "https://")) else ""
+        stem = Path(urlparse(source).path).stem.lower() if "://" in source else Path(source).stem.lower()
+        if key == "portada" or any(token in stem for token in ("portada", "grupo", "group", "variantes", "all-variant", "all_variant")):
+            return True
+    if image is None or image.size == 0:
+        return False
+    if is_spec_card(image) or is_clasp_photo(image):
+        return False
+    blobs = _circular_blobs(image)
+    if len(blobs) >= 3:
+        radii = [item[2] for item in blobs]
+        if max(radii) <= 1.85 * max(min(radii), 1):
+            return True
+    circles = detect_dials(image)
+    if len(circles) >= 3:
+        radii = [item[2] for item in circles[:5]]
+        if max(radii) <= 1.7 * max(min(radii), 1) and _edge_orientation_ratio(image) < 2.0:
+            return True
+    return False
+
+
+def is_spec_or_clasp(image: np.ndarray) -> bool:
+    """Broches, fichas de texto y fotos sin esfera visible."""
+    if image is None or image.size == 0:
+        return True
+    if is_group_shot(image):
+        return False
+    if is_spec_card(image) or is_clasp_photo(image):
+        return True
+    if detect_dials(image) or _circular_blobs(image):
+        return False
+    if front_shot_score(image) < 0.18:
+        return True
+    return False
+
+
+def dial_case_similarity(frame: np.ndarray, reference: np.ndarray) -> float:
+    """Parecido de color de esfera y caja. Distingue plata/blanco de plata/negro."""
+    frame_dial, frame_case = _dial_and_case_masks(frame)
+    ref_dial, ref_case = _dial_and_case_masks(reference)
+    dial = 0.58 * _lab_similarity(_lab_mean(frame, frame_dial), _lab_mean(reference, ref_dial))
+    dial += 0.42 * _hist_correl(_hsv3_hist(frame, frame_dial), _hsv3_hist(reference, ref_dial))
+    case = 0.58 * _lab_similarity(_lab_mean(frame, frame_case), _lab_mean(reference, ref_case))
+    case += 0.42 * _hist_correl(_hsv3_hist(frame, frame_case), _hsv3_hist(reference, ref_case))
+    crop = _hist_correl(_hsv_hist(product_region_crop(frame)), _hsv_hist(product_region_crop(reference)))
+    return 0.50 * dial + 0.32 * case + 0.18 * max(0.0, crop)
+
+
+def pairing_candidates(references: list[tuple]) -> list[tuple]:
+    """Fotos útiles para el lado a lado: variantes, grupos y frontales. Quita broches y fichas."""
     if not references:
-        return None
-    frame_crop = product_region_crop(frame)
-    frame_hist = _hsv_hist(frame_crop)
-    best = references[0]
-    best_score = -1e9
+        return []
+    chosen = []
     for item in references:
         image = _pair_image(item)
-        crop = product_region_crop(image)
-        color = float(cv2.compareHist(frame_hist, _hsv_hist(crop), cv2.HISTCMP_CORREL))
-        front = front_shot_score(image)
-        score = color + 0.55 * front
-        if score > best_score:
-            best_score = score
-            best = item
+        source = _ref_source(item)
+        if is_spec_or_clasp(image) and not is_group_shot(image, source):
+            continue
+        if is_group_shot(image, source) or detect_dials(image) or _circular_blobs(image) or front_shot_score(image) >= 0.4:
+            chosen.append(item)
+    return chosen or list(references)
+
+
+def _rank_reference(frame: np.ndarray, item: tuple, frame_group: bool) -> tuple[float, float]:
+    image = _pair_image(item)
+    source = _ref_source(item)
+    color = dial_case_similarity(frame, image)
+    ref_group = is_group_shot(image, source)
+    if frame_group and ref_group:
+        color += 0.18
+    elif frame_group and not ref_group:
+        color -= 0.06
+    elif (not frame_group) and ref_group:
+        color -= 0.10
+    return color, front_shot_score(image)
+
+
+def closest_reference(frame: np.ndarray, references: list[tuple]) -> tuple | None:
+    """Elige la foto de la misma variante. El frente solo desempata."""
+    if not references:
+        return None
+    frame_group = is_group_shot(frame)
+    ranked = []
+    for item in references:
+        color, front = _rank_reference(frame, item, frame_group)
+        ranked.append((color, front, item))
+    ranked.sort(key=lambda row: (row[0], row[1]), reverse=True)
+    best_color, best_front, best = ranked[0]
+    # Si el color empata, gana la foto más frontal.
+    for color, front, item in ranked[1:]:
+        if best_color - color > 0.035:
+            break
+        if front > best_front + 0.04:
+            best_color, best_front, best = color, front, item
     return best
+
+
+def matching_references_for_group(frame: np.ndarray, references: list[tuple], limit: int = 5) -> list[tuple]:
+    """Variantes que se parecen a cada esfera de un plano de grupo."""
+    circles = detect_dials(frame)
+    if len(circles) < 2:
+        circles = _circular_blobs(frame)
+    if len(circles) < 2:
+        return []
+    singles = [item for item in references if not is_group_shot(_pair_image(item), _ref_source(item))]
+    if not singles:
+        return []
+    matched: list[tuple] = []
+    seen: set[str] = set()
+    height, width = frame.shape[:2]
+    for x, y, radius in circles[:8]:
+        pad = int(radius * 1.25) + 4
+        x0, y0 = max(0, x - pad), max(0, y - pad)
+        x1, y1 = min(width, x + pad), min(height, y + pad)
+        crop = frame[y0:y1, x0:x1]
+        if crop.size == 0:
+            continue
+        chosen = closest_reference(crop, singles)
+        if chosen is None:
+            continue
+        ref_id = str(chosen[0])
+        if ref_id in seen:
+            continue
+        seen.add(ref_id)
+        matched.append(chosen)
+        if len(matched) >= limit:
+            break
+    return matched
 
 
 def pick_sharp_frames(frames: dict[float, np.ndarray], limit: int = MAX_FRAME_SEND) -> list[tuple[float, np.ndarray, float]]:
@@ -454,6 +678,16 @@ Responde SOLO un JSON válido, sin markdown, con esta forma:
 {
   "match": true o false,
   "severity": "none" | "revisar" | "alto",
+  "pairings": [
+    {
+      "timestamp_s": número,
+      "reference_id": "id de la foto de referencia que mejor coincide",
+      "reference_index": número (índice 0 de la lista de fotos enviada),
+      "reference_ids": ["ids si el cuadro muestra varias variantes o un grupo"],
+      "variant": "nombre corto de la variante o variantes vistas, con color de caja y de esfera",
+      "group_shot": true o false
+    }
+  ],
   "mismatches": [
     {
       "timestamp_s": número,
@@ -467,7 +701,9 @@ Responde SOLO un JSON válido, sin markdown, con esta forma:
 
 Reglas:
 - Compara el producto físico, no el fondo, la mano ni el texto publicitario de la foto.
-- Empareja cada cuadro con la variante de la ficha del mismo color y acabado (caja, esfera, correa).
+- Para CADA cuadro enviado, llena pairings: qué foto de referencia coincide mejor por color de caja y color de esfera.
+- Empareja cada cuadro con la variante de la ficha del mismo color y acabado (caja, esfera, correa). No uses siempre la misma foto frontal.
+- Si el cuadro muestra varios relojes, group_shot=true: usa la foto de grupo o de todas las variantes, o lista en reference_ids las referencias que aparecen.
 - Si el color y el tipo de variante del video coinciden con alguna foto de la ficha, ESA variante SÍ está listada. No digas que no está en la ficha.
 - No declares "variante no listada" por un ángulo, un reflejo, un plano de grupo o porque no te enviaron un primer plano de estudio.
 - Revisa detalles finos de la esfera o cara visible contra la foto de ESA variante: números o índices (por ejemplo 12/3/6/9), marcas de hora, anillo interior o minutero, subesferas o ventana de fecha solo si aparecen en la ficha o en el video, logotipo y su ortografía, agujas, bisel, caja y correa.
@@ -476,7 +712,7 @@ Reglas:
 - Si no puedes ver el producto con claridad, match=true, severity=none y explícalo en notes. No inventes un defecto.
 - Si hay un desajuste real de diseño, match=false y severity=alto.
 - reason_es debe parecerse a un aviso de ficha: el producto que aparece en el video difiere del que se vende en cuanto a [detalle concreto observado].
-- timestamp_s es el segundo del cuadro del video donde se ve el desajuste.
+- timestamp_s es el segundo del cuadro del video donde se ve el desajuste o el emparejamiento.
 """
 
 
@@ -516,7 +752,15 @@ def call_product_vision(references: list[tuple[str, np.ndarray]], frames: list[t
         encoded = _jpeg_b64(image)
         if not encoded:
             continue
-        content.append({"type": "text", "text": f"Foto de referencia de la ficha ({ref_id}). Variante listada."})
+        content.append(
+            {
+                "type": "text",
+                "text": (
+                    f"Foto de referencia de la ficha ({ref_id}, índice {sent_refs}). "
+                    "Variante listada."
+                ),
+            }
+        )
         content.append(_image_part(encoded))
         sent_refs += 1
     sent_frames = 0
@@ -550,7 +794,7 @@ def call_product_vision(references: list[tuple[str, np.ndarray]], frames: list[t
             json={
                 "model": model,
                 "messages": [{"role": "user", "content": content}],
-                "max_completion_tokens": 1200,
+                "max_completion_tokens": 2000,
                 "response_format": {"type": "json_object"},
             },
             timeout=180,
@@ -676,6 +920,119 @@ def risk_from_findings(findings: list[dict]) -> tuple[float | None, str | None]:
     return MATCH_RISK_REVISAR, "revisar"
 
 
+UPLOADED_COMPARISON_NOTE = "La comparación se hizo contra las fotos de la ficha que subiste."
+MIXED_COMPARISON_NOTE = (
+    "La comparación se hizo contra las fotos del enlace y las fotos de la ficha que subiste."
+)
+
+
+def comparison_origin_note(reference_origin: str) -> str:
+    if reference_origin == "upload":
+        return UPLOADED_COMPARISON_NOTE
+    if reference_origin == "mixed":
+        return MIXED_COMPARISON_NOTE
+    return ""
+
+
+def _ref_url(item: tuple) -> str:
+    if len(item) > 2 and isinstance(item[2], str) and item[2].startswith("/"):
+        return item[2]
+    return ""
+
+
+def _pair_payload(chosen: tuple, frame_info: dict, extras: list[tuple] | None = None) -> dict:
+    payload = {
+        "reference_id": chosen[0],
+        "reference_url": _ref_url(chosen) or (chosen[2] if len(chosen) > 2 else ""),
+        "reference_label": "Foto de referencia",
+        "frame_url": frame_info["url"],
+        "frame_label": "Cuadro del video",
+        "t": frame_info["t"],
+    }
+    extra_items = extras or []
+    if extra_items:
+        payload["matching_reference_ids"] = [item[0] for item in extra_items]
+        payload["matching_reference_urls"] = [_ref_url(item) or (item[2] if len(item) > 2 else "") for item in extra_items]
+        payload["reference_label"] = "Fotos de referencia"
+    return payload
+
+
+def _lookup_reference(references: list[tuple], ref_id: str | None = None, index: int | None = None) -> tuple | None:
+    if ref_id:
+        wanted = str(ref_id).strip()
+        for item in references:
+            if str(item[0]) == wanted:
+                return item
+    if index is None:
+        return None
+    try:
+        position = int(index)
+    except (TypeError, ValueError):
+        return None
+    if 0 <= position < len(references):
+        return references[position]
+    if 1 <= position <= len(references):
+        return references[position - 1]
+    return None
+
+
+def apply_vision_pairings(
+    pairs: list[dict],
+    payload: dict,
+    references: list[tuple],
+    sent_references: list[tuple],
+    frames_by_t: dict[float, np.ndarray],
+) -> list[dict]:
+    """Usa el emparejamiento del modelo cuando nombra una foto conocida."""
+    raw = payload.get("pairings") if isinstance(payload, dict) else None
+    if not isinstance(raw, list) or not raw:
+        return pairs
+    by_id = {str(item[0]): item for item in references}
+    updated = []
+    for pair in pairs:
+        stamp = float(pair.get("t") or 0)
+        match = None
+        best_delta = 0.55
+        for item in raw:
+            if not isinstance(item, dict):
+                continue
+            try:
+                other = float(item.get("timestamp_s"))
+            except (TypeError, ValueError):
+                continue
+            delta = abs(other - stamp)
+            if delta < best_delta:
+                best_delta = delta
+                match = item
+        if match is None:
+            updated.append(pair)
+            continue
+        chosen = _lookup_reference(references, match.get("reference_id"))
+        if chosen is None:
+            chosen = _lookup_reference(sent_references, match.get("reference_id"), match.get("reference_index"))
+        extra_ids = match.get("reference_ids") if isinstance(match.get("reference_ids"), list) else []
+        extras = []
+        for extra_id in extra_ids:
+            found = by_id.get(str(extra_id))
+            if found is not None and (chosen is None or found[0] != chosen[0]):
+                extras.append(found)
+        group_shot = bool(match.get("group_shot"))
+        frame = frames_by_t.get(round(stamp, 3))
+        if chosen is None and frame is not None:
+            chosen = closest_reference(frame, references)
+        if chosen is None:
+            updated.append(pair)
+            continue
+        if group_shot and frame is not None and not extras:
+            extras = matching_references_for_group(frame, references)
+        frame_info = {"url": pair["frame_url"], "t": pair["t"]}
+        next_pair = _pair_payload(chosen, frame_info, extras if (group_shot or extras) else None)
+        if pair.get("mismatch"):
+            next_pair["mismatch"] = True
+        updated.append(next_pair)
+    return updated
+
+
 def compare_product(
     references: list[tuple[str, Path, str]],
     frames: dict[float, np.ndarray],
@@ -684,6 +1041,7 @@ def compare_product(
     duration_s: float,
     product_url: str,
     vision_fn=None,
+    reference_origin: str = "url",
 ) -> dict:
     loaded_refs: list[tuple] = []
     saved_refs = []
@@ -711,12 +1069,7 @@ def compare_product(
                 "label": "Cuadro del video",
             }
         )
-    pair_refs = []
-    for item in loaded_refs:
-        pair_refs.append(item)
-    # Empareja contra fotos frontales cuando existan; si no, usa todas.
-    front_refs = [item for item in loaded_refs if front_shot_score(item[1]) >= 0.4]
-    usable_refs = front_refs or pair_refs
+    usable_refs = pairing_candidates(loaded_refs)
     pairs = []
     frame_lookup = {round(stamp, 3): frame for stamp, frame, _score in chosen_frames}
     for frame_info in saved_frames:
@@ -724,32 +1077,35 @@ def compare_product(
         chosen = closest_reference(frame, usable_refs) if frame is not None else None
         if chosen is None:
             break
-        ref_id, _image, ref_url = chosen[0], chosen[1], chosen[2]
-        pairs.append(
-            {
-                "reference_id": ref_id,
-                "reference_url": ref_url,
-                "reference_label": "Foto de referencia",
-                "frame_url": frame_info["url"],
-                "frame_label": "Cuadro del video",
-                "t": frame_info["t"],
-            }
-        )
+        extras = matching_references_for_group(frame, usable_refs) if frame is not None and is_group_shot(frame) else []
+        if extras and is_group_shot(_pair_image(chosen), _ref_source(chosen)):
+            pairs.append(_pair_payload(chosen, frame_info, extras))
+        elif extras:
+            group_refs = [item for item in usable_refs if is_group_shot(_pair_image(item), _ref_source(item))]
+            primary = group_refs[0] if group_refs else chosen
+            pairs.append(_pair_payload(primary, frame_info, extras))
+        else:
+            pairs.append(_pair_payload(chosen, frame_info))
+    origin_note = comparison_origin_note(reference_origin)
     comparison = {
         "product_url": product_url,
         "references": saved_refs,
         "frames": saved_frames,
         "pairs": pairs,
         "caption": "Foto de referencia vs. Cuadro del video",
+        "reference_origin": reference_origin,
     }
+    if origin_note:
+        comparison["origin_note"] = origin_note
     if not loaded_refs:
+        detail = "No se pudieron leer las fotos de referencia."
         return {
             "status": "error",
-            "detail": "No se pudieron leer las fotos de referencia.",
+            "detail": detail,
             "risk_score": None,
             "category": None,
             "findings": [],
-            "notes": ["No se pudieron leer las fotos de referencia."],
+            "notes": [detail],
             "comparison": comparison,
             "formula": "Sin fotos legibles no hay puntuación de coincidencia.",
         }
@@ -760,17 +1116,24 @@ def compare_product(
     )
     comparison["vision"] = {"status": vision["status"], "detail": vision["detail"]}
     if vision["status"] != "ok" or not vision.get("payload"):
+        detail = vision["detail"]
+        notes = [detail]
+        if origin_note:
+            detail = f"{origin_note} {detail}"
+            notes = [origin_note, vision["detail"]]
         return {
             "status": vision["status"],
-            "detail": vision["detail"],
+            "detail": detail,
             "risk_score": None,
             "category": None,
             "findings": [],
-            "notes": [vision["detail"]],
+            "notes": notes,
             "comparison": comparison,
             "formula": "Sin comparación automática no hay puntuación de coincidencia. El riesgo visual no cambia.",
         }
     payload = vision["payload"]
+    pairs = apply_vision_pairings(pairs, payload, loaded_refs, vision_refs, frame_lookup)
+    comparison["pairs"] = pairs
     findings = findings_from_payload(payload, duration_s)
     for finding in findings:
         nearest_frame = min(saved_frames, key=lambda item: abs(item["t"] - finding["start_s"]), default=None)
@@ -796,13 +1159,16 @@ def compare_product(
     comparison["pairs"] = unique_pairs
     score, category = risk_from_findings(findings)
     notes = [vision["detail"]]
+    if origin_note:
+        notes.insert(0, origin_note)
     if payload.get("notes"):
         notes.append(str(payload["notes"]))
     if not findings:
         notes.append("La visión no marcó un desajuste de diseño entre la ficha y los cuadros revisados.")
+    detail = vision["detail"] if not origin_note else f"{origin_note} {vision['detail']}"
     return {
         "status": "ok",
-        "detail": vision["detail"],
+        "detail": detail,
         "risk_score": score,
         "category": category,
         "findings": findings,

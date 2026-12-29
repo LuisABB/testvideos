@@ -18,8 +18,11 @@ export default function VideoPage() {
   const parent = params.get("parent");
   const [productUrl, setProductUrl] = useState("");
   const [gallery, setGallery] = useState<ProductGallery | null>(null);
+  const [uploadGallery, setUploadGallery] = useState<ProductGallery | null>(null);
   const [photos, setPhotos] = useState<ReferencePhoto[]>([]);
+  const [uploadPhotos, setUploadPhotos] = useState<ReferencePhoto[]>([]);
   const [loadingPhotos, setLoadingPhotos] = useState(false);
+  const [uploadingPhotos, setUploadingPhotos] = useState(false);
 
   useEffect(() => {
     if (!id) return;
@@ -80,6 +83,31 @@ export default function VideoPage() {
     setPhotos((current) => current.map((photo) => (photo.id === id ? { ...photo, selected: !photo.selected } : photo)));
   }
 
+  function toggleUploadPhoto(id: string) {
+    setUploadPhotos((current) => current.map((photo) => (photo.id === id ? { ...photo, selected: !photo.selected } : photo)));
+  }
+
+  async function uploadReferencePhotos(fileList: FileList | null) {
+    const files = Array.from(fileList ?? []).filter((file) => file.type.startsWith("image/") || /\.(jpe?g|png|webp|gif)$/i.test(file.name));
+    if (files.length === 0) {
+      setError("Elige fotos JPG, PNG o WebP de la ficha.");
+      return;
+    }
+    setUploadingPhotos(true);
+    setError("");
+    const body = new FormData();
+    for (const file of files) body.append("files", file);
+    try {
+      const payload = await postForm<ProductGallery>("/api/product-uploads", body);
+      setUploadGallery(payload);
+      setUploadPhotos(payload.photos.map((photo) => ({ ...photo, selected: true })));
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "No se pudieron subir las fotos de la ficha.");
+    } finally {
+      setUploadingPhotos(false);
+    }
+  }
+
   async function analyze() {
     if (!video) return;
     setBusy(true);
@@ -98,14 +126,21 @@ export default function VideoPage() {
         setPhotos(activePhotos);
       }
       const selected = activePhotos.filter((photo) => photo.selected).map((photo) => photo.id);
+      const uploadSelected = uploadPhotos.filter((photo) => photo.selected).map((photo) => photo.id);
       const init: RequestInit = { method: "POST" };
+      const body: Record<string, unknown> = {};
       if (activeGallery && selected.length > 0) {
+        body.gallery_id = activeGallery.gallery_id;
+        body.product_url = activeGallery.product_url;
+        body.selected_ids = selected;
+      }
+      if (uploadGallery && uploadSelected.length > 0) {
+        body.upload_gallery_id = uploadGallery.gallery_id;
+        body.upload_selected_ids = uploadSelected;
+      }
+      if (Object.keys(body).length > 0) {
         init.headers = { "Content-Type": "application/json" };
-        init.body = JSON.stringify({
-          gallery_id: activeGallery.gallery_id,
-          product_url: activeGallery.product_url,
-          selected_ids: selected,
-        });
+        init.body = JSON.stringify(body);
       }
       const started = await request<{ analysis_id: string }>(`/api/videos/${video.id}/analyze`, init);
       navigate(`/analisis/${started.analysis_id}`);
@@ -209,23 +244,52 @@ export default function VideoPage() {
                 }}
               />
             </label>
+            <label>
+              Fotos de tu ficha (opcional)
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp"
+                multiple
+                disabled={uploadingPhotos || busy}
+                onChange={(event) => {
+                  void uploadReferencePhotos(event.target.files);
+                  event.target.value = "";
+                }}
+              />
+            </label>
+            <p className="muted">
+              Pega el enlace, sube las fotos de tu publicación en TikTok Shop, o usa ambas. Las fotos subidas se comparan igual que la galería.
+            </p>
             <div className="actions">
               <button type="button" className="secondary" disabled={loadingPhotos || !productUrl.trim()} onClick={() => void loadProductPhotos()}>
                 {loadingPhotos ? "Leyendo fotos…" : "Cargar fotos"}
               </button>
             </div>
-            {photos.length > 0 && (
+            {(photos.length > 0 || uploadPhotos.length > 0) && (
               <div className="ref-picker">
                 <p className="muted">Fotos de referencia. Quita con un clic las que no correspondan.</p>
+                {uploadPhotos.length > 0 && (
+                  <p className="muted">Fotos que subiste de la ficha{uploadingPhotos ? "…" : ""}.</p>
+                )}
                 <div className="ref-grid">
+                  {uploadPhotos.map((photo) => (
+                    <label key={`upload-${photo.id}`} className={`ref-card ${photo.selected ? "on" : ""}`}>
+                      <input
+                        type="checkbox"
+                        checked={photo.selected}
+                        onChange={() => toggleUploadPhoto(photo.id)}
+                      />
+                      <img src={photo.preview_url} alt="Foto subida de la ficha" />
+                    </label>
+                  ))}
                   {photos.map((photo) => (
-                    <label key={photo.id} className={`ref-card ${photo.selected ? "on" : ""}`}>
+                    <label key={`url-${photo.id}`} className={`ref-card ${photo.selected ? "on" : ""}`}>
                       <input
                         type="checkbox"
                         checked={photo.selected}
                         onChange={() => togglePhoto(photo.id)}
                       />
-                      <img src={photo.preview_url} alt="" />
+                      <img src={photo.preview_url} alt="Foto de la galería del enlace" />
                     </label>
                   ))}
                 </div>
