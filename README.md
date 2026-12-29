@@ -81,12 +81,12 @@ Al pulsar **Analizar**, Marco corre el motor técnico local (OpenCV, FFmpeg, OCR
 ### Link del producto (opcional)
 
 1. Carga el video.
-2. Pega un solo enlace de la ficha, por ejemplo `https://www.relojescurrenmexico.com.mx/producto/curren-8321-dorado/`.
-3. Pulsa **Cargar fotos** (también se leen al salir del campo o al pegar). Quita con un clic las miniaturas que no correspondan.
+2. Pega un solo enlace de la ficha, por ejemplo `https://www.relojescurrenmexico.com.mx/producto/curren-8321-dorado/` o un enlace corto de TikTok Shop como `https://vt.tiktok.com/…`.
+3. Pulsa **Cargar fotos** (también se leen al salir del campo o al pegar). Quita con un clic las miniaturas que no correspondan. En TikTok Shop se leen la galería y las fotos de cada variante; el nombre de la variante aparece debajo de la miniatura.
 4. También puedes subir las fotos exactas de tu ficha de TikTok Shop, junto al enlace o en lugar de él. Aparecen en la misma cuadrícula, con casillas.
 5. Analiza. El informe muestra **Foto de referencia vs. Cuadro del video** con el segundo exacto. Cada cuadro se empareja con la variante del mismo color. Si subiste fotos, el informe indica que la comparación es contra esas fotos de la ficha.
 
-La extracción se queda con la galería y las variantes de esa ficha. Descarta logotipos, banners, iconos, miniaturas de otros productos y duplicados jpg/webp o de tamaño.
+La extracción se queda con la galería y las variantes de esa ficha. En TikTok Shop lee el JSON embebido de la página (`__MODERN_ROUTER_DATA__` o `__MODERN_SSR_DATA__`) y junta las fotos de galería con las de cada variante, sin repetir el mismo `uri`. Si ese JSON no se puede leer, usa la extracción genérica de la página. Descarta logotipos, banners, iconos, miniaturas de otros productos y duplicados jpg/webp o de tamaño.
 
 Para detectar un desajuste de diseño hace falta `OPENAI_API_KEY` en `.env`. La comparación usa `gpt-4o` por defecto (`MARCO_PRODUCT_VISION_MODEL` o, si no está, `OPENAI_VISION_MODEL`). El modelo revisa detalles finos de la variante emparejada: números e índices, anillo interior, logotipo, agujas, colores y, solo si aparecen, subesferas o ventana de fecha. Cada cuadro va con un recorte ampliado del producto. Sin clave, Marco no inventa una coincidencia: deja la comparación lado a lado y un aviso claro, y el riesgo visual no cambia. Con clave y un desajuste real, el hallazgo nombra la variante, el segundo y qué difiere, el informe deja de mostrar 100/100 y el prompt de **Cómo corregirlo** indica qué tramo cortar o cómo rehacer el producto para que coincida con la ficha.
 
