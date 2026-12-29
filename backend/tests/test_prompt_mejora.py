@@ -1,7 +1,15 @@
 import json
 from pathlib import Path
 
-from app.prompt_mejora import attach_prompt, build_improvement_prompt, format_time
+from app.prompt_mejora import (
+    attach_prompt,
+    build_improvement_prompt,
+    contains_edit_language,
+    format_time,
+    repair_generation_prompt,
+    split_mismatch,
+    variants_block_first,
+)
 
 
 def _policy(policy_id: str, title: str, evidence: list[str]) -> dict:
@@ -50,58 +58,56 @@ def _labeled(folder: str, filename: str) -> dict:
     return next(item["report"] for item in payload["results"] if item["id"] == filename)
 
 
+def _assert_generation_prompt(prompt: str) -> None:
+    assert variants_block_first(prompt)
+    assert prompt.lstrip().startswith("Variantes:")
+    assert "Escena:" in prompt
+    assert "Secuencia de tomas:" in prompt
+    assert "Requisitos:" in prompt
+    assert "Estilo:" in prompt
+    assert "Qué conservar" not in prompt
+    assert "consérvalo" not in prompt
+    assert "Conserva la duración original" not in prompt
+    assert "corta o rehaz" not in prompt
+    assert not contains_edit_language(prompt)
+    assert "9:16" not in prompt
+    assert "@" not in prompt
+    assert len(prompt) <= 4000
+    assert "contenido generado por IA" in prompt
+    assert "Sin tarjeta" in prompt or "pantalla final" in prompt
+
+
 def test_times_match_the_report_clock():
     assert format_time(12.521) == "0:12.5"
     assert format_time(14.399) == "0:14.4"
     assert format_time(0) == "0:00.0"
 
 
-def test_false_case_rewrites_the_still_frame_and_names_only_read_text():
+def test_false_case_is_a_full_generation_prompt():
     report = _labeled("despues_false", "7688988842359049492")
     score = report["global_risk_score"]
     prompt = build_improvement_prompt(report)
     assert score == report["global_risk_score"] == 100.0
-    assert "1. Objetivo" in prompt
-    assert "Video de producto para TikTok Shop México" in prompt
-    assert "puede quedarse como está" not in prompt
-    assert "No hay un tramo sin hallazgos" in prompt
-    assert "De 0:00.0 a 0:15.1: regraba el plano" in prompt
-    assert "zoom, un paneo o un temblor sobre una foto" in prompt
-    assert "Sin zoom ni paneo sobre una foto." in prompt
-    assert "Sin pantallas fijas de más de cerca de 1 segundo." in prompt
-    assert "Sin diapositivas." not in prompt
-    assert "Sin códigos QR" not in prompt
-    assert "Sin afirmaciones absolutas" not in prompt
-    assert "water resistant" not in prompt
-    assert "ATM" not in prompt
-    assert "Imágenes estáticas y clips extremadamente cortos" in prompt
-    assert "Participación activa de quien vende" in prompt
-    assert "Reino Unido" not in prompt
-    assert "En pantalla se leyó: CURREN." in prompt
-    assert "reloj CURREN" not in prompt
-    assert "9:16" not in prompt
-    assert "Formato vertical" not in prompt
+    _assert_generation_prompt(prompt)
+    assert "CURREN" in prompt
     assert "15.0 segundos" in prompt
+    assert "0:00.0" in prompt
+    assert "mano" in prompt
     assert "MAD" not in prompt
     assert "50m" not in prompt
-    assert "fotos del reloj" not in prompt.lower()
+    assert "Reino Unido" not in prompt
 
 
-def test_true_case_can_stay_and_offers_the_end_card_as_optional():
+def test_true_case_still_writes_the_whole_video():
     report = _labeled("despues_true", "87a92295413dc441eff85a33f4ef617f")
     prompt = build_improvement_prompt(report)
     assert report["global_risk_score"] == 16.01
-    assert "El video puede quedarse como está." in prompt
-    assert "No hay cambios obligatorios." in prompt
-    assert "De 0:00.0 a 0:15.0: consérvalo." in prompt
-    assert "De 0:12.5 a 0:14.4: si quieres pulirlo, reemplaza la pantalla final fija por un cierre con la mano girando el reloj." in prompt
-    assert "En pantalla se leyó: reloj CURREN." in prompt
-    assert "No inventes medidas" in prompt
-    assert "Sin pantallas fijas" not in prompt
-    assert "Imágenes estáticas" not in prompt
+    _assert_generation_prompt(prompt)
+    assert "CURREN" in prompt
+    assert "puede quedarse como está" not in prompt
 
 
-def test_claim_and_qr_add_only_their_requirements_and_do_not_invent_specs():
+def test_claim_and_qr_stay_out_of_invented_specs():
     report = _report(
         [
             _finding(
@@ -138,75 +144,74 @@ def test_claim_and_qr_add_only_their_requirements_and_do_not_invent_specs():
     assert updated["global_risk_score"] == before
     assert report.get("prompt_mejora") is None
     text = updated["prompt_mejora"]
-    assert "En 0:03.2: quita el código QR." in text
-    assert "De 0:04.0 a 0:05.2: quita la frase de resistencia al agua" in text
+    _assert_generation_prompt(text)
     assert "50m" not in text
     assert "Sin códigos QR" in text
-    assert "Sin afirmaciones absolutas ni de resistencia al agua" in text
-    assert "Contacto y QR fuera de TikTok Shop" in text
-    assert "Reino Unido" not in text
+    assert "resistencia al agua" in text
     again = attach_prompt(updated)
     assert again is updated
 
 
-def test_product_mismatch_keep_span_does_not_cover_the_finding_second():
-    findings = [
-        {
-            "id": "product-mismatch-1",
-            "module": "product",
-            "type": "product_mismatch",
-            "severity": "alto",
-            "cuenta_en_riesgo": True,
-            "start_s": 0.0,
-            "end_s": 0.0,
-            "title": "El producto del video no coincide con la ficha",
-            "reason": (
-                "El reloj de pulsera plateado con esfera negra que aparece en el video "
-                "difiere del reloj de pulsera correspondiente que se vende en cuanto al diseño de la esfera."
-            ),
-            "recommendation": "Corta o rehaz el tramo.",
-            "metrics": {"differences": ["diseño de la esfera", "números 12/3/6/9", "anillo interior"]},
-        }
-    ]
-    prompt = build_improvement_prompt(_report(findings, metadata={"duration_s": 15.0}))
-    keep_section = prompt.split("3. Cambios por tramo")[0]
-    assert "0:00.0" not in keep_section or "no tiene hallazgos" not in keep_section
-    assert "De 0:00.0 a 0:14.0: consérvalo. Este tramo no tiene hallazgos." not in prompt
-    assert "De 0:00.0 a 0:15.0: consérvalo. Este tramo no tiene hallazgos." not in prompt
-    assert "diseño de la esfera" in prompt
+def test_mismatch_splits_video_defects_from_listing_design():
+    finding = {
+        "id": "product-mismatch-1",
+        "module": "product",
+        "type": "product_mismatch",
+        "severity": "alto",
+        "cuenta_en_riesgo": True,
+        "start_s": 1.6,
+        "end_s": 1.8,
+        "title": "La esfera del video no coincide con la ficha",
+        "reason": (
+            "La esfera del reloj plateado con esfera negra en el video difiere de la foto del SKU: "
+            "los índices son barras gruesas y no las marcas finas de la ficha, faltan los números 12/3/6/9, "
+            "el logotipo está deformado."
+        ),
+        "recommendation": "Copia la ficha.",
+        "metrics": {
+            "differences": [
+                "los índices son barras gruesas y no las marcas finas de la ficha",
+                "faltan los números 12/3/6/9",
+                "el logotipo está deformado",
+            ]
+        },
+    }
+    video, listing = split_mismatch(finding)
+    assert "faltan los números 12/3/6/9" in video
+    assert "logotipo está deformado" in video
+    assert "números 12/3/6/9 en su sitio" in listing
+    assert "faltan" not in listing
+    prompt = build_improvement_prompt(_report([finding], metadata={"duration_s": 15.0}))
+    _assert_generation_prompt(prompt)
+    assert "En el video, de 0:01.6 a 0:01.8:" in prompt
+    assert "En la ficha:" in prompt
+    assert "En la ficha se ve: los índices son barras gruesas" not in prompt
+    variants = prompt.split("Escena:")[0]
+    assert "faltan los números" not in variants
+    assert "logotipo está deformado" not in variants
+    assert "números 12/3/6/9 en su sitio" in variants
+    assert "Evitar:" in prompt
     assert "subesferas" not in prompt
     assert "ventana de fecha" not in prompt
-    assert "9:16" not in prompt
-    assert "vertical" not in prompt.lower()
 
 
-def test_product_mismatch_prompt_does_not_invent_subdials_or_date():
-    findings = [
-        {
-            "id": "product-mismatch-1",
-            "module": "product",
-            "type": "product_mismatch",
-            "severity": "alto",
-            "cuenta_en_riesgo": True,
-            "start_s": 2.5,
-            "end_s": 2.5,
-            "title": "El producto del video no coincide con la ficha",
-            "reason": "El reloj plateado del video difiere en el diseño de la esfera.",
-            "recommendation": "Copia la esfera de la ficha.",
-            "metrics": {"differences": ["diseño de la esfera"]},
-        }
-    ]
-    prompt = build_improvement_prompt(_report(findings, metadata={"duration_s": 12.0}))
-    assert "subesferas" not in prompt
-    assert "ventana de fecha" not in prompt
-    assert "diseño de la esfera" in prompt
-    assert "9:16" not in prompt
+def test_repair_puts_variants_first_and_drops_edit_language():
+    report = _report([])
+    broken = (
+        "Escena: un reloj.\n"
+        "De 0:00.0 a 0:10.0: consérvalo.\n"
+        "Corta o rehaz este tramo.\n"
+        "La mano gira el reloj."
+    )
+    repaired = repair_generation_prompt(broken, report)
+    assert variants_block_first(repaired)
+    assert "consérvalo" not in repaired
+    assert "Corta o rehaz" not in repaired
+    assert "La mano gira el reloj." in repaired
 
 
-def test_high_safety_without_findings_lists_a_small_optional_improvement():
+def test_high_safety_without_findings_still_describes_the_full_video():
     report = _report([], global_risk_score=0, safety_score=100)
     text = build_improvement_prompt(report)
-    assert "puede quedarse como está" in text
-    assert "No hay cambios obligatorios." in text
-    assert "Si quieres pulirlo" in text
-    assert "En pantalla se leyó" not in text
+    _assert_generation_prompt(text)
+    assert "puede quedarse como está" not in text

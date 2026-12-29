@@ -123,9 +123,8 @@ class ClaudeSequenceProvider:
             },
             json={
                 "model": self.settings.claude_vision_model,
-                # 1600 truncaba el JSON a mitad de hallazgos (causa raíz de parse_error).
-                "max_tokens": 4096,
-                "temperature": 0.2,
+                # claude-opus-5-6 razona antes de escribir. Con 1500 el JSON sale cortado.
+                "max_tokens": 8000,
                 "messages": [{"role": "user", "content": content}],
             },
             timeout=180,

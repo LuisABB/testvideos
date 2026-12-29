@@ -152,6 +152,15 @@ export interface ProductComparisonPair {
   mismatch?: boolean;
   matching_reference_ids?: string[];
   matching_reference_urls?: string[];
+  judges_agreed?: boolean;
+  judges?: {
+    id: string;
+    label: string;
+    ran: boolean;
+    flagged: boolean;
+    reason?: string;
+    detail?: string;
+  }[];
 }
 
 export interface ProductComparison {

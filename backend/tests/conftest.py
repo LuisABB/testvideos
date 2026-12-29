@@ -7,6 +7,7 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setenv("AI_PROVIDER", "none")
     monkeypatch.setenv("WHISPER_PROVIDER", "none")
     monkeypatch.setenv("OPENAI_API_KEY", "")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
     from app.config import get_settings
 
     get_settings.cache_clear()

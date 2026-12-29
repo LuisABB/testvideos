@@ -76,24 +76,47 @@ Dos ejemplos etiquetados no bastan para entrenar ni para validar un predictor de
 
 ## Análisis
 
-Al pulsar **Analizar**, Marco corre el motor técnico local (OpenCV, FFmpeg, OCR). Si no pegas un enlace de producto ni subes fotos, el riesgo global sale de ese motor y el flujo queda igual que antes. Si pegas **un** enlace de la ficha, subes las fotos de tu publicación, o ambas, Marco deja marcar cuáles usar y compara cuadros repartidos a lo largo del video con la foto de la misma variante (color de caja y de esfera). Ningún score es una aprobación o una sanción de TikTok.
+Al pulsar **Analizar**, Marco corre primero el motor local: OpenCV, FFmpeg, OCR, pose y manos. Ese motor mide fotogramas fijos, movimiento del presentador, cortes, texto y silencio. Si no hay fotos de la ficha, el riesgo global sale solo de ese motor.
 
-### Link del producto (opcional)
+Si pegas un enlace, subes fotos de tu publicación, o ambas, Marco compara el producto del video con la ficha. Ningún score aprueba el video ni habla en nombre de TikTok.
 
-1. Carga el video.
-2. Pega un solo enlace de la ficha, por ejemplo `https://www.relojescurrenmexico.com.mx/producto/curren-8321-dorado/` o un enlace corto de TikTok Shop como `https://vt.tiktok.com/…`.
-3. Pulsa **Cargar fotos** (también se leen al salir del campo o al pegar). Quita con un clic las miniaturas que no correspondan. En TikTok Shop se leen la galería y las fotos de cada variante; el nombre de la variante aparece debajo de la miniatura.
-4. También puedes subir las fotos exactas de tu ficha de TikTok Shop, junto al enlace o en lugar de él. Aparecen en la misma cuadrícula, con casillas.
+### Flujo actual
+
+1. Carga el video. El original no se reescribe.
+2. Opcional: pega **un** enlace de la ficha, por ejemplo `https://www.relojescurrenmexico.com.mx/producto/curren-8321-dorado/` o un enlace corto de TikTok Shop como `https://vt.tiktok.com/…`.
+3. Pulsa **Cargar fotos**. En TikTok Shop se lee el JSON de la página (`__MODERN_ROUTER_DATA__` o `__MODERN_SSR_DATA__`) y se juntan la galería y las fotos de cada variante, sin repetir el mismo `uri`. Si ese JSON no se puede leer, se usa la extracción genérica. Se descartan logotipos, banners, iconos, fotos de otros productos y duplicados.
+4. También puedes subir las fotos exactas de tu ficha. Aparecen en la misma cuadrícula. Quita con un clic las que no correspondan.
 5. Opcional: pega **Prompt con el que se generó el video**. Queda guardado en el informe.
-6. Analiza. El informe muestra **Foto de referencia vs. Cuadro del video** con el segundo exacto. Cada cuadro se empareja con la variante del mismo color. Si subiste fotos, el informe indica que la comparación es contra esas fotos de la ficha.
+6. Con fotos de la ficha, Marco barre el video a unos 10 fotogramas por segundo para no saltarse un alzado corto. Sin fotos, el muestreo es más espaciado.
+7. La revisión local de la esfera compara logotipo, números e índices de cada primer plano con la foto del mismo SKU.
+8. El doble juez corre en paralelo: `claude-opus-5-6` como juez principal y `gpt-5.4` como segunda opinión. Cada cuadro se manda con la foto de la misma variante. El juez revisa letra por letra el logotipo (por ejemplo que se lea CURREN y no CUKREN), la orientación del logotipo en la esfera, la forma de los números, los índices, las agujas y el bisel.
+9. Un cuadro queda marcado si lo marca la revisión local, el juez principal o el segundo juez. El informe dice qué juez lo marcó, su razón y si coincidieron.
+10. El riesgo de producto pone piso al riesgo global cuando hay un desajuste de diseño. El informe muestra el lado a lado, los problemas, la plantilla de corrección y, debajo, el análisis del prompt.
+11. Si hay `OPENAI_API_KEY`, el prompt corregido se pide con el informe, las fotos, los cuadros marcados y el prompt original. Dreamina y Seedance no editan un video ya hecho: el texto es un prompt completo, escrito desde cero, para todo el video. Empieza por **Variantes:**, con el diseño correcto de cada color. Después van la escena, la secuencia de tomas con tiempos, los requisitos y el estilo. No dice qué tramo conservar ni qué tramo cortar. Otras reglas: menos de 4000 caracteres, sin `9:16` y sin etiquetas `@`. Si la respuesta trae lenguaje de edición o no empieza por las variantes, Marco la rechaza o la repara. Si falta la clave o la llamada falla, se muestra la plantilla, con la misma estructura, y un aviso. En las notas del informe, los defectos van como «En el video: …» y el diseño correcto como «En la ficha: …».
 
-Después del informe, si hay `OPENAI_API_KEY`, Marco llama al modelo del prompt corregido con el informe, las fotos de la ficha, los cuadros de desajuste y el prompt original. El modelo se elige así: `MARCO_PROMPT_MODEL`, si no está `OPENAI_VISION_MODEL`, y si tampoco está, `gpt-6.1-terra`. Devuelve un **Análisis**, un **Prompt corregido** (máximo 4000 caracteres, sin `9:16` y sin etiquetas `@`) y, si pegaste el original, **Cambios vs. tu prompt**. Sin clave o si la llamada falla, se muestra el prompt de plantilla y un aviso. El prompt corregido no aprueba el video.
+Si falta una clave o un juez falla, el otro juez y la revisión local siguen. El informe muestra un aviso en español. Sin ninguna clave, no se inventa el dictamen de los jueces.
 
-La extracción se queda con la galería y las variantes de esa ficha. En TikTok Shop lee el JSON embebido de la página (`__MODERN_ROUTER_DATA__` o `__MODERN_SSR_DATA__`) y junta las fotos de galería con las de cada variante, sin repetir el mismo `uri`. Si ese JSON no se puede leer, usa la extracción genérica de la página. Descarta logotipos, banners, iconos, miniaturas de otros productos y duplicados jpg/webp o de tamaño.
-
-Para detectar un desajuste de diseño hace falta `OPENAI_API_KEY` en `.env`. La comparación usa `gpt-6.1-terra` por defecto (`MARCO_PRODUCT_VISION_MODEL` o, si no está, `OPENAI_VISION_MODEL`). El modelo revisa detalles finos de la variante emparejada: números e índices, anillo interior, logotipo, agujas, colores y, solo si aparecen, subesferas o ventana de fecha. Cada cuadro va con un recorte ampliado del producto. Sin clave, Marco no inventa una coincidencia: deja la comparación lado a lado y un aviso claro, y el riesgo visual no cambia. Con clave y un desajuste real, el hallazgo nombra la variante, el segundo y qué difiere, el informe deja de mostrar 100/100 y el prompt de **Cómo corregirlo** indica qué tramo cortar o cómo rehacer el producto para que coincida con la ficha.
-
-El laboratorio «2.1 exp» y la pestaña de fotos del reloj se quitaron de la aplicación. Los scripts offline de esa investigación siguen en `backend/scripts/` y no entran en el puntaje.
+```mermaid
+flowchart TD
+  A[Video cargado] --> B[Análisis local: movimiento, OCR, audio]
+  B --> C{Hay fotos de la ficha?}
+  C -->|No| H[Informe y plantilla]
+  C -->|Sí| D[Barrido denso ~10 fps]
+  D --> E[Revisión local de la esfera contra el SKU]
+  D --> F[Juez principal claude-opus-5-6]
+  D --> G[Segundo juez gpt-5.4]
+  E --> I{Alguno marca el cuadro?}
+  F --> I
+  G --> I
+  I -->|Sí| J[Hallazgo de producto y piso de riesgo]
+  I -->|No| H
+  J --> H
+  H --> K{Hay OPENAI_API_KEY?}
+  K -->|Sí| L[Análisis y prompt corregido]
+  K -->|No| M[Plantilla y aviso]
+  L --> N[Informe final]
+  M --> N
+```
 
 ### Registro de avisos (Fase 0)
 
@@ -103,26 +126,83 @@ El laboratorio «2.1 exp» y la pestaña de fotos del reloj se quitaron de la ap
 
 El script legado `run_marco21.py` (proxy OpenCV) queda solo como archivo histórico; no lo uses para investigación IA.
 
+## Modelos recomendados
+
+En el caso real de TikTok, un CURREN 8321 plateado con esfera negra se deforma entre 1.6 s y 2.0 s. Sobre 6 corridas:
+
+| Modelo | Completo correcto | Atrapó el cuadro de evidencia | Falsos positivos en el cuadro limpio |
+| --- | --- | --- | --- |
+| claude-opus-5-6 | 5/6 | 5/6 | 0/6 |
+| gpt-5.4 | 4/6 | 6/6 | 2/6 |
+| gpt-6.1-terra | no atrapó el cuadro | 0 | — |
+| gpt-4o | no atrapó el cuadro | 0 | — |
+| claude-sonnet-4-5 / 4-6 | no atrapó el cuadro | 0 | — |
+
+`claude-opus-5-6` atrapó la deformación al leer letras rotas, como «CUKREN», y números deformes. Necesita un `max_tokens` alto, cerca de 8000: con 1500 su razonamiento interno cortaba el JSON.
+
+OpenAI apaga `gpt-4o` el 14 de enero de 2027. No lo dejes como modelo de visión.
+
+Por defecto:
+
+- Juez principal de la ficha: `MARCO_PRODUCT_JUDGE_PRIMARY=claude-opus-5-6`
+- Segundo juez: `MARCO_PRODUCT_JUDGE_SECONDARY=gpt-5.4`
+- Prompt corregido: `MARCO_PROMPT_MODEL=gpt-5.4`
+- Módulo de video con `AI_PROVIDER=both`: `OPENAI_VISION_MODEL=gpt-5.4` y `CLAUDE_VISION_MODEL=claude-opus-5-6`
+
+Un valor explícito en `.env` pisa el valor por defecto.
+
+## Variables de entorno
+
+| Variable | Valor por defecto | Para qué sirve |
+| --- | --- | --- |
+| `APP_HOST` | `127.0.0.1` | Dirección donde escucha el servidor. |
+| `APP_PORT` | `8000` | Puerto del servidor. |
+| `DATA_DIR` | `./data` | Videos, análisis y base local. |
+| `MAX_UPLOAD_MB` | `400` | Tamaño máximo del video. |
+| `MAX_DURATION_S` | `300` | Duración máxima del video. |
+| `APP_TOKEN` | vacío | Si está definido, la API pide `Authorization: Bearer`. |
+| `AI_PROVIDER` | `none` | `none`, `openai` o `both`. El comentario de secuencia no sale del equipo hasta activarlo y el interruptor de Ajustes. |
+| `OPENAI_API_KEY` | vacío | Clave de OpenAI. Solo la lee el backend. |
+| `OPENAI_VISION_MODEL` | `gpt-5.4` | Modelo de OpenAI para el módulo de video y, si no hay otro, respaldo de otros pasos. |
+| `ANTHROPIC_API_KEY` | vacío | Clave de Anthropic para el juez principal y para Claude. |
+| `CLAUDE_VISION_MODEL` | `claude-opus-5-6` | Modelo de Claude del módulo de video. Las llamadas usan `max_tokens` 8000. |
+| `MARCO_PRODUCT_JUDGE_PRIMARY` | `claude-opus-5-6` | Juez principal de la ficha. |
+| `MARCO_PRODUCT_JUDGE_SECONDARY` | `gpt-5.4` | Segundo juez de la ficha. |
+| `MARCO_PRODUCT_VISION_MODEL` | vacío | Alias antiguo del segundo juez. Se usa solo si no está `MARCO_PRODUCT_JUDGE_SECONDARY`. |
+| `MARCO_PROMPT_MODEL` | `gpt-5.4` | Modelo del análisis del informe y del prompt corregido. |
+| `WHISPER_PROVIDER` | `none` | `none`, `faster_whisper` u `openai`. |
+| `WHISPER_MODEL` | `small` | Modelo local de transcripción. |
+| `OPENAI_TRANSCRIBE_MODEL` | `whisper-1` | Modelo de transcripción si el proveedor es OpenAI. |
+| `TESSERACT_LANG` | `spa+eng` | Idiomas del OCR. |
+| `FRONTEND_DIST` | `./frontend/dist` | Interfaz ya construida que sirve el backend. |
+
 ## Proveedor de IA
 
-Por defecto no se envía nada fuera del equipo. El comentario de secuencia sale de las métricas de OpenCV y lo dice en el informe.
+Por defecto el comentario de secuencia sale de las métricas de OpenCV. El doble juez de la ficha sí usa las claves si están en `.env`, porque sin ellas no hay lectura letra por letra del logotipo.
 
-Para usar un modelo multimodal:
+Para el módulo de video:
 
-1. En `.env`, `AI_PROVIDER=openai` y `OPENAI_API_KEY` con la clave. La clave solo la lee el backend.
+1. En `.env`, `AI_PROVIDER=openai` o `both`, con las claves correspondientes.
 2. Reinicia el servidor.
-3. En Ajustes, activa «Permitir enviar fotogramas». Hasta ese interruptor, no se sube nada aunque la clave exista.
-4. El informe dirá cuántos JPEG se enviaron. Son fotogramas sueltos con su segundo, no el video continuo.
-
-OpenAI cobra por tokens de imagen según el modelo de `OPENAI_VISION_MODEL`. La comparación con la ficha usa `MARCO_PRODUCT_VISION_MODEL` (`gpt-6.1-terra` si no defines otra cosa). El prompt corregido usa `MARCO_PROMPT_MODEL`, luego `OPENAI_VISION_MODEL`, y si no hay ninguna, `gpt-6.1-terra`. Consulta el precio vigente antes de activarlo. Con el interruptor apagado el coste externo es cero.
+3. En Ajustes, activa «Permitir enviar fotogramas».
+4. El informe dirá cuántos JPEG se enviaron. Son fotogramas sueltos, no el video continuo.
 
 Transcripción:
 
-- `WHISPER_PROVIDER=faster_whisper` usa un modelo local. Hay que instalar el paquete `faster-whisper`. La primera ejecución descarga el modelo indicado en `WHISPER_MODEL`.
-- `WHISPER_PROVIDER=openai` envía el audio a OpenAI y cobra por minuto. También exige el interruptor de transcripción externa en Ajustes.
-- `none` deja la transcripción como no disponible. El silencio y la ausencia de pista sí se miden.
+- `WHISPER_PROVIDER=faster_whisper` usa un modelo local. Hay que instalar `faster-whisper`.
+- `WHISPER_PROVIDER=openai` envía el audio a OpenAI y cobra por minuto. También exige el interruptor de transcripción externa.
+- `none` deja la transcripción como no disponible.
 
 No hay identificador de música. El informe lo dice y no inventa una pista.
+
+## Problemas frecuentes
+
+- **El informe dice que falta una clave.** El juez sin clave no corre. El otro juez y la revisión local siguen. Pon la clave en `.env` y reinicia.
+- **Claude corta el JSON.** El juez principal y el módulo de video piden `max_tokens` 8000. Si cambias el modelo, no bajes ese tope.
+- **La API rechaza `temperature` o `max_tokens`.** Marco reintenta sin `temperature` o cambia `max_tokens` por `max_completion_tokens`.
+- **TikTok Shop no entrega las fotos.** Pega el enlace otra vez o sube las fotos de tu ficha. Sin fotos no hay comparación de producto.
+- **Tesseract no está.** Ejecuta `scripts/install_tesseract_local.sh` o instala `tesseract-ocr` con español e inglés.
+- **El prompt corregido sale de plantilla.** Falta `OPENAI_API_KEY` o la llamada falló. El aviso del informe lo dice.
 
 ## Carpetas TRUE y FALSE
 
@@ -158,8 +238,8 @@ El script solo lee los videos. Escribe el inventario, las métricas, la matriz y
 - OCR con Tesseract si el binario está disponible. Las afirmaciones de agua, material, garantía, precio o superioridad se marcan para verificar, no como falsas.
 - Silencio con FFmpeg. Un video sin voz no sube solo a riesgo alto.
 - Salto de color en el centro del encuadre, dentro del módulo visual.
-- Enlace opcional de la ficha: galería de fotos, comparación lado a lado y revisión de coincidencia del producto.
-- Prompt original opcional, análisis del informe con el modelo de visión y prompt corregido para regenerar el video.
+- Enlace opcional de la ficha: galería de TikTok Shop, comparación lado a lado, revisión local de la esfera y doble juez.
+- Prompt original opcional, análisis del informe y prompt corregido para regenerar el video.
 - Adaptadores reales para OpenAI visión y para transcripción, apagados hasta que se configuren.
 - Fichas de política con URL y fecha de consulta. Ninguna se marca cumplida.
 - Umbrales editables. Límite de tamaño y de duración.

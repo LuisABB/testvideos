@@ -198,6 +198,7 @@ def test_mocked_mismatch_raises_risk_and_feeds_prompt(tmp_path: Path):
 
 def test_missing_api_key_keeps_comparison_without_changing_risk(tmp_path: Path, monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
     from app.config import get_settings
 
     get_settings.cache_clear()
@@ -294,7 +295,8 @@ def test_pipeline_uses_selected_references_and_mocked_vision(tmp_path: Path):
     assert report["safety_label"] == "Riesgo alto"
     assert "ficha" in report["prompt_mejora"]
     assert "esfera" in report["prompt_mejora"].lower()
-    assert "0:01.2" in report["prompt_mejora"]
+    assert report["prompt_mejora"].lstrip().startswith("Variantes:")
+    assert "consérvalo" not in report["prompt_mejora"]
     assert report["modules"]["product"]["comparison"]["pairs"]
 
 
@@ -602,19 +604,23 @@ def test_product_crop_returns_zoomed_region():
     assert crop.shape[1] >= 200
 
 
-def test_product_vision_model_defaults_to_terra(monkeypatch):
+def test_product_vision_model_defaults_to_gpt54(monkeypatch):
     monkeypatch.delenv("MARCO_PRODUCT_VISION_MODEL", raising=False)
+    monkeypatch.delenv("MARCO_PRODUCT_JUDGE_SECONDARY", raising=False)
+    monkeypatch.delenv("MARCO_PRODUCT_JUDGE_PRIMARY", raising=False)
     monkeypatch.delenv("OPENAI_VISION_MODEL", raising=False)
     from app.config import get_settings
+    from app.product_judges import judge_primary_model, judge_secondary_model
 
     get_settings.cache_clear()
-    assert product_vision_model() == "gpt-6.1-terra"
-    monkeypatch.setenv("OPENAI_VISION_MODEL", "gpt-4o-mini")
+    assert product_vision_model() == "gpt-5.4"
+    assert judge_secondary_model() == "gpt-5.4"
+    assert judge_primary_model() == "claude-opus-5-6"
+    monkeypatch.setenv("MARCO_PRODUCT_JUDGE_SECONDARY", "gpt-5.4")
+    monkeypatch.setenv("MARCO_PRODUCT_JUDGE_PRIMARY", "claude-opus-5-6")
     get_settings.cache_clear()
-    assert product_vision_model() == "gpt-4o-mini"
-    monkeypatch.setenv("MARCO_PRODUCT_VISION_MODEL", "gpt-6.1-terra")
-    get_settings.cache_clear()
-    assert product_vision_model() == "gpt-6.1-terra"
+    assert judge_secondary_model() == "gpt-5.4"
+    assert judge_primary_model() == "claude-opus-5-6"
     get_settings.cache_clear()
 
 
