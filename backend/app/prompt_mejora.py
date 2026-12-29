@@ -163,13 +163,18 @@ def _product_mismatch_action(finding: dict, name: str) -> str:
         f"corta o rehaz este tramo para que el {name} se vea igual que en las fotos de la ficha"
     )
     if detail:
-        text += f": mismo {detail}"
+        text += f". En la ficha se ve: {detail}"
     else:
         text += ": mismo diseño visible, mismos detalles, mismos colores y la misma variante"
     if differences:
         text += ". Copia de la ficha exactamente esos detalles visibles"
     elif "esfera" in blob or "dial" in blob:
         text += ". Copia el diseño de la esfera tal como aparece en la foto de esa variante"
+    if "esfera" in blob or "dial" in blob or "logotipo" in blob:
+        text += (
+            ". Corta ese tramo o regenera un plano continuo en el que la esfera "
+            "quede idéntica a la foto del SKU, con el logotipo legible y los números en su sitio"
+        )
     return text
 
 

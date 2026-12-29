@@ -34,6 +34,7 @@ export function problemFindings(report: Pick<Report, "findings">): Finding[] {
 }
 
 export function plainExplanation(finding: Pick<Finding, "type" | "title" | "reason">): string {
+  if (finding.type === "product_mismatch" && finding.reason.trim()) return finding.reason;
   const mapped = PLAIN[finding.type];
   if (mapped) return mapped;
   const sentence = finding.reason.split(/(?<=\.)\s/)[0]?.trim() ?? finding.title;

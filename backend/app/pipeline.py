@@ -122,8 +122,9 @@ def run_analysis(
         times.add(finding["start_s"])
         times.add((finding["start_s"] + finding["end_s"]) / 2)
         times.add(max(finding["start_s"], finding["end_s"] - 0.05))
-    step = 0.5 if product_refs else 1.0
-    max_times = 80 if product_refs else 40
+    # Con ficha, se barre el video a ~10 fps para no saltarse un alzado corto.
+    step = 0.1 if product_refs else 1.0
+    max_times = 220 if product_refs else 40
     cursor = 0.0
     while cursor < motion["duration_s"] and len(times) < max_times:
         times.add(round(cursor, 3))
