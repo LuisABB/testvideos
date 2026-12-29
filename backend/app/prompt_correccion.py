@@ -11,7 +11,12 @@ from pathlib import Path
 import cv2
 
 from app.config import get_settings
-from app.prompt_mejora import build_improvement_prompt
+from app.prompt_mejora import (
+    build_improvement_prompt,
+    contains_edit_language,
+    repair_generation_prompt,
+    variants_block_first,
+)
 
 MAX_PROMPT_CHARS = 4000
 TARGET_PROMPT_CHARS = 3000
@@ -44,7 +49,7 @@ _JSON_FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.I)
 SYSTEM_PROMPT = """Eres un redactor de prompts para videos de producto de TikTok Shop México.
 Responde SOLO un objeto JSON, en español de México (es-MX), con estas claves:
 - analisis: diagnóstico breve. Relaciona cada hallazgo del informe con su causa probable en el prompt original (descripción vaga del producto, transición de plano de grupo a primer plano, falta de interacción de la mano, tarjeta final estática, etc.).
-- prompt_corregido: prompt completo, listo para pegar en Dreamina, Seedance u otra herramienta de video. Conserva la intención creativa del original y corrige cada falla.
+- prompt_corregido: prompt completo, escrito desde cero, listo para pegar en Dreamina o Seedance. Esas herramientas no editan un video ya hecho. No escribas instrucciones de edición.
 - cambios: lista corta de frases que comparan el prompt original con el corregido. Si no hay prompt original, lista vacía o indica que se generó desde el informe.
 - sin_prompt_original: true si no se proporcionó el prompt original.
 
@@ -52,6 +57,10 @@ Reglas duras del prompt_corregido:
 - Máximo 4000 caracteres. Apunta a 3000 o menos.
 - No escribas "vertical 9:16", "9:16", "9x16" ni ninguna mención de esa relación de aspecto.
 - No uses etiquetas con @ (nada de @imagen, @ref, @sku).
+- Empieza exactamente con el bloque Variantes: lista cada variante de color y, en cada una, el diseño correcto de la ficha (caja, correa, color de esfera, logotipo, números, índices, agujas).
+- Después de Variantes: Escena, Secuencia de tomas con tiempos de todo el video, Requisitos y Estilo.
+- Describe todas las tomas en orden, con la duración objetivo del video. No digas qué tramo conservar ni qué tramo cortar.
+- En el prompt solo afirma el diseño correcto de la ficha. Los defectos del video van en el análisis, no como si fueran la ficha.
 - Describe el producto exactamente como se ve en las fotos del SKU: por variante, color de caja, color de esfera, posición y orientación del logotipo, números o índices y agujas.
 - El producto debe verse idéntico en cada fotograma.
 - Evita transiciones que deformen el diseño: prefiere planos continuos. No pases de un plano de grupo a un primer plano salvo que el diseño quede bloqueado.
@@ -361,7 +370,9 @@ def _normalize_changes(value) -> list[str]:
 
 def _fallback_block(report: dict, original_prompt: str, notice: str) -> dict:
     template = report.get("prompt_mejora") or build_improvement_prompt(report)
-    cleaned = enforce_prompt_rules(template)
+    if contains_edit_language(template) or not variants_block_first(template):
+        template = build_improvement_prompt(report)
+    cleaned = enforce_prompt_rules(repair_generation_prompt(template, report))
     return {
         "status": "fallback",
         "source": "plantilla",
@@ -391,6 +402,8 @@ def _success_block(
     if not analisis or not prompt:
         return None
     if contains_forbidden_aspect(prompt) or contains_at_tag(prompt) or len(prompt) > MAX_PROMPT_CHARS:
+        return None
+    if contains_edit_language(prompt) or not variants_block_first(prompt):
         return None
     changes = _normalize_changes(payload.get("cambios") or payload.get("cambios_vs_tu_prompt"))
     missing_original = not bool(original_prompt)
@@ -450,18 +463,27 @@ def build_prompt_correction(
             contains_forbidden_aspect(raw_prompt)
             or contains_at_tag(raw_prompt)
             or len(raw_prompt) > MAX_PROMPT_CHARS
+            or contains_edit_language(raw_prompt)
+            or not variants_block_first(raw_prompt)
         )
         block = _success_block(report, original, payload, result.get("model"))
         if violated:
             retry_note = (
                 "La respuesta anterior no cumplió las reglas. "
-                "Reescribe prompt_corregido: máximo 4000 caracteres (mejor 3000), "
-                "sin 9:16 ni ninguna relación de aspecto, y sin etiquetas con @."
+                "Reescribe prompt_corregido desde cero: empieza por Variantes:, "
+                "describe todas las tomas del video, máximo 4000 caracteres, "
+                "sin 9:16, sin etiquetas con @ y sin decir qué tramo conservar o cortar."
             )
             if block:
                 kept = block
             if attempt < MAX_ATTEMPTS - 1:
                 continue
+            repaired = repair_generation_prompt(enforce_prompt_rules(raw_prompt), report)
+            repaired_payload = dict(payload)
+            repaired_payload["prompt_corregido"] = repaired
+            repaired_block = _success_block(report, original, repaired_payload, result.get("model"))
+            if repaired_block:
+                return repaired_block
             if kept:
                 return kept
             last_error = NOTICE_CALL_FAILED

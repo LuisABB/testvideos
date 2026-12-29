@@ -53,13 +53,24 @@ def _report(**overrides) -> dict:
     return report
 
 
+def _generation(prompt: str) -> str:
+    if prompt.lstrip().startswith("Variantes:"):
+        return prompt
+    return (
+        "Variantes:\n"
+        "1) Plateado con esfera negra: caja plateada, esfera negra, logotipo legible.\n\n"
+        "Escena:\n"
+        + prompt
+    )
+
+
 def _ok_payload(prompt: str, analisis: str = "La esfera se deformó porque el prompt no fijó el diseño.") -> dict:
     return {
         "status": "ok",
         "model": "gpt-5.4",
         "payload": {
             "analisis": analisis,
-            "prompt_corregido": prompt,
+            "prompt_corregido": _generation(prompt),
             "cambios": ["Se fijó el diseño de la esfera según la foto del SKU."],
         },
     }
@@ -198,6 +209,8 @@ def test_fallback_without_api_key(monkeypatch):
     assert block["source"] == "plantilla"
     assert NOTICE_NO_KEY in block["notice"]
     assert block["prompt_corregido"]
+    assert block["prompt_corregido"].lstrip().startswith("Variantes:")
+    assert "consérvalo" not in block["prompt_corregido"]
     assert "9:16" not in block["prompt_corregido"]
     get_settings.cache_clear()
 
@@ -211,6 +224,32 @@ def test_fallback_when_call_fails():
     assert block["status"] == "fallback"
     assert "plantilla" in block["notice"].lower() or NOTICE_CALL_FAILED in block["notice"]
     assert block["prompt_corregido"]
+
+
+def test_edit_language_and_missing_variants_are_retried_or_repaired():
+    calls = {"n": 0}
+
+    def fake(_content):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return _ok_payload("De 0:00 a 0:10: consérvalo. Corta o rehaz este tramo.")
+        return {
+            "status": "ok",
+            "model": "gpt-5.4",
+            "payload": {
+                "analisis": "El prompt no fijó las variantes.",
+                "prompt_corregido": "La mano gira el reloj plateado hasta el final.",
+                "cambios": ["Se describió la esfera."],
+            },
+        }
+
+    updated = attach_prompt_correction(_report(), original_prompt="Original", call_fn=fake)
+    prompt = updated["prompt_correccion"]["prompt_corregido"]
+    assert calls["n"] >= 2
+    assert prompt.lstrip().startswith("Variantes:")
+    assert "consérvalo" not in prompt
+    assert "Corta o rehaz" not in prompt
+    assert len(prompt) <= MAX_PROMPT_CHARS
 
 
 def test_last_attempt_strips_forbidden_text_instead_of_keeping_it():

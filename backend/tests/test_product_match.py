@@ -295,7 +295,8 @@ def test_pipeline_uses_selected_references_and_mocked_vision(tmp_path: Path):
     assert report["safety_label"] == "Riesgo alto"
     assert "ficha" in report["prompt_mejora"]
     assert "esfera" in report["prompt_mejora"].lower()
-    assert "0:01.2" in report["prompt_mejora"]
+    assert report["prompt_mejora"].lstrip().startswith("Variantes:")
+    assert "consérvalo" not in report["prompt_mejora"]
     assert report["modules"]["product"]["comparison"]["pairs"]
 
 

@@ -152,30 +152,32 @@ def _product_line(noun: str | None, brand: str | None) -> str | None:
     )
 
 
-def _product_mismatch_action(finding: dict, name: str) -> str:
+def split_mismatch(finding: dict) -> tuple[str, str]:
+    """Separa los defectos del video del diseño correcto de la ficha."""
     metrics = finding.get("metrics") or {}
     differences = [str(part).strip() for part in (metrics.get("differences") or []) if str(part).strip()]
-    reason = str(finding.get("reason") or "")
-    recommendation = str(finding.get("recommendation") or "")
-    blob = " ".join(differences + [reason, recommendation]).casefold()
-    detail = ", ".join(differences)
-    text = (
-        f"corta o rehaz este tramo para que el {name} se vea igual que en las fotos de la ficha"
+    reason = str(finding.get("reason") or "").strip()
+    video = ", ".join(differences) if differences else (reason or "el diseño no coincide")
+    listing_bits = []
+    blob = " ".join(differences + [reason]).casefold()
+    if "12/3/6/9" in blob or "número" in blob or "numero" in blob:
+        listing_bits.append("números 12/3/6/9 en su sitio")
+    if "índice" in blob or "indice" in blob:
+        listing_bits.append("índices finos como en la foto de la ficha")
+    if "logotipo" in blob or "logo" in blob:
+        listing_bits.append("logotipo legible y alineado con el eje 12-6")
+    if "esfera" in blob or "dial" in blob or not listing_bits:
+        listing_bits.append("el diseño de la esfera igual a la foto de esa variante")
+    listing = ", ".join(dict.fromkeys(listing_bits))
+    return video, listing
+
+
+def _product_mismatch_action(finding: dict, name: str) -> str:
+    video, listing = split_mismatch(finding)
+    return (
+        f"En el video: {video}. En la ficha: {listing}. "
+        f"El {name} generado tiene que verse como la ficha, no como el defecto del video"
     )
-    if detail:
-        text += f". En la ficha se ve: {detail}"
-    else:
-        text += ": mismo diseño visible, mismos detalles, mismos colores y la misma variante"
-    if differences:
-        text += ". Copia de la ficha exactamente esos detalles visibles"
-    elif "esfera" in blob or "dial" in blob:
-        text += ". Copia el diseño de la esfera tal como aparece en la foto de esa variante"
-    if "esfera" in blob or "dial" in blob or "logotipo" in blob:
-        text += (
-            ". Corta ese tramo o regenera un plano continuo en el que la esfera "
-            "quede idéntica a la foto del SKU, con el logotipo legible y los números en su sitio"
-        )
-    return text
 
 
 def _action(finding: dict, noun: str | None) -> str:
@@ -342,71 +344,167 @@ def _change_lines(findings: list[dict], noun: str | None, prefix: str = "") -> l
     return lines
 
 
-def build_improvement_prompt(report: dict) -> str:
-    findings = list(report.get("findings") or [])
-    noun, brand = _product_words(report)
-    actionable = _actionable(findings)
-    actionable_ids = {str(item.get("id")) for item in actionable}
-    optional = _optional(findings, actionable_ids) if not actionable else []
-    duration = _duration(report, findings)
-    can_stay = not actionable
+_EDIT_LANGUAGE = re.compile(
+    r"(?i)qu[eé] conservar|cons[eé]rvalo|conserva la duraci[oó]n|"
+    r"corta o rehaz|corta ese tramo|corta el tramo|rehaz este tramo|"
+    r"cambios por tramo|el video puede quedarse"
+)
 
-    objetivo = (
-        "Video de producto para TikTok Shop México que cumpla las reglas de la tienda. "
-        "Rehaz solo lo que se indica. No inventes especificaciones del producto."
-    )
-    if can_stay:
-        objetivo += " El video puede quedarse como está."
 
-    if can_stay:
-        keep_lines = [
-            f"De {format_time(0)} a {format_time(duration)}: consérvalo. No hay un hallazgo que obligue a cambiarlo."
-        ] if duration > 0 else ["Consérvalo. No hay un hallazgo que obligue a cambiarlo."]
-    else:
-        keeps = _keeps(_merged(actionable), duration)
-        if keeps:
-            keep_lines = [
-                f"De {format_time(start)} a {format_time(end)}: consérvalo. Este tramo no tiene hallazgos."
-                for start, end in keeps
-            ]
+def contains_edit_language(text: str) -> bool:
+    return bool(_EDIT_LANGUAGE.search(text or ""))
+
+
+def variants_block_first(text: str) -> bool:
+    return (text or "").lstrip().startswith("Variantes:")
+
+
+def _variant_names(report: dict) -> list[str]:
+    names: list[str] = []
+    comparison = (((report.get("modules") or {}).get("product") or {}).get("comparison") or {})
+    for ref in comparison.get("references") or []:
+        label = str(ref.get("label") or "").strip()
+        if label and label.casefold() not in {"foto de referencia", "foto de la ficha"} and label not in names:
+            names.append(label)
+    for finding in report.get("findings") or []:
+        if finding.get("type") != "product_mismatch":
+            continue
+        reason = str(finding.get("reason") or "")
+        match = re.search(
+            r"(plateado(?: con esfera negra)?|plata(?: esfera blanca)?|negro|azul|dorado|oro(?: esfera blanca)?)",
+            reason,
+            re.I,
+        )
+        if match:
+            label = match.group(1)
+            if label not in names:
+                names.append(label)
+    if not names:
+        noun, brand = _product_words(report)
+        if brand or noun:
+            names.append(" ".join(part for part in (noun, brand) if part))
         else:
-            keep_lines = ["No hay un tramo sin hallazgos. Hay que rehacer el plano."]
+            names.append("la variante de la ficha")
+    return names
 
-    if actionable:
-        change_lines = _change_lines(actionable, noun)
-    else:
-        change_lines = ["No hay cambios obligatorios."]
-        optional_lines = _change_lines(optional, noun, prefix="si quieres pulirlo, ")
-        if not optional_lines:
-            optional_lines = [
-                "Si quieres pulirlo, deja la mano sobre el producto hasta el final y no agregues una tarjeta fija."
-            ]
-        change_lines.append("Mejoras opcionales:")
-        change_lines.extend(f"- {line}" for line in optional_lines)
 
-    requirements = _requirements(actionable, list(report.get("policies") or []))
-    duration_lines = [f"Conserva la duración original: {duration:.1f} segundos."]
-    product_line = _product_line(noun, brand)
-    if product_line:
-        duration_lines.append(product_line)
+def _variant_design(report: dict, name: str) -> str:
+    listing_bits = [
+        "caja y correa del color de esa variante",
+        "esfera del color de la foto de la ficha",
+        "logotipo legible y alineado con el eje 12-6",
+        "números e índices como en la foto del SKU",
+        "agujas en su sitio",
+    ]
+    for finding in report.get("findings") or []:
+        if finding.get("type") != "product_mismatch":
+            continue
+        _video, listing = split_mismatch(finding)
+        if listing:
+            listing_bits.append(listing)
+    design = "; ".join(dict.fromkeys(listing_bits))
+    brand = _product_words(report)[1]
+    brand_bit = f" Marca visible: {brand}." if brand else ""
+    return f"{name}: {design}.{brand_bit} Copia exactamente la foto de esta variante."
 
+
+def variants_block(report: dict) -> str:
+    lines = ["Variantes:"]
+    for index, name in enumerate(_variant_names(report), start=1):
+        lines.append(f"{index}) {_variant_design(report, name)}")
+    return "\n".join(lines)
+
+
+def build_improvement_prompt(report: dict) -> str:
+    """Prompt completo para generar el video otra vez. No pide editar el archivo."""
+    findings = list(report.get("findings") or [])
+    duration = _duration(report, findings)
+    if duration <= 0:
+        duration = 15.0
+    noun, brand = _product_words(report)
+    product = " ".join(part for part in (noun or "reloj", brand) if part)
+    first = round(duration * 0.35, 1)
+    second = round(duration * 0.75, 1)
+    avoid = [
+        "logotipo ilegible, mal escrito o girado",
+        "números o índices distintos a la ficha",
+        "esfera que cambia de diseño entre tomas",
+        "pantalla final quieta",
+    ]
+    mismatch_notes = []
+    for finding in findings:
+        if finding.get("type") != "product_mismatch":
+            continue
+        video, listing = split_mismatch(finding)
+        start = float(finding.get("start_s") or 0)
+        end = float(finding.get("end_s") or start)
+        mismatch_notes.append(
+            f"En el video, de {format_time(start)} a {format_time(end)}: {video}. En la ficha: {listing}."
+        )
+    requirements = [
+        "Una mano mueve el producto de verdad, en un plano continuo.",
+        "El producto se ve idéntico a la ficha en cada fotograma.",
+        "Sin tarjeta ni pantalla final estática.",
+        "En TikTok, etiquétalo como contenido generado por IA.",
+        "No inventes medidas, materiales, resistencia al agua ni precio.",
+    ]
+    types = {str(item.get("type") or "") for item in findings}
+    if types & _OFF_TYPES:
+        requirements.append("Sin códigos QR, teléfonos, usuarios, enlaces ni marcas de otra plataforma.")
+    if any(kind.startswith("claim_") for kind in types):
+        requirements.append("Sin afirmaciones de resistencia al agua ni absolutos, salvo que la ficha las respalde.")
     blocks = [
-        "1. Objetivo",
-        objetivo,
+        variants_block(report),
         "",
-        "2. Qué conservar",
-        *[f"- {line}" if not line.startswith("No hay un tramo") else line for line in keep_lines],
+        "Escena:",
+        (
+            f"Video de producto para TikTok Shop México, {duration:.1f} segundos, generado completo desde cero. "
+            f"Una persona presenta el {product} con la mano. No inventes especificaciones."
+        ),
         "",
-        "3. Cambios por tramo",
-        *([f"- {line}" for line in change_lines] if actionable else change_lines[:1] + [""] + change_lines[1:]),
+        "Secuencia de tomas:",
+        (
+            f"De {format_time(0)} a {format_time(first)}: plano continuo. "
+            "La mano sostiene y gira el producto. Se lee la variante y el logotipo."
+        ),
+        (
+            f"De {format_time(first)} a {format_time(second)}: primer plano continuo de la esfera. "
+            "El diseño queda igual a la foto de esa variante en cada fotograma. La mano sigue moviendo el producto."
+        ),
+        (
+            f"De {format_time(second)} a {format_time(duration)}: cierre con la mano girando el producto hasta el final. "
+            "Sin imagen fija."
+        ),
         "",
-        "4. Requisitos generales",
+        "Requisitos:",
         *[f"- {line}" for line in requirements],
         "",
-        "5. Duración",
-        *[f"- {line}" for line in duration_lines],
+        "Estilo:",
+        "Luz clara de producto, fondo simple, movimiento real de la mano. El producto no cambia de diseño.",
+        "",
+        "Evitar: " + "; ".join(avoid) + ".",
     ]
-    return "\n".join(blocks).rstrip() + "\n"
+    if mismatch_notes:
+        blocks.extend(["", "Notas del informe:", *[f"- {line}" for line in mismatch_notes[:4]]])
+    text = "\n".join(blocks).rstrip() + "\n"
+    if len(text) > 4000:
+        text = text[:3990].rstrip() + "\n"
+    return text
+
+
+def repair_generation_prompt(text: str, report: dict) -> str:
+    """Quita instrucciones de edición y pone el bloque de variantes al inicio."""
+    kept = []
+    for line in (text or "").splitlines():
+        if contains_edit_language(line):
+            continue
+        kept.append(line)
+    cleaned = "\n".join(kept).strip()
+    if not variants_block_first(cleaned):
+        cleaned = variants_block(report) + "\n\n" + cleaned
+    if len(cleaned) > 4000:
+        cleaned = cleaned[:4000].rstrip()
+    return cleaned
 
 
 def attach_prompt(report: dict) -> dict:
