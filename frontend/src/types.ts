@@ -284,6 +284,7 @@ export interface ReferencePhoto {
   width: number;
   height: number;
   selected: boolean;
+  label?: string;
 }
 
 export interface ProductGallery {

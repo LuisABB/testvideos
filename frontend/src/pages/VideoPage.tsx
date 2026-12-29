@@ -289,7 +289,11 @@ export default function VideoPage() {
                         checked={photo.selected}
                         onChange={() => togglePhoto(photo.id)}
                       />
-                      <img src={photo.preview_url} alt="Foto de la galería del enlace" />
+                      <img
+                        src={photo.preview_url}
+                        alt={photo.label ? `Foto de la variante ${photo.label}` : "Foto de la galería del enlace"}
+                      />
+                      {photo.label ? <small>{photo.label}</small> : null}
                     </label>
                   ))}
                 </div>

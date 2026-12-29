@@ -23,10 +23,19 @@ import numpy as np
 from app.config import get_settings
 
 MAX_HTML_BYTES = 2_500_000
+MAX_TIKTOK_HTML_BYTES = 8_000_000
 MAX_IMAGE_BYTES = 8_000_000
 MAX_PHOTOS = 40
 FETCH_TIMEOUT = 20.0
 USER_AGENT = "Mozilla/5.0 (compatible; MarcoProductFetch/1.0; +local)"
+BROWSER_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+_TIKTOK_SCRIPT = re.compile(
+    r'<script[^>]*\bid=["\'](?:__MODERN_ROUTER_DATA__|__MODERN_SSR_DATA__)["\'][^>]*>(.*?)</script>',
+    re.I | re.S,
+)
 
 _SIZE_SUFFIX = re.compile(r"-(\d+)x(\d+)(?=\.(?:jpe?g|png|webp|gif|avif)$)", re.I)
 _IMAGE_EXT = re.compile(r"\.(?:jpe?g|png|webp|gif|avif)(?:$|\?)", re.I)
@@ -118,21 +127,77 @@ def _assert_public_url(url: str) -> None:
         raise ProductPageError("El sitio redirigió a una red local. No se descargó nada.")
 
 
+def is_tiktok_shop_url(url: str) -> bool:
+    parsed = urlparse((url or "").strip())
+    host = (parsed.hostname or "").lower()
+    path = (parsed.path or "").lower()
+    if not host:
+        return False
+    if host in {"vt.tiktok.com", "vm.tiktok.com"}:
+        return True
+    if host == "tiktok.com" or host.endswith(".tiktok.com"):
+        if host == "shop.tiktok.com" or host.startswith("shop."):
+            return True
+        if "/view/product/" in path or path.rstrip("/").endswith("/view/product"):
+            return True
+        if "/shop/" in path or "/pdp/" in path:
+            return True
+    return False
+
+
+def _looks_like_tiktok_shop_html(html: str) -> bool:
+    text = html or ""
+    return "__MODERN_ROUTER_DATA__" in text or "__MODERN_SSR_DATA__" in text
+
+
+def _tiktok_security_wall(html: str) -> bool:
+    sample = (html or "")[:12_000].lower()
+    return "security check" in sample and ("captcha" in sample or "verify to continue" in sample)
+
+
+def _tiktokish_host(url: str) -> bool:
+    host = (urlparse(url).hostname or "").lower()
+    return (
+        is_tiktok_shop_url(url)
+        or "tiktok" in host
+        or host.endswith("ibyteimg.com")
+        or "tiktokcdn" in host
+    )
+
+
+def _request_headers(url: str, *, image: bool = False) -> dict[str, str]:
+    if not _tiktokish_host(url):
+        return {"User-Agent": USER_AGENT}
+    headers = {
+        "User-Agent": BROWSER_USER_AGENT,
+        "Accept-Language": "es-MX,es;q=0.9,en;q=0.8",
+        "Referer": "https://www.tiktok.com/",
+    }
+    if image:
+        headers["Accept"] = "image/avif,image/webp,image/apng,image/*,*/*;q=0.8"
+    else:
+        headers["Accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+    return headers
+
+
 def fetch_html(url: str) -> tuple[str, str]:
     safe = validate_product_url(url)
+    limit = MAX_TIKTOK_HTML_BYTES if is_tiktok_shop_url(safe) else MAX_HTML_BYTES
     try:
-        with httpx.Client(follow_redirects=True, timeout=FETCH_TIMEOUT, headers={"User-Agent": USER_AGENT}) as client:
+        with httpx.Client(follow_redirects=True, timeout=FETCH_TIMEOUT, headers=_request_headers(safe)) as client:
             response = client.get(safe)
     except httpx.HTTPError as exc:
         raise ProductPageError("No se pudo abrir la ficha del producto. Revisa el enlace e inténtalo de nuevo.") from exc
     _assert_public_url(str(response.url))
+    if is_tiktok_shop_url(str(response.url)):
+        limit = MAX_TIKTOK_HTML_BYTES
     if response.status_code >= 400:
         raise ProductPageError(f"La ficha respondió HTTP {response.status_code}. No se inventan fotos.")
     content_type = (response.headers.get("content-type") or "").lower()
     if "html" not in content_type and "xml" not in content_type and content_type:
         raise ProductPageError("El enlace no devolvió una página de producto.")
-    body = response.content[: MAX_HTML_BYTES + 1]
-    if len(body) > MAX_HTML_BYTES:
+    body = response.content[: limit + 1]
+    if len(body) > limit:
         raise ProductPageError("La página es demasiado grande para leer la galería.")
     html = body.decode(response.encoding or "utf-8", errors="replace")
     return html, str(response.url)
@@ -333,6 +398,189 @@ def extract_product_images(html: str, page_url: str) -> list[str]:
     return []
 
 
+def _parse_json_payload(raw: str):
+    text = (raw or "").strip()
+    if not text:
+        return None
+    if text[0] not in "{[":
+        brace = text.find("{")
+        bracket = text.find("[")
+        starts = [index for index in (brace, bracket) if index >= 0]
+        if not starts:
+            return None
+        text = text[min(starts) :]
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        return None
+
+
+def _maybe_nested_json(value):
+    if isinstance(value, str):
+        stripped = value.strip()
+        if stripped[:1] in "{[":
+            parsed = _parse_json_payload(stripped)
+            if parsed is not None:
+                return parsed
+    return value
+
+
+def _image_urls(node) -> tuple[str, list[str]]:
+    if isinstance(node, str):
+        return "", [node] if node.strip() else []
+    if not isinstance(node, dict):
+        return "", []
+    uri = str(node.get("uri") or node.get("thumb_uri") or "").strip()
+    urls: list[str] = []
+    for key in ("url_list", "thumb_url_list"):
+        raw = node.get(key) or []
+        if isinstance(raw, str):
+            raw = [raw]
+        if isinstance(raw, list):
+            for item in raw:
+                if isinstance(item, str) and item.strip():
+                    urls.append(item.strip())
+                elif isinstance(item, dict):
+                    nested_uri, nested_urls = _image_urls(item)
+                    if nested_uri and not uri:
+                        uri = nested_uri
+                    urls.extend(nested_urls)
+    for key in ("url", "thumb_url"):
+        extra = node.get(key)
+        if isinstance(extra, str) and extra.strip():
+            urls.append(extra.strip())
+    seen: set[str] = set()
+    unique = []
+    for item in urls:
+        if item not in seen:
+            seen.add(item)
+            unique.append(item)
+    return uri, unique
+
+
+def _product_info_from_node(node) -> dict | None:
+    if not isinstance(node, dict):
+        return None
+    images = node.get("images")
+    sale_props = node.get("sale_props")
+    base = node.get("product_base") if isinstance(node.get("product_base"), dict) else {}
+    if not isinstance(images, list):
+        images = base.get("images") if isinstance(base, dict) else None
+    if not isinstance(sale_props, list):
+        sale_props = base.get("sale_props") if isinstance(base, dict) else None
+    if isinstance(images, list) and images and isinstance(sale_props, list):
+        return {"images": images, "sale_props": sale_props}
+    if isinstance(images, list) and images and "sale_props" in node:
+        return {"images": images, "sale_props": sale_props or []}
+    return None
+
+
+def _walk_tiktok_nodes(node) -> list:
+    found = []
+    node = _maybe_nested_json(node)
+    if isinstance(node, dict):
+        found.append(node)
+        info = node.get("product_info")
+        if info is not None:
+            found.extend(_walk_tiktok_nodes(info))
+        for value in node.values():
+            found.extend(_walk_tiktok_nodes(value))
+    elif isinstance(node, list):
+        for item in node:
+            found.extend(_walk_tiktok_nodes(item))
+    return found
+
+
+def _tiktok_payloads(html: str) -> list:
+    payloads = []
+    for raw in _TIKTOK_SCRIPT.findall(html or ""):
+        parsed = _parse_json_payload(raw)
+        if parsed is not None:
+            payloads.append(parsed)
+    return payloads
+
+
+def _best_product_info(payloads: list) -> dict | None:
+    best = None
+    best_count = 0
+    for payload in payloads:
+        for node in _walk_tiktok_nodes(payload):
+            info = _product_info_from_node(node)
+            if not info:
+                continue
+            count = len(info.get("images") or [])
+            if count > best_count:
+                best = info
+                best_count = count
+    return best
+
+
+def _photo_key(uri: str, urls: list[str]) -> str:
+    if uri:
+        return f"uri:{uri}"
+    if urls:
+        return f"url:{_canonical_key(urls[0])}"
+    return ""
+
+
+def extract_tiktok_shop_photos(html: str, page_url: str) -> list[dict]:
+    """Lee galería y variantes del JSON embebido de una ficha de TikTok Shop."""
+    info = _best_product_info(_tiktok_payloads(html))
+    if not info:
+        return []
+    photos: list[dict] = []
+    index_by_key: dict[str, int] = {}
+
+    def add_photo(node, label: str = "") -> None:
+        uri, raw_urls = _image_urls(node)
+        urls = []
+        for item in raw_urls:
+            absolute = _abs(item, page_url)
+            if absolute:
+                urls.append(absolute)
+        if not urls:
+            return
+        key = _photo_key(uri, urls)
+        if not key:
+            return
+        current = index_by_key.get(key)
+        if current is None:
+            index_by_key[key] = len(photos)
+            photos.append({"urls": urls, "uri": uri, "label": label})
+            return
+        if label and not photos[current]["label"]:
+            photos[current]["label"] = label
+        elif label and photos[current]["label"] and label not in photos[current]["label"]:
+            photos[current]["label"] = f"{photos[current]['label']} / {label}"
+
+    for item in info.get("images") or []:
+        add_photo(item)
+    for prop in info.get("sale_props") or []:
+        if not isinstance(prop, dict):
+            continue
+        for value in prop.get("sale_prop_values") or []:
+            if not isinstance(value, dict):
+                continue
+            image = value.get("image")
+            if not image:
+                continue
+            name = str(value.get("prop_value") or value.get("prop_value_name") or "").strip()
+            add_photo(image, name)
+    return photos[:MAX_PHOTOS]
+
+
+def extract_gallery_photos(html: str, page_url: str, source_url: str = "") -> list[dict]:
+    if (
+        is_tiktok_shop_url(source_url)
+        or is_tiktok_shop_url(page_url)
+        or _looks_like_tiktok_shop_html(html)
+    ):
+        found = extract_tiktok_shop_photos(html, page_url)
+        if found:
+            return found
+    return [{"urls": [url], "uri": "", "label": ""} for url in extract_product_images(html, page_url)]
+
+
 def _decode_image(payload: bytes) -> np.ndarray | None:
     array = np.frombuffer(payload, dtype=np.uint8)
     image = cv2.imdecode(array, cv2.IMREAD_COLOR)
@@ -342,7 +590,9 @@ def _decode_image(payload: bytes) -> np.ndarray | None:
 def download_image(url: str) -> bytes:
     _assert_public_url(url)
     try:
-        with httpx.Client(follow_redirects=True, timeout=FETCH_TIMEOUT, headers={"User-Agent": USER_AGENT}) as client:
+        with httpx.Client(
+            follow_redirects=True, timeout=FETCH_TIMEOUT, headers=_request_headers(url, image=True)
+        ) as client:
             response = client.get(url)
     except httpx.HTTPError as exc:
         raise ProductPageError("No se pudo descargar una foto de la ficha.") from exc
@@ -355,6 +605,19 @@ def download_image(url: str) -> bytes:
     if _decode_image(payload) is None:
         raise ProductPageError("Un archivo de la ficha no es una imagen legible.")
     return payload
+
+
+def download_first_image(urls: list[str]) -> tuple[bytes, str]:
+    last_error: ProductPageError | None = None
+    for url in urls:
+        try:
+            return download_image(url), url
+        except ProductPageError as exc:
+            last_error = exc
+            continue
+    if last_error:
+        raise last_error
+    raise ProductPageError("No se pudo descargar una foto de la ficha.")
 
 
 def _save_preview(payload: bytes, dest: Path) -> tuple[int, int]:
@@ -377,33 +640,42 @@ def cache_gallery(url: str, html: str | None = None, page_url: str | None = None
     else:
         page_url = page_url or url
         validate_product_url(url)
-    images = extract_product_images(html, page_url or url)
-    if not images:
+    photos_found = extract_gallery_photos(html, page_url or url, source_url=url)
+    if not photos_found:
+        if (
+            is_tiktok_shop_url(url) or is_tiktok_shop_url(page_url or "") or _looks_like_tiktok_shop_html(html)
+        ) and _tiktok_security_wall(html):
+            raise ProductPageError(
+                "TikTok Shop pidió una verificación de seguridad y no entregó la ficha. "
+                "Abre el enlace en el navegador o sube las fotos de tu publicación."
+            )
         raise ProductPageError("No se encontraron fotos de la ficha en ese enlace.")
     gallery_id = hashlib.sha256((page_url or url).encode("utf-8")).hexdigest()[:16]
     folder = gallery_dir(gallery_id)
     folder.mkdir(parents=True, exist_ok=True)
     photos = []
-    for index, image_url in enumerate(images, start=1):
+    for index, item in enumerate(photos_found, start=1):
         photo_id = f"ref{index:02d}"
         original = folder / f"{photo_id}.bin"
         preview = folder / f"{photo_id}.jpg"
         try:
-            payload = download_image(image_url)
+            payload, image_url = download_first_image(item.get("urls") or [])
         except ProductPageError:
             continue
         original.write_bytes(payload)
         width, height = _save_preview(payload, preview)
-        photos.append(
-            {
-                "id": photo_id,
-                "source_url": image_url,
-                "preview_url": f"/api/product-galleries/{gallery_id}/{photo_id}.jpg",
-                "width": width,
-                "height": height,
-                "selected": True,
-            }
-        )
+        photo = {
+            "id": photo_id,
+            "source_url": image_url,
+            "preview_url": f"/api/product-galleries/{gallery_id}/{photo_id}.jpg",
+            "width": width,
+            "height": height,
+            "selected": True,
+        }
+        label = str(item.get("label") or "").strip()
+        if label:
+            photo["label"] = label
+        photos.append(photo)
     if not photos:
         raise ProductPageError("Las fotos de la ficha no se pudieron descargar.")
     meta = {
