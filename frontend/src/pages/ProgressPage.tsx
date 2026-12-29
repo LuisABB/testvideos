@@ -42,11 +42,11 @@ export default function ProgressPage() {
       {!analysis && <p>Consultando el avance…</p>}
       {analysis && (
         <section className="card">
-          <p>{analysis.stage}</p>
+          <p>{Math.round(analysis.progress * 100)} % · {analysis.stage}</p>
           <div className="bar" aria-label="Avance">
             <span style={{ width: `${Math.round(analysis.progress * 100)}%` }} />
           </div>
-          <p className="muted">{Math.round(analysis.progress * 100)} %. El porcentaje corresponde a la etapa real, no a una simulación.</p>
+          <p className="muted">El porcentaje corresponde a la etapa real, no a una simulación. Llega a 100 % solo al terminar.</p>
           {analysis.status === "error" && <p className="error">{analysis.error}</p>}
           {analysis.status === "done" && (
             <Link className="button" to={`/informe/${analysis.id}`}>Ver el informe</Link>

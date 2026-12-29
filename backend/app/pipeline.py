@@ -115,9 +115,16 @@ def run_analysis(
     generation_prompt: str | None = None,
     prompt_fn=None,
 ) -> dict:
-    progress(0.08, "Leyendo fotogramas y midiendo movimiento")
-    motion, _samples = analyze_video(str(video_path), settings)
-    progress(0.42, "Guardando capturas de los tramos marcados")
+    from app.progress import ProgressTracker
+
+    tracker = ProgressTracker(progress, has_product=bool(product_refs))
+    tracker.stage("local", 0.0, "Midiendo movimiento y al presentador")
+    motion, _samples = analyze_video(
+        str(video_path),
+        settings,
+        progress=lambda sub, detail: tracker.stage("local", sub, detail),
+    )
+    tracker.stage("frames", 0.0, "Guardando capturas de los tramos marcados")
     evidence_dir.mkdir(parents=True, exist_ok=True)
     times = {0.0, max(0.0, motion["duration_s"] - 0.05)}
     for finding in motion["findings"]:
@@ -131,7 +138,11 @@ def run_analysis(
     while cursor < motion["duration_s"] and len(times) < max_times:
         times.add(round(cursor, 3))
         cursor += step
-    frames = grab_frames(video_path, sorted(times))
+    frames = grab_frames(
+        video_path,
+        sorted(times),
+        progress=lambda sub, detail: tracker.stage("frames", 0.15 + 0.55 * sub, detail),
+    )
     evidence_map: dict[str, list] = {}
     for finding in motion["findings"]:
         stamps = [finding["start_s"], (finding["start_s"] + finding["end_s"]) / 2]
@@ -146,11 +157,11 @@ def run_analysis(
         finding["evidence"] = saved
         evidence_map[finding["id"]] = saved
 
-    progress(0.58, "Leyendo texto en pantalla")
+    tracker.stage("frames", 0.75, "Leyendo texto en pantalla")
     ocr = read_frames(frames)
     fragments = list(ocr.get("fragments") or [])
 
-    progress(0.7, "Revisando audio")
+    tracker.stage("frames", 0.9, "Revisando audio")
     allow_audio = bool(settings.get("allow_external_transcription"))
     audio_raw = analyze_audio(video_path, video, allow_audio)
     transcript_fragments = []
@@ -206,7 +217,7 @@ def run_analysis(
         "ocr_status": ocr["status"],
     }
 
-    progress(0.85, "Revisando indicios y políticas")
+    tracker.stage("ai_video", 0.0, "Revisando indicios y políticas")
     aspect_count = sum(1 for item in motion["findings"] if item["type"] == "aspect_change")
     ai_score, ai_category, indicators = indicator_score(motion, aspect_count)
     observations = local_observations(motion)
@@ -331,8 +342,16 @@ def run_analysis(
         limitations.append(ocr["detail"])
     product = None
     if product_refs:
-        progress(0.9, "Comparando el producto con las fotos de la ficha")
+        tracker.stage("product_scan", 0.0, "Comparando el producto con las fotos de la ficha")
         from app.product_match import compare_product
+
+        def product_progress(sub, detail):
+            text = str(detail or "")
+            lowered = text.casefold()
+            if "juez" in lowered or "claude" in lowered or "gpt" in lowered:
+                tracker.stage("judges", sub, text)
+            else:
+                tracker.stage("product_scan", sub, text)
 
         product = compare_product(
             product_refs,
@@ -343,6 +362,7 @@ def run_analysis(
             product_url or "",
             vision_fn=vision_fn,
             reference_origin=reference_origin,
+            progress=product_progress,
         )
         limitations.append(product["detail"])
         policies = relate(
@@ -366,7 +386,7 @@ def run_analysis(
                 "participation_notes": [motion.get("participation", {}).get("detail") or ""],
             }
         )
-    progress(0.97, "Cerrando el informe")
+    tracker.stage("report", 0.2, "Cerrando el informe")
     report = build_report(
         video,
         analysis_id,
@@ -380,14 +400,16 @@ def run_analysis(
         limitations,
         product=product,
     )
-    progress(0.98, "Analizando el informe y el prompt")
+    tracker.stage("prompt", 0.05, "Redactando el prompt corregido")
     from app.prompt_correccion import attach_prompt_correction, clip_original_prompt
 
     report["prompt_entrada"] = clip_original_prompt(generation_prompt)
-    return attach_prompt_correction(
+    updated = attach_prompt_correction(
         report,
         original_prompt=report["prompt_entrada"],
         evidence_dir=evidence_dir,
         product_refs=product_refs,
         call_fn=prompt_fn,
     )
+    tracker.stage("prompt", 1.0, "Prompt corregido listo")
+    return updated

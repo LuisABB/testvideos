@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import base64
 import os
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import cv2
 import httpx
@@ -348,6 +348,7 @@ def run_dual_judges(
     pair_fn=None,
     primary_fn=None,
     secondary_fn=None,
+    progress=None,
 ) -> dict:
     items = build_judge_items(references, frames, pair_fn)
     if not items:
@@ -359,11 +360,27 @@ def run_dual_judges(
         }
     primary_call = primary_fn or call_claude_judge
     secondary_call = secondary_fn or call_openai_judge
+    if progress:
+        progress(0.0, "Revisando la esfera con Claude Opus y GPT (0/2)")
     with ThreadPoolExecutor(max_workers=2) as pool:
-        primary_future = pool.submit(primary_call, items)
-        secondary_future = pool.submit(secondary_call, items)
-        primary = primary_future.result()
-        secondary = secondary_future.result()
+        futures = {
+            pool.submit(primary_call, items): "primary",
+            pool.submit(secondary_call, items): "secondary",
+        }
+        results = {}
+        done = 0
+        for future in as_completed(futures):
+            role = futures[future]
+            results[role] = future.result()
+            done += 1
+            model = (results[role] or {}).get("model") or ("Claude Opus" if role == "primary" else "GPT")
+            pretty = "Claude Opus" if "claude" in str(model).lower() or "opus" in str(model).lower() else str(model)
+            if role == "secondary" and pretty == str(model):
+                pretty = "GPT" if "gpt" in str(model).lower() else pretty
+            if progress:
+                progress(done / 2, f"Revisando la esfera con {pretty} ({done}/2)")
+        primary = results["primary"]
+        secondary = results["secondary"]
     notices = []
     for result in (primary, secondary):
         if result.get("status") != "ok" and result.get("detail"):

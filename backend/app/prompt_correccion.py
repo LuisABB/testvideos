@@ -14,6 +14,8 @@ from app.config import get_settings
 from app.prompt_mejora import (
     build_improvement_prompt,
     contains_edit_language,
+    contains_placeholder_design,
+    mostly_spanish,
     repair_generation_prompt,
     variants_block_first,
 )
@@ -46,39 +48,34 @@ _ASPECT_RE = re.compile(
 _AT_TAG_RE = re.compile(r"@[A-Za-z0-9_\-]+")
 _JSON_FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.I)
 
-SYSTEM_PROMPT = """Eres un redactor de prompts para videos de producto de TikTok Shop México.
-Responde SOLO un objeto JSON, en español de México (es-MX), con estas claves:
-- analisis: diagnóstico breve. Relaciona cada hallazgo del informe con su causa probable en el prompt original (descripción vaga del producto, transición de plano de grupo a primer plano, falta de interacción de la mano, tarjeta final estática, etc.).
-- prompt_corregido: prompt completo, escrito desde cero, listo para pegar en Dreamina o Seedance. Esas herramientas no editan un video ya hecho. No escribas instrucciones de edición.
-- cambios: lista corta de frases que comparan el prompt original con el corregido. Si no hay prompt original, lista vacía o indica que se generó desde el informe.
-- sin_prompt_original: true si no se proporcionó el prompt original.
+SYSTEM_PROMPT = """You write product-video prompts for TikTok Shop Mexico.
+Reply with ONLY a JSON object. Keys:
+- analisis: short diagnosis in Mexican Spanish (es-MX). Relate each report finding to its likely cause in the original prompt.
+- prompt_corregido: complete generation prompt in ENGLISH, written from scratch, ready to paste into Dreamina or Seedance. Those tools do not edit an existing video. Do not write edit instructions. The original user prompt may be in Spanish; still write prompt_corregido in English.
+- cambios: short Spanish (es-MX) sentences comparing the original prompt with the corrected one. Empty list if there is no original prompt.
+- sin_prompt_original: true if the original prompt was not provided.
 
-Reglas duras del prompt_corregido:
-- Máximo 4000 caracteres. Apunta a 3000 o menos.
-- No escribas "vertical 9:16", "9:16", "9x16" ni ninguna mención de esa relación de aspecto.
-- No uses etiquetas con @ (nada de @imagen, @ref, @sku).
-- Empieza exactamente con el bloque Variantes: lista cada variante de color y, en cada una, el diseño correcto de la ficha (caja, correa, color de esfera, logotipo, números, índices, agujas).
-- Después de Variantes: Escena, Secuencia de tomas con tiempos de todo el video, Requisitos y Estilo.
-- Describe todas las tomas en orden, con la duración objetivo del video. No digas qué tramo conservar ni qué tramo cortar.
-- En el prompt solo afirma el diseño correcto de la ficha. Los defectos del video van en el análisis, no como si fueran la ficha.
-- Describe el producto exactamente como se ve en las fotos del SKU: por variante, color de caja, color de esfera, posición y orientación del logotipo, números o índices y agujas.
-- El producto debe verse idéntico en cada fotograma.
-- Evita transiciones que deformen el diseño: prefiere planos continuos. No pases de un plano de grupo a un primer plano salvo que el diseño quede bloqueado.
-- Pide movimiento real de la mano o del presentador.
-- No inventes especificaciones (medidas, materiales, resistencia al agua, precio).
-- No cierres con una tarjeta o pantalla final estática.
-Si no hay prompt original, genera uno igual a partir del informe y de las fotos, y dilo en el análisis.
+Hard rules for prompt_corregido:
+- English only. Maximum 4000 characters. Aim for 3000 or fewer.
+- Do not write "vertical 9:16", "9:16", "9x16" or any mention of that aspect ratio.
+- Do not use @ tags (no @imagen, @ref, @sku).
+- Start exactly with the Variants: block. List EVERY color variant shown in the video or present in the listing, not only the flagged one. Translate variant names into English (for example "Silver with black dial") and keep the original listing name in parentheses when useful.
+- For each variant give a concrete design: case color, strap/bracelet color, dial color, exact brand spelling, logo position and orientation, numerals, indices and hands. Never write placeholders such as "color of that variant".
+- After Variants: Scene, Shot sequence with timestamps for the full video, Requirements and Style.
+- If the original prompt is available, follow its creative intent (for example a group shot of all watches, then a hand lifts one). If it is not, use the report timeline: group shot first, then a close-up of each variant shown.
+- Describe every shot in order, with the target duration. Do not say which stretch to keep or cut.
+- In the prompt only state the correct listing design. Video defects belong in analisis.
+- Ask for real hand motion in a continuous shot. The product must look identical to the listing in every frame. No morphing. No static end card.
+- Do not invent specifications (measurements, materials, water resistance, price).
+If there is no original prompt, still generate a complete English prompt from the report and the photos, and say so in analisis.
 """
 
 
 def prompt_model() -> str:
-    """MARCO_PROMPT_MODEL, luego OPENAI_VISION_MODEL, luego gpt-5.4."""
+    """MARCO_PROMPT_MODEL, o gpt-5.4. No hereda OPENAI_VISION_MODEL."""
     dedicated = os.environ.get("MARCO_PROMPT_MODEL", "").strip()
     if dedicated:
         return dedicated
-    shared = os.environ.get("OPENAI_VISION_MODEL", "").strip()
-    if shared:
-        return shared
     settings = get_settings()
     configured = (getattr(settings, "prompt_model", "") or "").strip()
     return configured or DEFAULT_PROMPT_MODEL
@@ -295,7 +292,9 @@ def _user_content(report: dict, original_prompt: str, images: list[dict], retry_
         + "\n\nPrompt original con el que se generó el video:\n"
         + original_block
         + "\n\nLas imágenes siguientes son las fotos de la ficha (SKU) y, si hay desajuste, "
-        "el cuadro del video junto a la foto del SKU emparejado. Describe el diseño exacto que ves."
+        "el cuadro del video junto a la foto del SKU emparejado. Describe el diseño exacto que ves. "
+        "prompt_corregido debe ir en inglés, empezar por Variants: y listar TODAS las variantes "
+        "de la ficha y del video, no solo la marcada. analisis y cambios van en español."
     )
     if retry_note:
         text += "\n\n" + retry_note
@@ -304,6 +303,17 @@ def _user_content(report: dict, original_prompt: str, images: list[dict], retry_
         content.append({"type": "text", "text": item["label"]})
         content.append(_image_part(item["b64"]))
     return content
+
+
+def _api_error_message(response) -> str:
+    try:
+        payload = response.json()
+    except ValueError:
+        return (response.text or "").strip()[:240]
+    error = payload.get("error") if isinstance(payload, dict) else None
+    if isinstance(error, dict):
+        return str(error.get("message") or error.get("code") or "").strip()[:240]
+    return (response.text or "").strip()[:240]
 
 
 def call_prompt_model(content: list[dict]) -> dict:
@@ -316,30 +326,48 @@ def call_prompt_model(content: list[dict]) -> dict:
     from app.providers.sequence_contract import extract_openai_message_text
 
     model = prompt_model()
+    body = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": content},
+        ],
+        "max_completion_tokens": 8000,
+        "response_format": {"type": "json_object"},
+    }
     try:
-        response = post_chat_completions(
-            settings.openai_api_key,
-            {
-                "model": model,
-                "messages": [
-                    {"role": "system", "content": SYSTEM_PROMPT},
-                    {"role": "user", "content": content},
-                ],
-                "max_completion_tokens": 2500,
-                "response_format": {"type": "json_object"},
-            },
-            timeout=180,
-        )
-    except httpx.HTTPError:
+        response = post_chat_completions(settings.openai_api_key, body, timeout=180)
+        if response.status_code >= 400 and "response_format" in (response.text or "").lower():
+            retry_body = dict(body)
+            retry_body.pop("response_format", None)
+            response = post_chat_completions(settings.openai_api_key, retry_body, timeout=180)
+    except httpx.TimeoutException:
         return {
             "status": "error",
-            "detail": "No se pudo contactar al modelo. Se usa la plantilla del informe.",
+            "detail": (
+                f"El modelo {model} no respondió a tiempo (timeout de 180 s). "
+                "Se usa la plantilla del informe."
+            ),
+            "payload": None,
+        }
+    except httpx.HTTPError as exc:
+        return {
+            "status": "error",
+            "detail": (
+                f"No se pudo contactar al modelo {model}: {exc.__class__.__name__}. "
+                "Se usa la plantilla del informe."
+            ),
             "payload": None,
         }
     if response.status_code >= 400:
+        extra = _api_error_message(response)
+        suffix = f" {extra}" if extra else ""
         return {
             "status": "error",
-            "detail": f"El modelo respondió HTTP {response.status_code}. Se usa la plantilla del informe.",
+            "detail": (
+                f"El modelo {model} respondió HTTP {response.status_code}.{suffix} "
+                "Se usa la plantilla del informe."
+            ),
             "payload": None,
         }
     try:
@@ -349,7 +377,10 @@ def call_prompt_model(content: list[dict]) -> dict:
     except (KeyError, IndexError, TypeError, ValueError, json.JSONDecodeError):
         return {
             "status": "error",
-            "detail": "El modelo no devolvió un análisis usable. Se usa la plantilla del informe.",
+            "detail": (
+                f"El modelo {model} no devolvió un análisis usable. "
+                "Se usa la plantilla del informe."
+            ),
             "payload": None,
         }
     return {"status": "ok", "detail": f"Análisis con {model}.", "payload": payload, "model": model}
@@ -368,10 +399,22 @@ def _normalize_changes(value) -> list[str]:
     return lines
 
 
+def _prompt_violations(prompt: str) -> bool:
+    return (
+        contains_forbidden_aspect(prompt)
+        or contains_at_tag(prompt)
+        or len(prompt) > MAX_PROMPT_CHARS
+        or contains_edit_language(prompt)
+        or not variants_block_first(prompt)
+        or mostly_spanish(prompt)
+        or contains_placeholder_design(prompt)
+    )
+
+
 def _fallback_block(report: dict, original_prompt: str, notice: str) -> dict:
-    template = report.get("prompt_mejora") or build_improvement_prompt(report)
-    if contains_edit_language(template) or not variants_block_first(template):
-        template = build_improvement_prompt(report)
+    template = report.get("prompt_mejora") or build_improvement_prompt(report, original_prompt)
+    if _prompt_violations(template) or not variants_block_first(template):
+        template = build_improvement_prompt(report, original_prompt)
     cleaned = enforce_prompt_rules(repair_generation_prompt(template, report))
     return {
         "status": "fallback",
@@ -401,9 +444,7 @@ def _success_block(
     prompt = enforce_prompt_rules(str(payload.get("prompt_corregido") or payload.get("prompt") or ""))
     if not analisis or not prompt:
         return None
-    if contains_forbidden_aspect(prompt) or contains_at_tag(prompt) or len(prompt) > MAX_PROMPT_CHARS:
-        return None
-    if contains_edit_language(prompt) or not variants_block_first(prompt):
+    if _prompt_violations(prompt):
         return None
     changes = _normalize_changes(payload.get("cambios") or payload.get("cambios_vs_tu_prompt"))
     missing_original = not bool(original_prompt)
@@ -436,6 +477,8 @@ def build_prompt_correction(
     original = clip_original_prompt(original_prompt if original_prompt is not None else report.get("prompt_entrada"))
     settings = get_settings()
     caller = call_fn
+    # El prompt corregido solo depende de OPENAI_API_KEY. No mira allow_external_ai
+    # ni AI_PROVIDER: esos interruptores son del módulo de video.
     if caller is None:
         if not settings.openai_api_key:
             return _fallback_block(report, original, NOTICE_NO_KEY)
@@ -459,20 +502,15 @@ def build_prompt_correction(
             continue
         payload = result["payload"]
         raw_prompt = str(payload.get("prompt_corregido") or payload.get("prompt") or "")
-        violated = (
-            contains_forbidden_aspect(raw_prompt)
-            or contains_at_tag(raw_prompt)
-            or len(raw_prompt) > MAX_PROMPT_CHARS
-            or contains_edit_language(raw_prompt)
-            or not variants_block_first(raw_prompt)
-        )
+        violated = _prompt_violations(raw_prompt)
         block = _success_block(report, original, payload, result.get("model"))
         if violated:
             retry_note = (
                 "La respuesta anterior no cumplió las reglas. "
-                "Reescribe prompt_corregido desde cero: empieza por Variantes:, "
-                "describe todas las tomas del video, máximo 4000 caracteres, "
-                "sin 9:16, sin etiquetas con @ y sin decir qué tramo conservar o cortar."
+                "Reescribe prompt_corregido en inglés, desde cero: empieza por Variants:, "
+                "lista todas las variantes con diseño concreto, describe todas las tomas, "
+                "máximo 4000 caracteres, sin 9:16, sin etiquetas con @ y sin decir qué tramo "
+                "conservar o cortar. analisis y cambios siguen en español."
             )
             if block:
                 kept = block
@@ -527,15 +565,22 @@ def attach_prompt_correction(
         original_prompt if original_prompt is not None else updated.get("prompt_entrada")
     )
     updated["prompt_entrada"] = original
-    if updated.get("prompt_correccion") and original_prompt is None and call_fn is None:
+    existing = updated.get("prompt_correccion") or {}
+    existing_prompt = str(existing.get("prompt_corregido") or "")
+    legacy = bool(existing_prompt) and (
+        existing_prompt.lstrip().startswith("Variantes:") or mostly_spanish(existing_prompt)
+    )
+    if existing and original_prompt is None and call_fn is None and not legacy:
         return updated
     if not allow_model and call_fn is None:
         notice = NOTICE_NO_KEY if not get_settings().openai_api_key else (
             "Este informe se abrió sin volver a llamar al modelo. "
             "Se muestra el prompt de plantilla armado con el informe."
         )
+        updated["prompt_mejora"] = build_improvement_prompt(updated, original)
         updated["prompt_correccion"] = _fallback_block(updated, original, notice)
         return updated
+    updated["prompt_mejora"] = build_improvement_prompt(updated, original)
     updated["prompt_correccion"] = build_prompt_correction(
         updated,
         original_prompt=original,

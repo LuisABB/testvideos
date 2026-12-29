@@ -310,8 +310,12 @@ def _execute(
         return
     path = video_dir(video_id) / video["stored_name"]
 
+    last_progress = {"value": 0.0}
+
     def progress(fraction: float, stage: str) -> None:
-        update_analysis(analysis_id, progress=round(fraction, 3), stage=stage)
+        value = max(last_progress["value"], min(0.99, float(fraction)))
+        last_progress["value"] = value
+        update_analysis(analysis_id, progress=round(value, 3), stage=stage)
 
     try:
         from app.pipeline import run_analysis

@@ -249,14 +249,37 @@ def _pair_image(item: tuple) -> np.ndarray:
 
 
 def _ref_source(item: tuple) -> str:
-    if len(item) > 3 and isinstance(item[3], str) and item[3]:
-        return item[3]
     for part in item[2:]:
         if isinstance(part, str) and part.startswith(("http://", "https://", "upload://")):
             return part
+    if len(item) > 3 and isinstance(item[3], str) and item[3].startswith(("http://", "https://", "upload://")):
+        return item[3]
     if len(item) > 2 and isinstance(item[2], str) and not str(item[2]).startswith("/"):
-        return item[2]
+        if not _looks_like_variant_label(item[2]):
+            return item[2]
     return ""
+
+
+def _looks_like_variant_label(text: str) -> bool:
+    folded = (text or "").strip().casefold()
+    if not folded or folded.startswith(("http://", "https://", "upload://", "/")):
+        return False
+    tokens = ("azul", "dorado", "negro", "plateado", "plata", "oro", "blue", "gold", "black", "silver")
+    return any(token in folded for token in tokens) or len(folded.split()) <= 4
+
+
+def _ref_label(item: tuple) -> str:
+    for part in reversed(item[2:]):
+        if not isinstance(part, str) or not part.strip():
+            continue
+        if part.startswith(("http://", "https://", "upload://", "/")):
+            continue
+        if part in {"Foto de referencia", "Fotos de referencia"}:
+            continue
+        return part.strip()
+    source = _ref_source(item)
+    stem = source.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+    return stem.replace("_", " ").replace("-", " ").strip()
 
 
 def _hist_correl(left: np.ndarray | None, right: np.ndarray | None) -> float:
@@ -812,7 +835,11 @@ def _image_part(encoded: str) -> dict:
     return {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{encoded}", "detail": "high"}}
 
 
-def call_product_vision(references: list[tuple[str, np.ndarray]], frames: list[tuple[float, np.ndarray]]) -> dict:
+def call_product_vision(
+    references: list[tuple[str, np.ndarray]],
+    frames: list[tuple[float, np.ndarray]],
+    progress=None,
+) -> dict:
     status = product_vision_status()
     if not status["available"]:
         return {"status": "unavailable", "detail": status["detail"], "payload": None, "judges": {}}
@@ -822,7 +849,7 @@ def call_product_vision(references: list[tuple[str, np.ndarray]], frames: list[t
     chosen_frames = frames[:MAX_FRAME_SEND]
     if not selected_refs or not chosen_frames:
         return {"status": "error", "detail": "No se pudieron preparar las fotos para comparar.", "payload": None, "judges": {}}
-    result = run_dual_judges(selected_refs, chosen_frames, pair_fn=closest_reference)
+    result = run_dual_judges(selected_refs, chosen_frames, pair_fn=closest_reference, progress=progress)
     result["detail"] = status["detail"] + " " + (result.get("detail") or "")
     return result
 
@@ -1010,7 +1037,7 @@ def _pair_payload(chosen: tuple, frame_info: dict, extras: list[tuple] | None = 
     payload = {
         "reference_id": chosen[0],
         "reference_url": _ref_url(chosen) or (chosen[2] if len(chosen) > 2 else ""),
-        "reference_label": "Foto de referencia",
+        "reference_label": _ref_label(chosen) or "Foto de referencia",
         "frame_url": frame_info["url"],
         "frame_label": "Cuadro del video",
         "t": frame_info["t"],
@@ -1108,11 +1135,14 @@ def compare_product(
     product_url: str,
     vision_fn=None,
     reference_origin: str = "url",
+    progress=None,
 ) -> dict:
     loaded_refs: list[tuple] = []
     saved_refs = []
     evidence_dir.mkdir(parents=True, exist_ok=True)
-    for ref_id, path, source_url in references:
+    for item in references:
+        ref_id, path, source_url = item[0], item[1], item[2] if len(item) > 2 else ""
+        given_label = str(item[3]).strip() if len(item) > 3 else ""
         try:
             image = load_bgr(path)
         except ValueError:
@@ -1120,11 +1150,24 @@ def compare_product(
         name = f"ref_{ref_id}.jpg"
         save_jpeg(image, evidence_dir / name, max_width=720)
         url = f"/api/analyses/{analysis_id}/evidence/{name}"
-        loaded_refs.append((ref_id, image, url, source_url))
-        saved_refs.append({"id": ref_id, "url": url, "source_url": source_url, "label": "Foto de referencia"})
+        loaded_refs.append((ref_id, image, url, source_url, given_label))
+        label = given_label
+        if not label:
+            from app.dial_inspect import variant_label_for_sku, sku_profile
+
+            profile = sku_profile(image)
+            label = variant_label_for_sku(profile, image)
+        saved_refs.append({"id": ref_id, "url": url, "source_url": source_url, "label": label or "Foto de referencia"})
     from app.dial_inspect import inspect_frames_against_skus, merge_mismatch_spans, side_by_side
 
-    dial_scan = inspect_frames_against_skus(frames, loaded_refs, closest_reference) if loaded_refs else {
+    if progress:
+        progress(0.05, f"Revisando la esfera contra la ficha (0/{max(1, len(frames))})")
+    dial_scan = inspect_frames_against_skus(
+        frames,
+        loaded_refs,
+        closest_reference,
+        progress=progress,
+    ) if loaded_refs else {
         "observations": [],
         "mismatches": [],
         "profiles": {},
@@ -1174,7 +1217,8 @@ def compare_product(
                 continue
             pair["reference_id"] = chosen_ref[0]
             pair["reference_url"] = chosen_ref[2]
-            pair["reference_label"] = "Foto de referencia"
+            label_row = next((item for item in saved_refs if str(item["id"]) == str(chosen_ref[0])), None)
+            pair["reference_label"] = (label_row or {}).get("label") or "Foto de referencia"
             pair.pop("matching_reference_ids", None)
             pair.pop("matching_reference_urls", None)
             if nearest.get("comparison", {}).get("mismatch"):
@@ -1190,6 +1234,18 @@ def compare_product(
     }
     if origin_note:
         comparison["origin_note"] = origin_note
+    timeline = []
+    for obs in dial_scan.get("observations") or []:
+        ref = next((item for item in saved_refs if str(item["id"]) == str(obs.get("reference_id"))), None)
+        timeline.append(
+            {
+                "t": obs.get("t"),
+                "reference_id": obs.get("reference_id"),
+                "variant": (ref or {}).get("label") or obs.get("variant"),
+                "label": (ref or {}).get("label") or obs.get("variant"),
+            }
+        )
+    comparison["variant_timeline"] = timeline
     if not loaded_refs:
         detail = "No se pudieron leer las fotos de referencia."
         return {
@@ -1203,7 +1259,9 @@ def compare_product(
             "formula": "Sin fotos legibles no hay puntuación de coincidencia.",
         }
     vision_refs = select_references_for_vision(loaded_refs)
-    vision = (vision_fn or call_product_vision)(
+    if progress:
+        progress(0.72, "Revisando la esfera con los jueces (0/2)")
+    vision = (vision_fn or (lambda refs, frames: call_product_vision(refs, frames, progress=progress)))(
         [(item[0], item[1], item[3] if len(item) > 3 else "") for item in vision_refs],
         [(stamp, frame) for stamp, frame, _score in chosen_frames],
     )

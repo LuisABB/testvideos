@@ -60,11 +60,11 @@ def _labeled(folder: str, filename: str) -> dict:
 
 def _assert_generation_prompt(prompt: str) -> None:
     assert variants_block_first(prompt)
-    assert prompt.lstrip().startswith("Variantes:")
-    assert "Escena:" in prompt
-    assert "Secuencia de tomas:" in prompt
-    assert "Requisitos:" in prompt
-    assert "Estilo:" in prompt
+    assert prompt.lstrip().startswith("Variants:")
+    assert "Scene:" in prompt
+    assert "Shot sequence:" in prompt
+    assert "Requirements:" in prompt
+    assert "Style:" in prompt
     assert "Qué conservar" not in prompt
     assert "consérvalo" not in prompt
     assert "Conserva la duración original" not in prompt
@@ -73,8 +73,10 @@ def _assert_generation_prompt(prompt: str) -> None:
     assert "9:16" not in prompt
     assert "@" not in prompt
     assert len(prompt) <= 4000
-    assert "contenido generado por IA" in prompt
-    assert "Sin tarjeta" in prompt or "pantalla final" in prompt
+    assert "AI content" in prompt or "AI-generated" in prompt
+    assert "static end card" in prompt
+    assert "color of that variant" not in prompt
+    assert "del color de esa variante" not in prompt
 
 
 def test_times_match_the_report_clock():
@@ -90,9 +92,9 @@ def test_false_case_is_a_full_generation_prompt():
     assert score == report["global_risk_score"] == 100.0
     _assert_generation_prompt(prompt)
     assert "CURREN" in prompt
-    assert "15.0 segundos" in prompt
+    assert "15.0 seconds" in prompt
     assert "0:00.0" in prompt
-    assert "mano" in prompt
+    assert "hand" in prompt.lower()
     assert "MAD" not in prompt
     assert "50m" not in prompt
     assert "Reino Unido" not in prompt
@@ -146,8 +148,8 @@ def test_claim_and_qr_stay_out_of_invented_specs():
     text = updated["prompt_mejora"]
     _assert_generation_prompt(text)
     assert "50m" not in text
-    assert "Sin códigos QR" in text
-    assert "resistencia al agua" in text
+    assert "QR" in text
+    assert "water-resistance" in text
     again = attach_prompt(updated)
     assert again is updated
 
@@ -183,14 +185,14 @@ def test_mismatch_splits_video_defects_from_listing_design():
     assert "faltan" not in listing
     prompt = build_improvement_prompt(_report([finding], metadata={"duration_s": 15.0}))
     _assert_generation_prompt(prompt)
-    assert "En el video, de 0:01.6 a 0:01.8:" in prompt
-    assert "En la ficha:" in prompt
+    assert "In the video from 0:01.6 to 0:01.8" in prompt
+    assert "On the listing:" in prompt
     assert "En la ficha se ve: los índices son barras gruesas" not in prompt
-    variants = prompt.split("Escena:")[0]
+    variants = prompt.split("Scene:")[0]
     assert "faltan los números" not in variants
     assert "logotipo está deformado" not in variants
-    assert "números 12/3/6/9 en su sitio" in variants
-    assert "Evitar:" in prompt
+    assert "12/3/6/9" in variants
+    assert "Avoid:" in prompt
     assert "subesferas" not in prompt
     assert "ventana de fecha" not in prompt
 
@@ -207,7 +209,7 @@ def test_repair_puts_variants_first_and_drops_edit_language():
     assert variants_block_first(repaired)
     assert "consérvalo" not in repaired
     assert "Corta o rehaz" not in repaired
-    assert "La mano gira el reloj." in repaired
+    assert repaired.lstrip().startswith("Variants:")
 
 
 def test_high_safety_without_findings_still_describes_the_full_video():
@@ -215,3 +217,100 @@ def test_high_safety_without_findings_still_describes_the_full_video():
     text = build_improvement_prompt(report)
     _assert_generation_prompt(text)
     assert "puede quedarse como está" not in text
+
+
+def _five_variant_report() -> dict:
+    labels = ["azul", "dorado", "negro", "plateado", "plateado negro"]
+    refs = [
+        {"id": f"ref{index:02d}", "label": label, "url": f"/ref{index}.jpg", "source_url": f"https://cdn.example/{label.replace(' ', '')}.jpg"}
+        for index, label in enumerate(labels, start=1)
+    ]
+    timeline = [{"t": 0.4 + index, "variant": label, "label": label} for index, label in enumerate(labels)]
+    findings = [
+        {
+            "id": "product-mismatch-1",
+            "module": "product",
+            "type": "product_mismatch",
+            "severity": "alto",
+            "start_s": 1.9,
+            "end_s": 1.9,
+            "title": "La esfera del video no coincide con la ficha",
+            "reason": "La esfera del reloj plateado con esfera negra en el video difiere de la foto del SKU: faltan los números 12/3/6/9.",
+            "metrics": {"differences": ["faltan los números 12/3/6/9"], "variant": "plateado negro"},
+        },
+        {
+            "id": "product-mismatch-2",
+            "module": "product",
+            "type": "product_mismatch",
+            "severity": "alto",
+            "start_s": 1.9,
+            "end_s": 2.0,
+            "title": "La esfera del video no coincide con la ficha",
+            "reason": "La esfera del reloj plateado con esfera negra sigue distinta.",
+            "metrics": {"differences": ["el logotipo está deformado"], "variant": "plateado negro"},
+        },
+    ]
+    return _report(
+        findings,
+        metadata={"duration_s": 15.0},
+        filename="curren-8321.mp4",
+        prompt_entrada=(
+            "Cinco relojes CURREN 8321 en grupo: azul, dorado, negro, plateado y plateado negro. "
+            "Luego una mano alza el plateado con esfera negra."
+        ),
+        modules={
+            "audio": {"ocr_fragments": [{"text": "CURREN"}], "transcript": {"text": "", "segments": []}},
+            "product": {
+                "comparison": {
+                    "product_url": "https://www.relojescurrenmexico.com.mx/producto/curren-8321-dorado/",
+                    "references": refs,
+                    "pairs": [],
+                    "variant_timeline": timeline,
+                    "judges": {
+                        "primary": {
+                            "mismatches": [
+                                {
+                                    "variant": "plateado con esfera negra",
+                                    "differences": ["faltan los números 12/3/6/9", "índices gruesos"],
+                                    "reason_es": "Faltan los números 12/3/6/9 y el logotipo CURREN.",
+                                    "logo_letters": "CURREN",
+                                }
+                            ]
+                        }
+                    },
+                }
+            },
+        },
+    )
+
+
+def test_five_variants_are_listed_with_concrete_english_design():
+    prompt = build_improvement_prompt(_five_variant_report())
+    _assert_generation_prompt(prompt)
+    variants = prompt.split("Scene:")[0]
+    for name in ("Blue", "Gold", "Black", "Silver", "Silver with black dial"):
+        assert name in variants
+    assert variants.count("Silver with black dial") >= 1
+    assert "silver case and silver steel bracelet, black dial" in variants
+    assert "blue case" in variants
+    assert "gold case" in variants
+    assert "black case" in variants
+    assert "CURREN" in variants
+    assert "12/3/6/9" in variants
+    assert "caja y correa del color de esa variante" not in prompt
+    assert "color of that variant" not in prompt
+    assert "logotipo legible y alineado" not in prompt
+    # La frase genérica no se repite por variante.
+    assert prompt.count("Copy the listing photo") == 0
+    shot = prompt.split("Shot sequence:")[1].split("Requirements:")[0]
+    assert "group shot" in shot.lower()
+    assert "Blue" in shot and "Gold" in shot and "Black" in shot
+    assert "at 0:01.9" in prompt
+    assert "from 0:01.9 to 0:01.9" not in prompt
+    assert "de 0:01.9 a 0:01.9" not in prompt
+
+
+def test_legacy_variantes_header_is_accepted_when_reading_history():
+    assert variants_block_first("Variantes:\n1) plata", allow_legacy=True)
+    assert not variants_block_first("Variantes:\n1) plata")
+    assert variants_block_first("Variants:\n1) Silver")

@@ -54,12 +54,23 @@ def _report(**overrides) -> dict:
 
 
 def _generation(prompt: str) -> str:
-    if prompt.lstrip().startswith("Variantes:"):
+    if prompt.lstrip().startswith("Variants:") and "Shot sequence:" in prompt:
         return prompt
     return (
-        "Variantes:\n"
-        "1) Plateado con esfera negra: caja plateada, esfera negra, logotipo legible.\n\n"
-        "Escena:\n"
+        "Variants:\n"
+        "1) Silver with black dial (plateado negro): silver case and silver steel bracelet, "
+        "black dial, numerals 12/3/6/9, thin stick indices, CURREN logo horizontal below 12.\n\n"
+        "Scene:\n"
+        "Product video generated from scratch. A real hand turns the watch.\n\n"
+        "Shot sequence:\n"
+        "From 0:00.0 to 0:08.0: continuous close-up. The hand holds and turns the watch.\n\n"
+        "Requirements:\n"
+        "- A real hand moves the product in a continuous shot.\n"
+        "- The product is identical to the listing in every frame.\n"
+        "- No morphing.\n"
+        "- No static end card.\n\n"
+        "Style:\n"
+        "Clear product light, simple background.\n\n"
         + prompt
     )
 
@@ -90,7 +101,7 @@ def test_prompt_model_resolution_order(monkeypatch):
 
     monkeypatch.setenv("OPENAI_VISION_MODEL", "otro-modelo")
     get_settings.cache_clear()
-    assert prompt_model() == "otro-modelo"
+    assert prompt_model() == "gpt-5.4"
 
     monkeypatch.setenv("MARCO_PROMPT_MODEL", "modelo-prompt")
     get_settings.cache_clear()
@@ -161,8 +172,8 @@ def test_model_output_is_retried_until_rules_hold():
         if calls["n"] == 1:
             return _ok_payload("Toma vertical 9:16 del reloj @foto1 " + ("detalle " * 20))
         return _ok_payload(
-            "Plano continuo. El reloj CURREN de caja plateada y esfera negra permanece idéntico. "
-            "La mano gira la caja. Sin tarjeta final."
+            "Continuous close-up. The CURREN watch with silver case and black dial stays identical. "
+            "The hand turns the case. No static end card."
         )
 
     updated = attach_prompt_correction(
@@ -188,7 +199,7 @@ def test_overlong_prompt_is_retried_or_trimmed():
         calls["n"] += 1
         if calls["n"] == 1:
             return _ok_payload("Mano y reloj. " * 400)
-        return _ok_payload("Plano continuo de la mano girando el reloj de la ficha, idéntico en cada fotograma.")
+        return _ok_payload("Continuous shot of the hand turning the listing watch, identical in every frame.")
 
     updated = attach_prompt_correction(_report(), original_prompt="", call_fn=fake)
     prompt = updated["prompt_correccion"]["prompt_corregido"]
@@ -209,7 +220,7 @@ def test_fallback_without_api_key(monkeypatch):
     assert block["source"] == "plantilla"
     assert NOTICE_NO_KEY in block["notice"]
     assert block["prompt_corregido"]
-    assert block["prompt_corregido"].lstrip().startswith("Variantes:")
+    assert block["prompt_corregido"].lstrip().startswith("Variants:")
     assert "consérvalo" not in block["prompt_corregido"]
     assert "9:16" not in block["prompt_corregido"]
     get_settings.cache_clear()
@@ -217,13 +228,61 @@ def test_fallback_without_api_key(monkeypatch):
 
 def test_fallback_when_call_fails():
     def fake(_content):
-        return {"status": "error", "detail": "El modelo respondió HTTP 500.", "payload": None}
+        return {"status": "error", "detail": "El modelo gpt-5.4 respondió HTTP 500. modelo_ocupado", "payload": None}
 
     updated = attach_prompt_correction(_report(), original_prompt="Uno", call_fn=fake)
     block = updated["prompt_correccion"]
     assert block["status"] == "fallback"
-    assert "plantilla" in block["notice"].lower() or NOTICE_CALL_FAILED in block["notice"]
-    assert block["prompt_corregido"]
+    assert "HTTP 500" in block["notice"]
+    assert "modelo_ocupado" in block["notice"]
+    assert block["prompt_corregido"].lstrip().startswith("Variants:")
+
+
+def test_prompt_step_ignores_allow_external_ai(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    from app.config import default_thresholds, get_settings
+
+    get_settings.cache_clear()
+    thresholds = default_thresholds()
+    assert thresholds["allow_external_ai"] is False
+    calls = {"n": 0}
+
+    def fake(_content):
+        calls["n"] += 1
+        return _ok_payload(
+            "Continuous shot. The hand turns the listing watch. No static end card."
+        )
+
+    updated = attach_prompt_correction(_report(), original_prompt="Original", call_fn=fake)
+    assert calls["n"] >= 1
+    assert updated["prompt_correccion"]["status"] == "ok"
+    get_settings.cache_clear()
+
+
+def test_spanish_model_prompt_is_retried_or_repaired():
+    calls = {"n": 0}
+
+    def fake(_content):
+        calls["n"] += 1
+        return {
+            "status": "ok",
+            "model": "gpt-5.4",
+            "payload": {
+                "analisis": "El diseño no estaba fijo.",
+                "prompt_corregido": (
+                    "Variantes:\n1) Plateado con esfera negra: caja y correa del color de esa variante.\n\n"
+                    "Escena:\nPlano continuo de la mano con el reloj."
+                ),
+                "cambios": ["Se fijó la esfera."],
+            },
+        }
+
+    updated = attach_prompt_correction(_report(), original_prompt="Haz un reloj", call_fn=fake)
+    prompt = updated["prompt_correccion"]["prompt_corregido"]
+    assert calls["n"] >= 1
+    assert prompt.lstrip().startswith("Variants:")
+    assert "color of that variant" not in prompt
+    assert "del color de esa variante" not in prompt
 
 
 def test_edit_language_and_missing_variants_are_retried_or_repaired():
@@ -246,7 +305,7 @@ def test_edit_language_and_missing_variants_are_retried_or_repaired():
     updated = attach_prompt_correction(_report(), original_prompt="Original", call_fn=fake)
     prompt = updated["prompt_correccion"]["prompt_corregido"]
     assert calls["n"] >= 2
-    assert prompt.lstrip().startswith("Variantes:")
+    assert prompt.lstrip().startswith("Variants:")
     assert "consérvalo" not in prompt
     assert "Corta o rehaz" not in prompt
     assert len(prompt) <= MAX_PROMPT_CHARS

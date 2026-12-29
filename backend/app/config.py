@@ -80,7 +80,6 @@ def get_settings() -> Settings:
         ),
         prompt_model=(
             os.environ.get("MARCO_PROMPT_MODEL", "").strip()
-            or os.environ.get("OPENAI_VISION_MODEL", "").strip()
             or "gpt-5.4"
         ),
         anthropic_api_key=os.environ.get("ANTHROPIC_API_KEY", "").strip(),

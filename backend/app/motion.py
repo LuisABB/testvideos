@@ -1050,19 +1050,27 @@ def analyze_samples(samples: list[FrameSample], duration: float, settings: dict 
     }
 
 
-def analyze_video(path: str, settings: dict | None = None) -> tuple[dict, list[FrameSample]]:
+def analyze_video(path: str, settings: dict | None = None, progress=None) -> tuple[dict, list[FrameSample]]:
     settings = {**default_thresholds(), **(settings or {})}
+    if progress:
+        progress(0.05, "Midiendo movimiento y al presentador")
     samples, duration = sample_video(path, settings)
+    if progress:
+        progress(0.45, "Midiendo movimiento y al presentador")
     motion = analyze_samples(samples, duration, settings)
     # La persona y el fotograma fijo se miden sobre el archivo. No cambian
     # risk_score ni technical_severity_peak: el informe aplica el ajuste al
     # armar el riesgo global, para no mezclarlo con la suma de píxeles quietos.
     from app.participation import assess, presence_finding, still_frame_finding
 
+    if progress:
+        progress(0.55, "Midiendo al presentador y las manos")
     try:
         participation = assess(path)
     except Exception as exc:  # noqa: BLE001 — sin modelo, el informe sigue con la medición de píxeles
         participation = {"available": False, "detail": f"No se pudo medir al presentador: {exc}"}
+    if progress:
+        progress(1.0, "Midiendo movimiento y al presentador")
     motion["participation"] = participation
     extra = presence_finding(participation)
     if extra is not None:

@@ -172,8 +172,8 @@ def test_dial_finding_prompt_says_how_to_fix_the_stretch():
     }
     prompt = build_improvement_prompt(report)
     lowered = prompt.lower()
-    assert "esfera" in lowered
-    assert "sku" in lowered or "ficha" in lowered
+    assert "dial" in lowered
+    assert "listing" in lowered
     assert "1.6" in prompt or "1,6" in prompt or "0:01.6" in prompt
     assert "9:16" not in prompt
     assert "vertical" not in lowered
