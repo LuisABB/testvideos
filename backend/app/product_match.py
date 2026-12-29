@@ -23,7 +23,7 @@ from app.media import save_jpeg
 MATCH_RISK_ALTO = 62.0
 MATCH_RISK_REVISAR = 35.0
 MAX_REFERENCE_SEND = 12
-MAX_FRAME_SEND = 8
+MAX_FRAME_SEND = 12
 DEFAULT_PRODUCT_VISION_MODEL = "gpt-4o"
 
 
@@ -506,6 +506,75 @@ def pick_sharp_frames(frames: dict[float, np.ndarray], limit: int = MAX_FRAME_SE
     return chosen
 
 
+def _frame_motion(prev: np.ndarray | None, frame: np.ndarray) -> float:
+    if prev is None or prev.shape != frame.shape:
+        return 0.0
+    left = cv2.cvtColor(prev, cv2.COLOR_BGR2GRAY)
+    right = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    return float(np.mean(cv2.absdiff(left, right)))
+
+
+def pick_product_check_frames(
+    frames: dict[float, np.ndarray],
+    limit: int = MAX_FRAME_SEND,
+    forced_times: list[float] | None = None,
+) -> list[tuple[float, np.ndarray, float]]:
+    """Elige primeros planos, transiciones y los cuadros que la esfera ya marcó.
+
+    No se queda solo con un reparto uniforme: un alzado de medio segundo se
+    pierde si solo se miran 2,0 s y 2,5 s.
+    """
+    scored: list[tuple[float, np.ndarray, float, float, float]] = []
+    previous = None
+    for stamp in sorted(frames):
+        frame = frames[stamp]
+        if frame is None or frame.size == 0:
+            continue
+        motion = _frame_motion(previous, frame)
+        previous = frame
+        scored.append((float(stamp), frame, sharpness(frame), closeup_score(frame), motion))
+    if not scored:
+        return []
+    forced = {round(float(stamp), 3) for stamp in (forced_times or [])}
+    chosen: list[tuple[float, np.ndarray, float, float, float]] = []
+
+    def _add(item: tuple[float, np.ndarray, float, float, float], gap: float = 0.08) -> None:
+        if any(abs(item[0] - other[0]) < gap for other in chosen):
+            return
+        chosen.append(item)
+
+    for item in scored:
+        if round(item[0], 3) in forced or any(abs(item[0] - stamp) < 0.06 for stamp in forced):
+            _add(item, gap=0.05)
+
+    motions = sorted(item[4] for item in scored)
+    motion_cut = motions[max(0, int(len(motions) * 0.75))] if motions else 0.0
+    transitions = [item for item in scored if item[4] >= max(6.0, motion_cut)]
+    transitions.sort(key=lambda item: (item[4], item[3]), reverse=True)
+    for item in transitions:
+        if len(chosen) >= limit:
+            break
+        _add(item)
+
+    closeups = sorted(scored, key=lambda item: (item[3], item[2]), reverse=True)
+    for item in closeups:
+        if len(chosen) >= limit:
+            break
+        _add(item, gap=0.28)
+
+    # Completa con el reparto temporal para no dejar un tramo sin mirar.
+    for item in pick_representative_frames(frames, limit=limit):
+        if len(chosen) >= limit:
+            break
+        stamp, frame, sharp = item
+        match = next((row for row in scored if abs(row[0] - stamp) < 1e-6), None)
+        if match:
+            _add(match, gap=0.28)
+
+    chosen.sort(key=lambda item: item[0])
+    return [(stamp, frame, sharp) for stamp, frame, sharp, _close, _motion in chosen[:limit]]
+
+
 def pick_representative_frames(
     frames: dict[float, np.ndarray],
     limit: int = MAX_FRAME_SEND,
@@ -707,11 +776,13 @@ Reglas:
 - Si el color y el tipo de variante del video coinciden con alguna foto de la ficha, ESA variante SÍ está listada. No digas que no está en la ficha.
 - No declares "variante no listada" por un ángulo, un reflejo, un plano de grupo o porque no te enviaron un primer plano de estudio.
 - Revisa detalles finos de la esfera o cara visible contra la foto de ESA variante: números o índices (por ejemplo 12/3/6/9), marcas de hora, anillo interior o minutero, subesferas o ventana de fecha solo si aparecen en la ficha o en el video, logotipo y su ortografía, agujas, bisel, caja y correa.
+- No respondas solo un «coincide» global. Para cada primer plano, contesta sí o no, contra la foto de la misma variante y a la misma escala: ¿el logotipo se lee igual?, ¿el logotipo está alineado con el eje 12-6?, ¿están los números 12/3/6/9 en el mismo sitio?, ¿los índices tienen el mismo grosor y la misma cantidad?
+- Si entre dos cuadros seguidos cambia el diseño de la esfera del mismo reloj, eso es un desajuste: el logotipo o los números se deformaron.
 - Informa solo diferencias concretas que veas. No copies una lista genérica. Si la ficha no tiene subesferas ni fecha, no las inventes como defecto.
-- El ángulo, el reflejo, un recorte o que no se lean números pequeños no bastan para declarar un desajuste.
+- El ángulo de la mano, el reflejo o un recorte no bastan para declarar un desajuste. Sí basta si el logotipo está deformado, girado respecto de la ficha, o si faltan los números que la ficha sí muestra.
 - Si no puedes ver el producto con claridad, match=true, severity=none y explícalo en notes. No inventes un defecto.
 - Si hay un desajuste real de diseño, match=false y severity=alto.
-- reason_es debe parecerse a un aviso de ficha: el producto que aparece en el video difiere del que se vende en cuanto a [detalle concreto observado].
+- reason_es debe parecerse a un aviso de ficha: la esfera del reloj que aparece en el video difiere de la foto del SKU en cuanto a [detalle concreto observado].
 - timestamp_s es el segundo del cuadro del video donde se ve el desajuste o el emparejamiento.
 """
 
@@ -852,6 +923,75 @@ def _mismatch_recommendation(stamp: float, differences: list[str]) -> str:
         f"Corta o rehaz el tramo de {stamp:.1f} s. El producto tiene que verse igual que en las fotos de la ficha: "
         f"mismo {detail}.{extra} Usa una variante que sí esté en esa ficha."
     )
+
+
+def findings_from_dial_spans(spans: list[dict], duration_s: float) -> list[dict]:
+    findings = []
+    for index, span in enumerate(spans, start=1):
+        items = span.get("items") or []
+        if not items:
+            continue
+        lead = items[0]
+        start = min(max(0.0, float(span.get("start_s") or 0)), max(0.0, duration_s))
+        end = min(max(start, float(span.get("end_s") or start)), max(0.0, duration_s))
+        variant = str(lead.get("variant") or "reloj")
+        differences = []
+        for item in items:
+            for part in item.get("comparison", {}).get("differences") or []:
+                text = str(part).strip()
+                if text and text not in differences:
+                    differences.append(text)
+        detail = ", ".join(differences) if differences else "el diseño de la esfera"
+        reason = (
+            f"La esfera del {variant} en el video difiere de la foto del SKU: {detail}. "
+            f"Se ve entre {start:.1f} s y {end:.1f} s."
+        )
+        findings.append(
+            {
+                "id": f"product-dial-{index}",
+                "module": "product",
+                "type": "product_mismatch",
+                "severity": "alto",
+                "cuenta_en_riesgo": True,
+                "start_s": round(start, 3),
+                "end_s": round(end, 3),
+                "title": "La esfera del video no coincide con la ficha",
+                "reason": reason,
+                "recommendation": (
+                    f"Corta el tramo de {start:.1f} s a {end:.1f} s o regenera un plano continuo "
+                    "en el que la esfera quede idéntica a la foto del SKU: logotipo legible, "
+                    "números e índices en su sitio."
+                ),
+                "confidence": 0.82,
+                "confidence_basis": (
+                    "0.82 fijo: la esfera del video no coincide con la plantilla del logotipo y del 12 "
+                    "de la foto del SKU. No es la probabilidad de una sanción."
+                ),
+                "metric_name": "desajustes_de_esfera",
+                "metric_value": len(items),
+                "metric_formula": (
+                    "Se compara el logotipo y el 12 de cada primer plano con la foto del mismo SKU. "
+                    "No es una lectura del sistema de TikTok."
+                ),
+                "metrics": {
+                    "timestamp_s": round(start, 3),
+                    "differences": differences or ["diseño de la esfera"],
+                    "logo_score": lead.get("comparison", {}).get("logo_score"),
+                    "twelve_score": lead.get("comparison", {}).get("twelve_score"),
+                },
+                "technical_severity": MATCH_RISK_ALTO,
+                "technical_severity_basis": (
+                    "Piso del módulo de producto cuando la esfera del video no copia la del SKU."
+                ),
+                "evidence": [],
+                "_pair": {
+                    "t": lead.get("t"),
+                    "reference_id": lead.get("reference_id"),
+                    "frame": lead.get("dial", {}).get("crop"),
+                },
+            }
+        )
+    return findings
 
 
 def findings_from_payload(payload: dict, duration_s: float) -> list[dict]:
@@ -1056,7 +1196,16 @@ def compare_product(
         url = f"/api/analyses/{analysis_id}/evidence/{name}"
         loaded_refs.append((ref_id, image, url, source_url))
         saved_refs.append({"id": ref_id, "url": url, "source_url": source_url, "label": "Foto de referencia"})
-    chosen_frames = pick_representative_frames(frames)
+    from app.dial_inspect import inspect_frames_against_skus, merge_mismatch_spans, side_by_side
+
+    dial_scan = inspect_frames_against_skus(frames, loaded_refs, closest_reference) if loaded_refs else {
+        "observations": [],
+        "mismatches": [],
+        "profiles": {},
+    }
+    dial_spans = merge_mismatch_spans(dial_scan.get("mismatches") or [])
+    forced_times = [float(item["t"]) for item in dial_scan.get("mismatches") or []]
+    chosen_frames = pick_product_check_frames(frames, forced_times=forced_times)
     saved_frames = []
     for stamp, frame, score in chosen_frames:
         name = f"product_frame_{int(round(stamp * 1000)):06d}.jpg"
@@ -1086,6 +1235,24 @@ def compare_product(
             pairs.append(_pair_payload(primary, frame_info, extras))
         else:
             pairs.append(_pair_payload(chosen, frame_info))
+    # Si la esfera ya se emparejó con su SKU, el lado a lado usa esa misma foto.
+    observations = dial_scan.get("observations") or []
+    if observations and pairs:
+        for pair in pairs:
+            stamp = float(pair.get("t") or 0)
+            nearest = min(observations, key=lambda item: abs(float(item["t"]) - stamp))
+            if abs(float(nearest["t"]) - stamp) > 0.06:
+                continue
+            chosen_ref = next((item for item in loaded_refs if str(item[0]) == str(nearest.get("reference_id"))), None)
+            if chosen_ref is None:
+                continue
+            pair["reference_id"] = chosen_ref[0]
+            pair["reference_url"] = chosen_ref[2]
+            pair["reference_label"] = "Foto de referencia"
+            pair.pop("matching_reference_ids", None)
+            pair.pop("matching_reference_urls", None)
+            if nearest.get("comparison", {}).get("mismatch"):
+                pair["mismatch"] = True
     origin_note = comparison_origin_note(reference_origin)
     comparison = {
         "product_url": product_url,
@@ -1115,7 +1282,55 @@ def compare_product(
         [(stamp, frame) for stamp, frame, _score in chosen_frames],
     )
     comparison["vision"] = {"status": vision["status"], "detail": vision["detail"]}
+    local_findings = findings_from_dial_spans(dial_spans, duration_s)
     if vision["status"] != "ok" or not vision.get("payload"):
+        if local_findings:
+            findings = local_findings
+            for finding in findings:
+                pair_info = finding.pop("_pair", {})
+                stamp = float(pair_info.get("t") or finding["start_s"])
+                nearest_frame = min(saved_frames, key=lambda item: abs(item["t"] - stamp), default=None)
+                ref = next((item for item in loaded_refs if str(item[0]) == str(pair_info.get("reference_id"))), None)
+                evidence = []
+                if ref is not None:
+                    evidence.append({"t": None, "url": ref[2]})
+                if nearest_frame:
+                    evidence.append({"t": nearest_frame["t"], "url": nearest_frame["url"]})
+                    for pair in pairs:
+                        if pair.get("frame_url") == nearest_frame["url"]:
+                            pair["mismatch"] = True
+                # Par lado a lado, como la prueba de TikTok.
+                frame_img = frames.get(round(stamp, 3))
+                if frame_img is None and frames:
+                    nearest_t = min(frames, key=lambda item: abs(item - stamp))
+                    frame_img = frames[nearest_t]
+                if frame_img is not None and ref is not None:
+                    pair_name = f"dial_pair_{int(round(stamp * 1000)):06d}.jpg"
+                    save_jpeg(side_by_side(frame_img, ref[1]), evidence_dir / pair_name, max_width=960)
+                    evidence.append({"t": stamp, "url": f"/api/analyses/{analysis_id}/evidence/{pair_name}"})
+                finding["evidence"] = evidence
+            score, category = risk_from_findings(findings)
+            detail = (
+                "Revisión local de la esfera: logotipo, números e índices contra la foto del mismo SKU. "
+                + vision["detail"]
+            )
+            notes = [detail]
+            if origin_note:
+                notes.insert(0, origin_note)
+                detail = f"{origin_note} {detail}"
+            return {
+                "status": "ok",
+                "detail": detail,
+                "risk_score": score,
+                "category": category,
+                "findings": findings,
+                "notes": notes,
+                "comparison": comparison,
+                "formula": (
+                    f"Si la esfera no coincide con el SKU, el riesgo de producto es {MATCH_RISK_ALTO:.0f} "
+                    "y pone piso al riesgo global. No es una probabilidad de sanción."
+                ),
+            }
         detail = vision["detail"]
         notes = [detail]
         if origin_note:
@@ -1135,17 +1350,36 @@ def compare_product(
     pairs = apply_vision_pairings(pairs, payload, loaded_refs, vision_refs, frame_lookup)
     comparison["pairs"] = pairs
     findings = findings_from_payload(payload, duration_s)
+    # La visión global puede decir que coincide y aun así la esfera local no copia el SKU.
+    if local_findings:
+        findings = local_findings + findings
     for finding in findings:
-        nearest_frame = min(saved_frames, key=lambda item: abs(item["t"] - finding["start_s"]), default=None)
+        pair_info = finding.pop("_pair", None)
+        stamp = float((pair_info or {}).get("t") or finding["start_s"])
+        nearest_frame = min(saved_frames, key=lambda item: abs(item["t"] - stamp), default=None)
         evidence = []
         pair = next((item for item in pairs if nearest_frame and item["frame_url"] == nearest_frame["url"]), None)
         if pair:
             evidence.append({"t": None, "url": pair["reference_url"]})
             pair["mismatch"] = True
+        elif pair_info and pair_info.get("reference_id"):
+            ref = next((item for item in loaded_refs if str(item[0]) == str(pair_info["reference_id"])), None)
+            if ref is not None:
+                evidence.append({"t": None, "url": ref[2]})
         elif saved_refs:
             evidence.append({"t": None, "url": saved_refs[0]["url"]})
         if nearest_frame:
             evidence.append({"t": nearest_frame["t"], "url": nearest_frame["url"]})
+        if pair_info and pair_info.get("reference_id"):
+            ref = next((item for item in loaded_refs if str(item[0]) == str(pair_info["reference_id"])), None)
+            frame_img = frames.get(round(stamp, 3))
+            if frame_img is None and frames:
+                nearest_t = min(frames, key=lambda item: abs(item - stamp))
+                frame_img = frames[nearest_t]
+            if frame_img is not None and ref is not None:
+                pair_name = f"dial_pair_{int(round(stamp * 1000)):06d}.jpg"
+                save_jpeg(side_by_side(frame_img, ref[1]), evidence_dir / pair_name, max_width=960)
+                evidence.append({"t": stamp, "url": f"/api/analyses/{analysis_id}/evidence/{pair_name}"})
         finding["evidence"] = evidence
     pairs.sort(key=lambda item: (not item.get("mismatch"), item.get("t") or 0))
     unique_pairs = []
