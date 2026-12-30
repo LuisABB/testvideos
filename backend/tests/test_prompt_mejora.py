@@ -77,6 +77,13 @@ def _assert_generation_prompt(prompt: str) -> None:
     assert "static end card" in prompt
     assert "color of that variant" not in prompt
     assert "del color de esa variante" not in prompt
+    assert "http" not in prompt.lower()
+    assert "~tplv" not in prompt
+    assert ".webp" not in prompt
+    shots = prompt.split("Shot sequence:")[1].split("Requirements:")[0]
+    for line in shots.splitlines():
+        if line.strip().startswith("From "):
+            assert "Variant " in line or "listing watch" in line
 
 
 def test_times_match_the_report_clock():
@@ -226,6 +233,63 @@ def _five_variant_report() -> dict:
         for index, label in enumerate(labels, start=1)
     ]
     timeline = [{"t": 0.4 + index, "variant": label, "label": label} for index, label in enumerate(labels)]
+    descriptions = {
+        "azul": {
+            "case_color": "rose-gold",
+            "bracelet_color": "blue",
+            "dial_color": "blue",
+            "indices": "rose-gold thin stick indices",
+            "hands": "rose-gold hands",
+            "logo_text": "CURREN",
+            "logo_position": "below 12",
+            "logo_orientation": "horizontal",
+            "numerals": "12/3/6/9",
+        },
+        "dorado": {
+            "case_color": "gold",
+            "bracelet_color": "gold",
+            "dial_color": "white",
+            "indices": "gold thin stick indices",
+            "hands": "gold hands",
+            "logo_text": "CURREN",
+            "logo_position": "below 12",
+            "logo_orientation": "horizontal",
+            "numerals": "12/3/6/9",
+        },
+        "negro": {
+            "case_color": "black",
+            "bracelet_color": "black",
+            "dial_color": "black",
+            "indices": "rose-gold thin stick indices",
+            "hands": "rose-gold hands",
+            "logo_text": "CURREN",
+            "logo_position": "below 12",
+            "logo_orientation": "horizontal",
+            "numerals": "12/3/6/9",
+        },
+        "plateado": {
+            "case_color": "silver",
+            "bracelet_color": "silver",
+            "dial_color": "white",
+            "indices": "silver thin stick indices",
+            "hands": "silver hands",
+            "logo_text": "CURREN",
+            "logo_position": "below 12",
+            "logo_orientation": "horizontal",
+            "numerals": "12/3/6/9",
+        },
+        "plateado negro": {
+            "case_color": "silver",
+            "bracelet_color": "silver",
+            "dial_color": "black",
+            "indices": "silver thin stick indices",
+            "hands": "silver hands",
+            "logo_text": "CURREN",
+            "logo_position": "below 12",
+            "logo_orientation": "horizontal",
+            "numerals": "12/3/6/9",
+        },
+    }
     findings = [
         {
             "id": "product-mismatch-1",
@@ -266,6 +330,7 @@ def _five_variant_report() -> dict:
                     "references": refs,
                     "pairs": [],
                     "variant_timeline": timeline,
+                    "variant_descriptions": descriptions,
                     "judges": {
                         "primary": {
                             "mismatches": [
@@ -291,10 +356,15 @@ def test_five_variants_are_listed_with_concrete_english_design():
     for name in ("Blue", "Gold", "Black", "Silver", "Silver with black dial"):
         assert name in variants
     assert variants.count("Silver with black dial") >= 1
-    assert "silver case and silver steel bracelet, black dial" in variants
-    assert "blue case" in variants
-    assert "gold case" in variants
-    assert "black case" in variants
+    assert "silver case, silver bracelet, black dial" in variants
+    assert "rose-gold case, blue bracelet, blue dial" in variants
+    assert "gold case, gold bracelet, white dial" in variants
+    assert "black case, black bracelet, black dial" in variants
+    assert "blue case" not in variants
+    assert "gold-tone dial" not in variants
+    assert "light dial" not in variants
+    assert variants.count("numerals 12/3/6/9") == 5
+    assert variants.count("CURREN logo horizontal below 12") == 5
     assert "CURREN" in variants
     assert "12/3/6/9" in variants
     assert "caja y correa del color de esa variante" not in prompt
@@ -304,7 +374,9 @@ def test_five_variants_are_listed_with_concrete_english_design():
     assert prompt.count("Copy the listing photo") == 0
     shot = prompt.split("Shot sequence:")[1].split("Requirements:")[0]
     assert "group shot" in shot.lower()
-    assert "Blue" in shot and "Gold" in shot and "Black" in shot
+    assert "Variant 1 (Blue)" in shot
+    assert "Variant 2 (Gold)" in shot
+    assert "Variant 5 (Silver with black dial)" in shot
     assert "at 0:01.9" in prompt
     assert "from 0:01.9 to 0:01.9" not in prompt
     assert "de 0:01.9 a 0:01.9" not in prompt

@@ -269,6 +269,8 @@ def _looks_like_variant_label(text: str) -> bool:
 
 
 def _ref_label(item: tuple) -> str:
+    from app.variant_describe import is_listing_variant_label
+
     for part in reversed(item[2:]):
         if not isinstance(part, str) or not part.strip():
             continue
@@ -276,10 +278,9 @@ def _ref_label(item: tuple) -> str:
             continue
         if part in {"Foto de referencia", "Fotos de referencia"}:
             continue
-        return part.strip()
-    source = _ref_source(item)
-    stem = source.rsplit("/", 1)[-1].rsplit(".", 1)[0]
-    return stem.replace("_", " ").replace("-", " ").strip()
+        if is_listing_variant_label(part):
+            return part.strip()
+    return ""
 
 
 def _hist_correl(left: np.ndarray | None, right: np.ndarray | None) -> float:
@@ -1151,13 +1152,18 @@ def compare_product(
         save_jpeg(image, evidence_dir / name, max_width=720)
         url = f"/api/analyses/{analysis_id}/evidence/{name}"
         loaded_refs.append((ref_id, image, url, source_url, given_label))
-        label = given_label
-        if not label:
-            from app.dial_inspect import variant_label_for_sku, sku_profile
+        from app.variant_describe import is_listing_variant_label
 
-            profile = sku_profile(image)
-            label = variant_label_for_sku(profile, image)
-        saved_refs.append({"id": ref_id, "url": url, "source_url": source_url, "label": label or "Foto de referencia"})
+        label = given_label if is_listing_variant_label(given_label) else ""
+        saved_refs.append(
+            {
+                "id": ref_id,
+                "url": url,
+                "source_url": source_url,
+                "label": label or "Foto de referencia",
+                "path": str(path),
+            }
+        )
     from app.dial_inspect import inspect_frames_against_skus, merge_mismatch_spans, side_by_side
 
     if progress:
@@ -1241,11 +1247,22 @@ def compare_product(
             {
                 "t": obs.get("t"),
                 "reference_id": obs.get("reference_id"),
-                "variant": (ref or {}).get("label") or obs.get("variant"),
-                "label": (ref or {}).get("label") or obs.get("variant"),
+                "variant": (ref or {}).get("label") if (ref or {}).get("label") not in {None, "", "Foto de referencia"} else "",
+                "label": (ref or {}).get("label") if (ref or {}).get("label") not in {None, "", "Foto de referencia"} else "",
             }
         )
     comparison["variant_timeline"] = timeline
+    from app.variant_describe import cache_file_for_path, describe_labeled_variants
+
+    describe_items = []
+    cache_path = None
+    for ref, loaded in zip(saved_refs, loaded_refs):
+        label = str(ref.get("label") or "")
+        if label and label != "Foto de referencia":
+            describe_items.append({"label": label, "image": loaded[1]})
+        if cache_path is None and ref.get("path"):
+            cache_path = cache_file_for_path(Path(ref["path"]))
+    comparison["variant_descriptions"] = describe_labeled_variants(describe_items, cache_path=cache_path)
     if not loaded_refs:
         detail = "No se pudieron leer las fotos de referencia."
         return {
