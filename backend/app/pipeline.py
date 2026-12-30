@@ -353,6 +353,9 @@ def run_analysis(
             else:
                 tracker.stage("product_scan", sub, text)
 
+        from app.lineup_extract import attach_lineup_references
+
+        product_refs, lineup_watches = attach_lineup_references(product_refs, evidence_dir)
         product = compare_product(
             product_refs,
             frames,
@@ -364,6 +367,15 @@ def run_analysis(
             reference_origin=reference_origin,
             progress=product_progress,
         )
+        if lineup_watches and isinstance(product, dict):
+            comparison = product.setdefault("comparison", {})
+            descriptions = dict(comparison.get("variant_descriptions") or {})
+            for watch in lineup_watches:
+                label = str(watch.get("label") or "").strip()
+                if label:
+                    descriptions[label] = watch
+            comparison["variant_descriptions"] = descriptions
+            comparison["lineup_watches"] = lineup_watches
         limitations.append(product["detail"])
         policies = relate(
             {
