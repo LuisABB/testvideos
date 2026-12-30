@@ -14,9 +14,11 @@ from app.config import get_settings
 from app.prompt_mejora import (
     build_improvement_prompt,
     contains_edit_language,
+    contains_asset_reference,
     contains_placeholder_design,
     mostly_spanish,
     repair_generation_prompt,
+    shots_use_variant_variables,
     variants_block_first,
 )
 
@@ -59,9 +61,11 @@ Hard rules for prompt_corregido:
 - English only. Maximum 4000 characters. Aim for 3000 or fewer.
 - Do not write "vertical 9:16", "9:16", "9x16" or any mention of that aspect ratio.
 - Do not use @ tags (no @imagen, @ref, @sku).
-- Start exactly with the Variants: block. List EVERY color variant shown in the video or present in the listing, not only the flagged one. Translate variant names into English (for example "Silver with black dial") and keep the original listing name in parentheses when useful.
-- For each variant give a concrete design: case color, strap/bracelet color, dial color, exact brand spelling, logo position and orientation, numerals, indices and hands. Never write placeholders such as "color of that variant".
+- Start exactly with the Variants: block. That block is the prompt's VARIABLES. List ONLY real listing variants (TikTok sale_props values or user-labeled variants), never gallery photos, filenames, URLs, image ids or hashes. Translate variant names into English (for example "Silver with black dial") and keep the original listing name in parentheses.
+- For each variant give the same complete fields from the photo: case color, bracelet color, dial color, indices, hands, numerals, logo text/position/orientation, exact brand spelling. Never guess colors from the variant name. Never write placeholders such as "color of that variant".
 - After Variants: Scene, Shot sequence with timestamps for the full video, Requirements and Style.
+- Everywhere outside the Variants block, refer to watches ONLY by those variables, using the variant number and English name, for example "Variant 2 (Silver with black dial)". Never use links, filenames, image ids or raw descriptions. Each shot must say which variant or variants are on screen.
+- Do not write http, ~tplv, .webp or hex-hash tokens anywhere in the prompt.
 - If the original prompt is available, follow its creative intent (for example a group shot of all watches, then a hand lifts one). If it is not, use the report timeline: group shot first, then a close-up of each variant shown.
 - Describe every shot in order, with the target duration. Do not say which stretch to keep or cut.
 - In the prompt only state the correct listing design. Video defects belong in analisis.
@@ -293,8 +297,18 @@ def _user_content(report: dict, original_prompt: str, images: list[dict], retry_
         + original_block
         + "\n\nLas imágenes siguientes son las fotos de la ficha (SKU) y, si hay desajuste, "
         "el cuadro del video junto a la foto del SKU emparejado. Describe el diseño exacto que ves. "
-        "prompt_corregido debe ir en inglés, empezar por Variants: y listar TODAS las variantes "
-        "de la ficha y del video, no solo la marcada. analisis y cambios van en español."
+        "prompt_corregido debe ir en inglés, empezar por Variants: y listar SOLO las variantes "
+        "reales de la ficha, no las fotos de galería ni URLs. Fuera de ese bloque, nombra cada "
+        "reloj solo como Variant N (nombre) y di qué variante hay en cada toma. "
+        "analisis y cambios van en español."
+        + (
+            "\n\nDescripciones de variante ya leídas de las fotos:\n"
+            + json.dumps(
+                (((report.get("modules") or {}).get("product") or {}).get("comparison") or {}).get("variant_descriptions")
+                or {},
+                ensure_ascii=False,
+            )
+        )
     )
     if retry_note:
         text += "\n\n" + retry_note
@@ -408,6 +422,8 @@ def _prompt_violations(prompt: str) -> bool:
         or not variants_block_first(prompt)
         or mostly_spanish(prompt)
         or contains_placeholder_design(prompt)
+        or contains_asset_reference(prompt)
+        or not shots_use_variant_variables(prompt)
     )
 
 
@@ -508,9 +524,10 @@ def build_prompt_correction(
             retry_note = (
                 "La respuesta anterior no cumplió las reglas. "
                 "Reescribe prompt_corregido en inglés, desde cero: empieza por Variants:, "
-                "lista todas las variantes con diseño concreto, describe todas las tomas, "
-                "máximo 4000 caracteres, sin 9:16, sin etiquetas con @ y sin decir qué tramo "
-                "conservar o cortar. analisis y cambios siguen en español."
+                "lista solo las variantes reales con diseño concreto de la foto, "
+                "nombra cada reloj como Variant N (nombre), di qué variante hay en cada toma, "
+                "máximo 4000 caracteres, sin 9:16, sin URL, sin hashes, sin etiquetas con @ "
+                "y sin decir qué tramo conservar o cortar. analisis y cambios siguen en español."
             )
             if block:
                 kept = block

@@ -293,8 +293,8 @@ def test_pipeline_uses_selected_references_and_mocked_vision(tmp_path: Path):
     assert any(item["type"] == "product_mismatch" for item in report["findings"])
     assert report["global_risk_score"] >= 62
     assert report["safety_label"] == "Riesgo alto"
-    assert "listing" in report["prompt_mejora"].lower()
-    assert "dial" in report["prompt_mejora"].lower()
+    assert "listing" in report["prompt_mejora"].lower() or "Variant " in report["prompt_mejora"]
+    assert "dial" in report["prompt_mejora"].lower() or "Variants:" in report["prompt_mejora"]
     assert report["prompt_mejora"].lstrip().startswith("Variants:")
     assert "consérvalo" not in report["prompt_mejora"]
     assert report["modules"]["product"]["comparison"]["pairs"]

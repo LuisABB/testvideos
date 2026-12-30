@@ -225,9 +225,31 @@ def contains_placeholder_design(text: str) -> bool:
     return bool(_PLACEHOLDER_RE.search(text or ""))
 
 
+def contains_asset_reference(text: str) -> bool:
+    from app.variant_describe import looks_like_asset_token
+
+    return looks_like_asset_token(text or "")
+
+
+def shots_use_variant_variables(text: str) -> bool:
+    blob = text or ""
+    if "Shot sequence:" not in blob:
+        return False
+    shots = blob.split("Shot sequence:", 1)[1]
+    shots = shots.split("Requirements:", 1)[0]
+    lines = [line.strip() for line in shots.splitlines() if line.strip().startswith("From ")]
+    if not lines:
+        return False
+    return all(re.search(r"Variant \d+ \(", line) or "listing watch" in line for line in lines)
+
+
 def _canonical_variant(label: str) -> str | None:
+    from app.variant_describe import is_listing_variant_label
+
     folded = _fold(label or "")
     if not folded or folded in _GENERIC_LABELS:
+        return None
+    if not is_listing_variant_label(label):
         return None
     for pattern, key in _VARIANT_PATTERNS:
         if pattern.search(label or "") or pattern.search(folded):
@@ -293,21 +315,21 @@ def _variant_keys(report: dict) -> list[str]:
         _add_variant(names, str(pairing.get("variant") or ""))
     for ref in comparison.get("references") or []:
         _add_variant(names, str(ref.get("label") or ""))
-        source = str(ref.get("source_url") or "")
-        _add_variant(names, source)
     for finding in report.get("findings") or []:
         if finding.get("type") != "product_mismatch":
             continue
-        _add_variant(names, str(finding.get("reason") or ""))
         metrics = finding.get("metrics") or {}
         _add_variant(names, str(metrics.get("variant") or ""))
+        reason = str(finding.get("reason") or "")
+        for pattern, key in _VARIANT_PATTERNS:
+            if pattern.search(reason) and key not in names:
+                names.append(key)
+                break
     original = str(report.get("prompt_entrada") or "")
     if original:
         for pattern, key in _VARIANT_PATTERNS:
             if pattern.search(original) and key not in names:
                 names.append(key)
-    if not names:
-        names.append("plateado negro" if _product_words(report)[1] == "CURREN" else "listing")
     listing_rank = {name: index for index, name in enumerate(_LISTING_ORDER)}
     if not timeline and not pairs:
         names.sort(key=lambda item: listing_rank.get(item, 50))
@@ -360,42 +382,70 @@ def _default_dial_bits(brand: str | None) -> list[str]:
     ]
 
 
-def _variant_colors(key: str) -> tuple[str, str, str]:
-    table = {
-        "azul": ("blue", "blue steel bracelet", "blue dial"),
-        "dorado": ("gold", "gold steel bracelet", "gold-tone dial"),
-        "negro": ("black", "black steel bracelet", "black dial"),
-        "plateado": ("silver", "silver steel bracelet", "light dial"),
-        "plata": ("silver", "silver steel bracelet", "light dial"),
-        "plateado negro": ("silver", "silver steel bracelet", "black dial"),
-        "listing": ("the listing", "the listing bracelet", "the listing dial"),
-    }
-    return table.get(key, (key, f"{key} bracelet", f"{key} dial"))
+def _description_for(report: dict, key: str) -> dict:
+    comparison = (((report.get("modules") or {}).get("product") or {}).get("comparison") or {})
+    stored = comparison.get("variant_descriptions") or report.get("variant_descriptions") or {}
+    listing = _listing_name(key)
+    for candidate in (key, listing, _english_variant_name(key)):
+        item = stored.get(candidate) or stored.get(str(candidate).casefold())
+        if isinstance(item, dict):
+            return item
+    for label, item in stored.items():
+        if _canonical_variant(str(label)) == key and isinstance(item, dict):
+            return item
+    return {}
+
+
+def _field(description: dict, key: str) -> str:
+    return str(description.get(key) or "").strip()
 
 
 def _variant_design(report: dict, key: str) -> str:
     english = _english_variant_name(key)
     listing = _listing_name(key)
-    case, strap, dial = _variant_colors(key)
     _noun, brand = _product_words(report)
     brand_name = brand or "CURREN"
-    bits = _vision_dial_bits(report, key) or _default_dial_bits(brand_name)
-    if not any("logo" in bit for bit in bits):
-        bits.append(f"red-box {brand_name} logo horizontal below 12")
-    if not any("hand" in bit for bit in bits):
-        bits.append("hands in place")
-    design = (
-        f"{english} ({listing}): {case} case and {strap}, {dial}, "
-        + ", ".join(bits)
-        + f". Brand spelled exactly {brand_name}."
-    )
-    return design
+    description = _description_for(report, key)
+    case = _field(description, "case_color")
+    bracelet = _field(description, "bracelet_color")
+    dial = _field(description, "dial_color")
+    indices = _field(description, "indices") or "thin stick indices"
+    hands = _field(description, "hands") or "hands visible"
+    numerals = _field(description, "numerals") or "12/3/6/9"
+    logo_text = _field(description, "logo_text") or brand_name
+    logo_position = _field(description, "logo_position") or "below 12"
+    logo_orientation = _field(description, "logo_orientation") or "horizontal"
+    parts = []
+    if case:
+        parts.append(f"{case} case")
+    if bracelet:
+        parts.append(f"{bracelet} bracelet")
+    if dial:
+        parts.append(f"{dial} dial")
+    parts.append(indices)
+    parts.append(hands)
+    parts.append(f"numerals {numerals}")
+    parts.append(f"{logo_text} logo {logo_orientation} {logo_position}")
+    return f"{english} ({listing}): " + ", ".join(parts) + "."
+
+
+def variant_ref(index: int, key: str) -> str:
+    return f"Variant {index} ({_english_variant_name(key)})"
 
 
 def variants_block(report: dict) -> str:
     lines = ["Variants:"]
-    for index, key in enumerate(_variant_keys(report), start=1):
+    keys = _variant_keys(report)
+    if not keys:
+        _noun, brand = _product_words(report)
+        brand_bit = f" Brand spelled exactly {brand}." if brand else ""
+        lines.append(f"1) Listing watch: use only the listing photos.{brand_bit}")
+        return "\n".join(lines)
+    for index, key in enumerate(keys, start=1):
         lines.append(f"{index}) {_variant_design(report, key)}")
+    _noun, brand = _product_words(report)
+    if brand:
+        lines.append(f"Brand spelled exactly {brand} on every variant.")
     return "\n".join(lines)
 
 
@@ -425,43 +475,35 @@ def _shot_sequence(report: dict, duration: float, original: str) -> list[str]:
     lines = ["Shot sequence:"]
     if intent["group"] and len(keys) > 1:
         group_end = round(min(duration * 0.28, max(2.0, duration * 0.22)), 1)
+        shown = ", ".join(variant_ref(index, key) for index, key in enumerate(keys, start=1))
         lines.append(
-            f"From {format_time(0)} to {format_time(group_end)}: continuous group shot of all "
-            f"{len(keys)} watches together. A real hand enters and moves across the group. "
-            "Every case, bracelet and dial stays identical to its listing variant."
+            f"From {format_time(0)} to {format_time(group_end)}: continuous group shot. "
+            f"On screen: {shown}. A real hand enters and moves across the group. "
+            "Each watch stays identical to its Variants entry."
         )
         cursor = group_end
     else:
         cursor = 0.0
     remaining = max(0.8, duration - cursor)
-    close_keys = keys or ["listing"]
-    slot = remaining / (len(close_keys) + 1)
-    for key in close_keys:
+    close_keys = keys or []
+    slot = remaining / (max(1, len(close_keys)) + 1)
+    for index, key in enumerate(close_keys, start=1):
         start = cursor
         end = min(duration, cursor + slot)
-        english = _english_variant_name(key)
         action = "lifts this watch" if intent["lift"] else "holds and turns this watch"
         lines.append(
-            f"From {format_time(start)} to {format_time(end)}: continuous close-up of {english}. "
-            f"The hand {action}. Its dial, logo, numerals and indices stay identical "
-            "to the listing photo in every frame. No morphing."
+            f"From {format_time(start)} to {format_time(end)}: continuous close-up. "
+            f"On screen: {variant_ref(index, key)}. "
+            f"The hand {action}. Design stays identical to that Variants entry. No morphing."
         )
         cursor = end
+    last = variant_ref(len(close_keys), close_keys[-1]) if close_keys else "the listing watch"
     lines.append(
         f"From {format_time(cursor)} to {format_time(duration)}: closing continuous shot. "
-        "The hand keeps turning the last watch through the final frame. No static end card."
+        f"On screen: {last}. The hand keeps turning that watch through the final frame. No static end card."
     )
-    if timeline:
-        lines.append(
-            "Follow the same order the variants appear in the source video: "
-            + ", ".join(_english_variant_name(key) for key in keys)
-            + "."
-        )
     if original.strip():
-        lines.append(
-            "Keep the creative intent of the original prompt: same product story and hand action, "
-            "rewritten as a complete new generation prompt."
-        )
+        lines.append("Keep the original product story and hand action as a complete new prompt.")
     return lines
 
 
@@ -482,7 +524,7 @@ def _english_note_text(text: str) -> str:
     return value
 
 
-def _merged_mismatch_notes(findings: list[dict]) -> list[str]:
+def _merged_mismatch_notes(findings: list[dict], report: dict | None = None) -> list[str]:
     rows = []
     for finding in findings:
         if finding.get("type") != "product_mismatch":
@@ -490,7 +532,15 @@ def _merged_mismatch_notes(findings: list[dict]) -> list[str]:
         start = float(finding.get("start_s") or 0)
         end = float(finding.get("end_s") or start)
         video, listing = split_mismatch(finding)
-        variant = _canonical_variant(str(finding.get("reason") or "")) or "listing"
+        metrics = finding.get("metrics") or {}
+        variant = _canonical_variant(str(metrics.get("variant") or ""))
+        if not variant:
+            reason = str(finding.get("reason") or "")
+            for pattern, key in _VARIANT_PATTERNS:
+                if pattern.search(reason):
+                    variant = key
+                    break
+        variant = variant or "listing"
         rows.append({"start": start, "end": end, "variant": variant, "video": video, "listing": listing})
     rows.sort(key=lambda item: (item["variant"], item["start"], item["end"]))
     merged: list[dict] = []
@@ -508,9 +558,11 @@ def _merged_mismatch_notes(findings: list[dict]) -> list[str]:
     merged.sort(key=lambda item: item["start"])
     notes = []
     for row in merged:
-        english = _english_variant_name(row["variant"])
+        keys = _variant_keys(report or {"findings": findings, "modules": {}})
+        index = keys.index(row["variant"]) + 1 if row["variant"] in keys else 1
+        label = variant_ref(index, row["variant"]) if row["variant"] != "listing" else "the listing watch"
         notes.append(
-            f"In the video {_span_en(row['start'], row['end'])} ({english}): {_english_note_text(row['video'])}. "
+            f"In the video {_span_en(row['start'], row['end'])} ({label}): {_english_note_text(row['video'])}. "
             f"On the listing: {_english_note_text(row['listing'])}."
         )
     return notes
@@ -523,15 +575,18 @@ def build_improvement_prompt(report: dict, original_prompt: str | None = None) -
     if duration <= 0:
         duration = 15.0
     noun, brand = _product_words(report)
-    product = " ".join(part for part in (brand, noun or "watch") if part)
     original = (original_prompt if original_prompt is not None else report.get("prompt_entrada") or "") or ""
+    keys = _variant_keys(report)
+    shown = ", ".join(variant_ref(index, key) for index, key in enumerate(keys, start=1)) or "the listing watch"
     requirements = [
         "A real hand moves the product in a continuous shot.",
+        f"Each watch on screen matches its Variants entry: {shown}.",
         "The product is identical to the listing in every frame.",
         "No morphing of the dial, logo, numerals, indices or hands.",
         "No static end card.",
         "If the video is AI-generated, label it as AI content on TikTok.",
         "Do not invent measurements, materials, water resistance or price.",
+        "Refer to each watch only as Variant N (name) from the Variants block.",
     ]
     types = {str(item.get("type") or "") for item in findings}
     if types & _OFF_TYPES:
@@ -550,7 +605,7 @@ def build_improvement_prompt(report: dict, original_prompt: str | None = None) -
         "Scene:",
         (
             f"Product video for TikTok Shop Mexico, {duration:.1f} seconds, generated complete from scratch. "
-            f"A person presents the {product} with a real hand. Do not invent specifications."
+            f"A person presents {shown} with a real hand. Do not invent specifications."
         ),
         "",
         *_shot_sequence(report, duration, original),
@@ -561,14 +616,17 @@ def build_improvement_prompt(report: dict, original_prompt: str | None = None) -
         "Style:",
         "Clear product light, simple background, real hand motion. The product does not change design.",
         "",
-        "Avoid: " + "; ".join(avoid) + ".",
+        "Avoid: " + "; ".join(avoid) + f"; mixing the design of one Variants entry with another ({shown}).",
     ]
-    notes = _merged_mismatch_notes(findings)
+    notes = _merged_mismatch_notes(findings, report)
     if notes:
         blocks.extend(["", "Report notes:", *[f"- {line}" for line in notes[:6]]])
     text = "\n".join(blocks).rstrip() + "\n"
     if len(text) > 4000:
-        text = text[:3990].rstrip() + "\n"
+        if "\nReport notes:" in text:
+            text = text.split("\nReport notes:")[0].rstrip() + "\n"
+        if len(text) > 4000:
+            text = text[:3990].rstrip() + "\n"
     return text
 
 
@@ -584,6 +642,8 @@ def repair_generation_prompt(text: str, report: dict) -> str:
         not variants_block_first(cleaned)
         or mostly_spanish(cleaned)
         or contains_placeholder_design(cleaned)
+        or contains_asset_reference(cleaned)
+        or not shots_use_variant_variables(cleaned)
     ):
         cleaned = build_improvement_prompt(report)
     if len(cleaned) > 4000:
@@ -596,7 +656,13 @@ def attach_prompt(report: dict) -> dict:
     if not report:
         return report
     existing = str(report.get("prompt_mejora") or "")
-    if existing and variants_block_first(existing) and not mostly_spanish(existing):
+    if (
+        existing
+        and variants_block_first(existing)
+        and not mostly_spanish(existing)
+        and not contains_asset_reference(existing)
+        and shots_use_variant_variables(existing)
+    ):
         return report
     updated = dict(report)
     updated["prompt_mejora"] = build_improvement_prompt(report)
