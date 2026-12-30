@@ -91,7 +91,11 @@ export default function VideoPage() {
   async function uploadReferencePhotos(fileList: FileList | null) {
     const files = Array.from(fileList ?? []).filter((file) => file.type.startsWith("image/") || /\.(jpe?g|png|webp|gif)$/i.test(file.name));
     if (files.length === 0) {
-      setError("Elige fotos JPG, PNG o WebP de la ficha.");
+      setError("Elige una imagen JPG, PNG o WebP de los relojes.");
+      return;
+    }
+    if (files.length > 1) {
+      setError("Sube una sola imagen de referencia de los relojes.");
       return;
     }
     setUploadingPhotos(true);
@@ -103,7 +107,7 @@ export default function VideoPage() {
       setUploadGallery(payload);
       setUploadPhotos(payload.photos.map((photo) => ({ ...photo, selected: true })));
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "No se pudieron subir las fotos de la ficha.");
+      setError(reason instanceof Error ? reason.message : "No se pudo subir la imagen de referencia.");
     } finally {
       setUploadingPhotos(false);
     }
@@ -249,11 +253,10 @@ export default function VideoPage() {
               />
             </label>
             <label>
-              Fotos de tu ficha (opcional)
+              Imagen de referencia de los relojes (opcional)
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp"
-                multiple
                 disabled={uploadingPhotos || busy}
                 onChange={(event) => {
                   void uploadReferencePhotos(event.target.files);
@@ -262,7 +265,7 @@ export default function VideoPage() {
               />
             </label>
             <p className="muted">
-              Pega el enlace, sube las fotos de tu publicación en TikTok Shop, o usa ambas. Las fotos subidas se comparan igual que la galería.
+              Sube una sola imagen, normalmente la fila con todas las variantes. Esa foto manda para el diseño y el tamaño de cada reloj. Si también pegas el enlace, los nombres de variante salen de la ficha.
             </p>
             <label>
               Prompt con el que se generó el video (opcional)
@@ -285,7 +288,7 @@ export default function VideoPage() {
               <div className="ref-picker">
                 <p className="muted">Fotos de referencia. Quita con un clic las que no correspondan.</p>
                 {uploadPhotos.length > 0 && (
-                  <p className="muted">Fotos que subiste de la ficha{uploadingPhotos ? "…" : ""}.</p>
+                  <p className="muted">Imagen de referencia de los relojes{uploadingPhotos ? "…" : ""}.</p>
                 )}
                 <div className="ref-grid">
                   {uploadPhotos.map((photo) => (

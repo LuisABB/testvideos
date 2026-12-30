@@ -97,12 +97,17 @@ def test_uploaded_photos_are_cached_like_a_gallery(tmp_path: Path, monkeypatch):
     from app.config import get_settings
 
     get_settings.cache_clear()
-    gallery = cache_uploaded_photos([("oro.png", _png_bytes((20, 180, 220))), ("plata.png", _png_bytes((190, 190, 195)))])
+    gallery = cache_uploaded_photos([("fila.png", _png_bytes((20, 180, 220)))])
     assert gallery["source"] == "upload"
-    assert [item["id"] for item in gallery["photos"]] == ["up01", "up02"]
-    paths = selected_photo_paths(gallery["gallery_id"], ["up02"])
+    assert [item["id"] for item in gallery["photos"]] == ["up01"]
+    paths = selected_photo_paths(gallery["gallery_id"], ["up01"])
     assert len(paths) == 1
-    assert paths[0][0] == "up02"
+    assert paths[0][0] == "up01"
+    try:
+        cache_uploaded_photos([("oro.png", _png_bytes((20, 180, 220))), ("plata.png", _png_bytes((190, 190, 195)))])
+        raise AssertionError("debía rechazar más de una imagen")
+    except Exception as exc:
+        assert "sola imagen" in str(exc)
     get_settings.cache_clear()
 
 
@@ -110,8 +115,7 @@ def test_upload_endpoint_and_analyze_accept_listing_photos(client, tmp_path: Pat
     first = client.post(
         "/api/product-uploads",
         files=[
-            ("files", ("oro.png", _png_bytes((20, 180, 220)), "image/png")),
-            ("files", ("plata.png", _png_bytes((190, 190, 195)), "image/png")),
+            ("files", ("fila.png", _png_bytes((20, 180, 220)), "image/png")),
         ],
     )
     assert first.status_code == 200, first.text
@@ -121,6 +125,15 @@ def test_upload_endpoint_and_analyze_accept_listing_photos(client, tmp_path: Pat
     assert preview.status_code == 200
     empty = client.post("/api/product-uploads", files=[("files", ("nota.txt", b"no soy foto", "text/plain"))])
     assert empty.status_code == 422
+    two = client.post(
+        "/api/product-uploads",
+        files=[
+            ("files", ("a.png", _png_bytes((20, 180, 220)), "image/png")),
+            ("files", ("b.png", _png_bytes((190, 190, 195)), "image/png")),
+        ],
+    )
+    assert two.status_code == 422
+    assert "sola imagen" in two.text
 
 
 def _jpeg_bytes(color: tuple[int, int, int] = (30, 90, 160)) -> bytes:

@@ -85,7 +85,7 @@ Si pegas un enlace, subes fotos de tu publicación, o ambas, Marco compara el pr
 1. Carga el video. El original no se reescribe.
 2. Opcional: pega **un** enlace de la ficha, por ejemplo `https://www.relojescurrenmexico.com.mx/producto/curren-8321-dorado/` o un enlace corto de TikTok Shop como `https://vt.tiktok.com/…`.
 3. Pulsa **Cargar fotos**. En TikTok Shop se lee el JSON de la página (`__MODERN_ROUTER_DATA__` o `__MODERN_SSR_DATA__`) y se juntan la galería y las fotos de cada variante, sin repetir el mismo `uri`. Si ese JSON no se puede leer, se usa la extracción genérica. Se descartan logotipos, banners, iconos, fotos de otros productos y duplicados.
-4. También puedes subir las fotos exactas de tu ficha. Aparecen en la misma cuadrícula. Quita con un clic las que no correspondan.
+4. También puedes subir **una sola** imagen de referencia de los relojes, normalmente la fila con todas las variantes. Marco extrae de esa foto el diseño y el tamaño de cada reloj. Si además hay enlace, los nombres salen de `sale_props` y la imagen manda en lo visual.
 5. Opcional: pega **Prompt con el que se generó el video**. Queda guardado en el informe.
 6. Con fotos de la ficha, Marco barre el video a unos 10 fotogramas por segundo para no saltarse un alzado corto. Sin fotos, el muestreo es más espaciado.
 7. La revisión local de la esfera compara logotipo, números e índices de cada primer plano con la foto del mismo SKU.
@@ -200,7 +200,7 @@ No hay identificador de música. El informe lo dice y no inventa una pista.
 - **El informe dice que falta una clave.** El juez sin clave no corre. El otro juez y la revisión local siguen. Pon la clave en `.env` y reinicia.
 - **Claude corta el JSON.** El juez principal y el módulo de video piden `max_tokens` 8000. Si cambias el modelo, no bajes ese tope.
 - **La API rechaza `temperature` o `max_tokens`.** Marco reintenta sin `temperature` o cambia `max_tokens` por `max_completion_tokens`.
-- **TikTok Shop no entrega las fotos.** Pega el enlace otra vez o sube las fotos de tu ficha. Sin fotos no hay comparación de producto.
+- **TikTok Shop no entrega las fotos.** Pega el enlace otra vez o sube una imagen de referencia de los relojes. Sin fotos no hay comparación de producto.
 - **Tesseract no está.** Ejecuta `scripts/install_tesseract_local.sh` o instala `tesseract-ocr` con español e inglés.
 - **El prompt corregido sale de plantilla.** Falta `OPENAI_API_KEY` o la llamada falló. El aviso del informe dice la causa exacta: clave ausente, timeout, HTTP del modelo o JSON ilegible. El interruptor de Ajustes y `AI_PROVIDER` no apagan este paso.
 

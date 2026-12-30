@@ -426,6 +426,22 @@ def _variant_design(report: dict, key: str) -> str:
     parts.append(hands)
     parts.append(f"numerals {numerals}")
     parts.append(f"{logo_text} logo {logo_orientation} {logo_position}")
+    subdials = _field(description, "subdials")
+    finish = _field(description, "finish")
+    if subdials:
+        parts.append(f"subdials {subdials}")
+    if finish:
+        parts.append(f"finish {finish}")
+    for key, prefix in (
+        ("case_diameter_rel", "case diameter"),
+        ("case_thickness", "case thickness"),
+        ("bracelet_width_rel", "bracelet width"),
+        ("dial_to_case", "dial-to-case"),
+        ("size_vs_hand", "size vs hand"),
+    ):
+        value = _field(description, key)
+        if value:
+            parts.append(f"{prefix} {value}")
     return f"{english} ({listing}): " + ", ".join(parts) + "."
 
 

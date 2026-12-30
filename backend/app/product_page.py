@@ -697,9 +697,9 @@ def load_gallery(gallery_id: str) -> dict:
 def cache_uploaded_photos(files: list[tuple[str, bytes]]) -> dict:
     """Guarda fotos que el usuario sube de su ficha. Quedan como galería local."""
     if not files:
-        raise ProductPageError("Sube al menos una foto de la ficha.")
-    if len(files) > MAX_PHOTOS:
-        raise ProductPageError(f"Puedes subir hasta {MAX_PHOTOS} fotos de la ficha.")
+        raise ProductPageError("Sube una imagen de referencia de los relojes.")
+    if len(files) > 1:
+        raise ProductPageError("Sube una sola imagen de referencia de los relojes.")
     gallery_id = hashlib.sha256(os_urandom_id()).hexdigest()[:16]
     folder = gallery_dir(gallery_id)
     folder.mkdir(parents=True, exist_ok=True)
